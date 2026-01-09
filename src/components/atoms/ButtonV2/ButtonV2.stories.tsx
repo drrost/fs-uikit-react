@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Button, type ButtonProps } from "./Button";
+import { ButtonV2, type ButtonProps } from "./ButtonV2";
 
-const meta: Meta<typeof Button> = {
+const meta: Meta<typeof ButtonV2> = {
   title: "Components/Button",
-  component: Button,
+  component: ButtonV2,
   argTypes: {
     variant: {
       control: { type: "select" },
@@ -15,7 +15,7 @@ const meta: Meta<typeof Button> = {
 
 export default meta;
 
-type Story = StoryObj<typeof Button>;
+type Story = StoryObj<typeof ButtonV2>;
 
 export const Primary: Story = {
   args: {

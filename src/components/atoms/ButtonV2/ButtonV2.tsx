@@ -1,5 +1,5 @@
 import React from "react";
-import "../styles/button.css";
+import "../../../styles/button.css";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 
@@ -7,7 +7,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   variant?: ButtonVariant;
 }
 
-export const Button: React.FC<ButtonProps> = ({ variant = "primary", className = "", children, ...rest }) => {
+export const ButtonV2: React.FC<ButtonProps> = ({ variant = "primary", className = "", children, ...rest }) => {
   const cls = ["fs-btn", `fs-btn--${variant}`, className].filter(Boolean).join(" ");
   return (
     <button className={cls} {...rest}>

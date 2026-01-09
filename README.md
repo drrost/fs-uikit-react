@@ -32,18 +32,18 @@ Ensure your app uses a compatible React version.
 Import from the package name (no deep imports needed):
 
 ```tsx
-import { Button } from "@fs/ui-kit-react";
+import { ButtonV2 } from "@fs/ui-kit-react";
 
 export function App() {
   return (
     <div>
-      <Button variant="primary">Click me</Button>
+      <ButtonV2 variant="primary">Click me</ButtonV2>
     </div>
   );
 }
 ```
 
-The library includes any required runtime assets in `dist/`. The `Button` component uses a CSS file that is bundled with the package and will be resolved by your bundler (Vite/Webpack/Rollup). Tree-shaking is enabled (no unnecessary side effects; only CSS files are marked as side effects).
+The library includes any required runtime assets in `dist/`. The `ButtonV2` component uses a CSS file that is bundled with the package and will be resolved by your bundler (Vite/Webpack/Rollup). Tree-shaking is enabled (no unnecessary side effects; only CSS files are marked as side effects).
 
 ## Developer experience (Storybook)
 
