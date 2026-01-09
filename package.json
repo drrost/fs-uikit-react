@@ -45,6 +45,6 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/your-org/fs-uikit-react.git"
+    "url": "git+ssh://git@github.com/drrost/fs-uikit-react.git"
   }
 }

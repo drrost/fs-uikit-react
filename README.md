@@ -11,9 +11,9 @@ Prerequisites:
 Example installation using a git tag:
 
 ```bash
-npm install git+ssh://git@github.com/your-org/fs-uikit-react.git#v0.1.0
+npm install git+ssh://git@github.com/drrost/fs-uikit-react.git#v0.1.0
 # or pin a commit
-# npm install git+ssh://git@github.com/your-org/fs-uikit-react.git#<commit-sha>
+# npm install git+ssh://git@github.com/drrost/fs-uikit-react.git#<commit-sha>
 ```
 
 Peer dependencies expected in the consumer:
