@@ -5,11 +5,15 @@ const config: StorybookConfig = {
     name: "@storybook/react-vite",
     options: {}
   },
+
   stories: [
     "../src/**/*.stories.@(ts|tsx)"
   ],
+
   docs: {
     autodocs: true
-  }
+  },
+
+  addons: ["@storybook/addon-vitest"]
 };
 export default config;
