@@ -49,7 +49,7 @@
 * `peerDependencies` for `react` and `react-dom`
 * a `files` allowlist that includes `dist/` and required documentation files
 
-**FR-PKG-02** The package shall be importable by consumers using the package name only (e.g., `import { ButtonV2 } from "@scope/ui-kit";`) without deep-importing internal source paths.
+**FR-PKG-02** The package shall be importable by consumers using the package name only (e.g., `import { ButtonV2 } from "@scope/uikit";`) without deep-importing internal source paths.
 
 #### Versioning and installability
 

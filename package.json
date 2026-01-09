@@ -1,5 +1,5 @@
 {
-  "name": "@fs/ui-kit-react",
+  "name": "@fs/uikit-react",
   "version": "0.1.0",
   "private": false,
   "description": "Private React + TypeScript UI component library distributed via GitHub (git npm dependency).",
@@ -23,7 +23,8 @@
   ],
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build:storybook": "storybook build"
+    "build:storybook": "storybook build",
+    "build": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
     "react": ">=19.2.3",

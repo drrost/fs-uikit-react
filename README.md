@@ -32,7 +32,7 @@ Ensure your app uses a compatible React version.
 Import from the package name (no deep imports needed):
 
 ```tsx
-import { ButtonV2 } from "@fs/ui-kit-react";
+import { ButtonV2 } from "@fs/uikit-react";
 
 export function App() {
   return (
