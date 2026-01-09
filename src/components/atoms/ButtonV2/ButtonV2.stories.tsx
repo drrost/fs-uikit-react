@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react/dist";
 import { ButtonV2, type ButtonProps } from "./ButtonV2";
 
 const meta: Meta<typeof ButtonV2> = {

@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react/dist";
 
 const preview: Preview = {
   parameters: {

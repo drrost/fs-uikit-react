@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react/dist";
 import { CustomControl, type CustomControlProps } from "./CustomControl";
 
 const meta: Meta<typeof CustomControl> = {
