@@ -1,0 +1,123 @@
+/* Button Base Styles */
+.button {
+  font-weight: 700;
+  font-family: var(--button-font-family, 'Helvetica', sans-serif), sans-serif;
+  border: 0;
+  border-radius: 0; /* Ensure straight corners */
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: 40px;
+  transition: all 0.2s ease;
+  outline: none;
+  user-select: none;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Button Variants */
+.primary {
+  background-color: var(--primary-color, #C14138);
+  color: white;
+}
+
+.primary:hover {
+  background-color: var(--shade-color, #9B2E27);
+}
+
+.primary:active {
+  opacity: 0.7;
+}
+
+.secondary {
+  background-color: white;
+  border: 2px var(--default-stroke, #565656) solid;
+  color: var(--label-color, #2D2D2D);
+}
+
+.secondary:hover {
+  background-color: var(--default-stroke, #565656);
+  color: white;
+}
+
+.secondary:active {
+  opacity: 0.7;
+}
+
+.destructive {
+  border: 2px var(--error-color, #E0091F) solid;
+  color: var(--error-color, #E0091F);
+  background-color: white;
+}
+
+.destructive:hover {
+  background-color: var(--error-color, #E0091F);
+  color: white;
+}
+
+.destructive:active {
+  opacity: 0.7;
+}
+
+/* Disabled State */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  /* Override hover effects when disabled */
+  background-color: inherit;
+}
+
+.primary.disabled:hover {
+  background-color: var(--primary-color, #C14138);
+}
+
+.secondary.disabled:hover {
+  background-color: var(--secondary-color, #e2e8f0);
+}
+
+/* Loading State */
+.loading {
+  opacity: 0.7;
+  cursor: default;
+  position: relative;
+}
+
+.loading:hover {
+  /* Override hover effects when loading */
+  background-color: inherit;
+}
+
+.primary.loading:hover {
+  background-color: var(--primary-color, #C14138);
+}
+
+.secondary.loading:hover {
+  background-color: white;
+}
+
+.destructive.loading:hover {
+  background-color: white;
+}
+
+/* Icon Styling */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+}
+
+/* Icon-only button styling */
+.iconOnly .icon {
+  margin-right: 0;
+}
+
+/* Focus State */
+.button:focus {
+  outline: 2px solid var(--focus-color);
+}
