@@ -65,6 +65,15 @@
 * supported React version range (peer dependency policy)
 * import usage and any required style/asset imports
 
+#### Developer experience
+
+**FR-DEV-01** The repository shall support local component development using Storybook (React + TypeScript).
+
+* A Storybook configuration shall exist in the repository enabling developers to run an isolated component playground locally.
+* Story files shall be colocated with components under `src/` (e.g., `*.stories.tsx`).
+* Storybook and story files shall not be included in the distributed artifacts; `dist/` and package exports shall exclude Storybook-specific code and configs.
+* Scripts to start and build Storybook shall be available (e.g., `npm run storybook`, `npm run build:storybook`).
+
 ### 5. Non-functional requirements
 
 #### Compatibility
