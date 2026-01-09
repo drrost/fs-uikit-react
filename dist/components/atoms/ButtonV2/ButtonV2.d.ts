@@ -1,6 +1,5 @@
-import React from "react";
-import "../../../styles/button.css";
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+import React from 'react';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: ButtonVariant;
 }
