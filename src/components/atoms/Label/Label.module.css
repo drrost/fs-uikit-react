@@ -1,0 +1,111 @@
+/* Label Base Styles */
+.label {
+  font-weight: 400;
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--label-color, #2D2D2D);
+  display: inline-flex;
+  align-items: center;
+  line-height: 20px;
+  font-family: var(--label-font-family, 'Helvetica', sans-serif), sans-serif;
+  user-select: none;
+}
+
+/* Label Types */
+.heading {
+  font-weight: 700;
+}
+
+.paragraph {
+  font-weight: 400;
+}
+
+/* Heading Sizes */
+.headingL {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.headingM {
+  font-size: 1.75rem;
+  line-height: 2rem;
+}
+
+.headingS {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+/* Paragraph Sizes */
+.paragraph36 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.paragraph28 {
+  font-size: 1.75rem;
+  line-height: 2rem;
+}
+
+.paragraph20 {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+.paragraph18 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.paragraph16 {
+  font-size: 1rem;
+  line-height: 1.25rem;
+}
+
+.paragraph12 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* Text Styling */
+.bold {
+  font-weight: 700;
+}
+
+.underlined {
+  text-decoration: underline;
+}
+
+.italic {
+  font-style: italic;
+}
+
+/* Text Alignment */
+.alignLeft {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.alignCenter {
+  text-align: center;
+  justify-content: center;
+}
+
+.alignRight {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+/* Focus State for accessibility */
+.label:focus {
+  outline: none;
+}
+
+/* Truncate text with ellipsis */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  width: 100%;
+}
