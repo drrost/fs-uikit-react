@@ -1,4 +1,4 @@
 export { Button } from './Button';
 export type { ButtonProps } from './Button';
-export { ButtonType } from './ButtonType';
-export { ButtonVariant } from './ButtonVariant';
+export type { ButtonType } from './ButtonType';
+export type { ButtonVariant } from './ButtonVariant';
