@@ -1,6 +1,14 @@
 import React from 'react';
-import { ButtonVariant } from "./ButtonVariant";
-import { ButtonType } from "./ButtonType";
+export declare enum ButtonType {
+    BUTTON = "button",
+    SUBMIT = "submit",
+    RESET = "reset"
+}
+export declare enum ButtonVariant {
+    PRIMARY = "primary",
+    SECONDARY = "secondary",
+    DESTRUCTIVE = "destructive"
+}
 export interface ButtonProps {
     /**
      * Button title text

@@ -1,8 +1,18 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import styles from './Button.module.css';
-import { ButtonVariant } from "./ButtonVariant";
-import { ButtonType } from "./ButtonType";
 import LoadingIndicator from "./LoadingIndicator/LoadingIndicator";
+export var ButtonType;
+(function (ButtonType) {
+    ButtonType["BUTTON"] = "button";
+    ButtonType["SUBMIT"] = "submit";
+    ButtonType["RESET"] = "reset";
+})(ButtonType || (ButtonType = {}));
+export var ButtonVariant;
+(function (ButtonVariant) {
+    ButtonVariant["PRIMARY"] = "primary";
+    ButtonVariant["SECONDARY"] = "secondary";
+    ButtonVariant["DESTRUCTIVE"] = "destructive";
+})(ButtonVariant || (ButtonVariant = {}));
 /**
  * Primary UI component for user interaction
  */
