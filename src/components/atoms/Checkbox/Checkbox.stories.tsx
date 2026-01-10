@@ -1,7 +1,10 @@
 import React from 'react';
-import {Checkbox, CheckboxProps} from './Checkbox';
-import {CheckboxSize} from "@/components/atoms/Checkbox/CheckboxSize.tsx";
-import {CheckboxVariant} from "@/components/atoms/Checkbox/CheckboxVariant.tsx";
+import {
+  Checkbox,
+  CheckboxProps,
+  CheckboxSize,
+  CheckboxVariant
+} from './Checkbox';
 
 export default {
   title: 'Atoms/Checkbox',
