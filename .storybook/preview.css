@@ -1,0 +1,134 @@
+:root {
+  /* Base styles */
+  font-family: Helvetica, sans-serif;
+  line-height: 1.5;
+  font-weight: 500;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Custom properties for Label component */
+  --label-font-family: Helvetica, sans-serif;
+  --label-color: #2D2D2D;
+
+  /* Custom properties for Button component */
+  --button-font-family: 'Helvetica', sans-serif;
+
+  /* Theme colors */
+  --primary-color: #187B69;
+  --shade-color: #21574D;
+  --secondary-color: #e2e8f0;
+  --nav-panel-bg-color: var(--primary-color);
+
+  /* System colors */
+  --error-color: #E0091F;
+  --warning-color: #FF5900;
+  --success-color: #0B8831;
+  --info-color: #2C72DB;
+  --focus-color: #73DDFF;
+
+  /* Layout colors */
+  --dark-stroke: #2D2D2D;
+  --default-stroke: #565656;
+  --light-stroke: #A8A8A8;
+  --destructive-stroke: #E0091F;
+
+  /* Background */
+  --color-bg-secondary: #EEEEEE;
+
+  /* Border */
+  --border-lighter: #CCCCCC;
+}
+
+/* Admin theme */
+.admin-theme {
+  --primary-color: #C14138;
+  --shade-color: #9B2E27;
+  --secondary-color: #e2e8f0;
+  --nav-panel-bg-color: var(--primary-color);
+}
+
+/* User theme */
+.user-theme {
+  --primary-color: #1D9FC8;
+  --shade-color: #2586A5;
+  --secondary-color: #e2e8f0;
+  --nav-panel-bg-color: var(--primary-color);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 0;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.5rem;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
