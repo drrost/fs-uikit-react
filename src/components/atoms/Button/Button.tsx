@@ -1,8 +1,18 @@
 import React from 'react';
 import styles from './Button.module.css';
-import {ButtonVariant} from "./ButtonVariant";
-import {ButtonType} from "./ButtonType";
 import LoadingIndicator from "./LoadingIndicator/LoadingIndicator";
+
+export enum ButtonType {
+  BUTTON = 'button',
+  SUBMIT = 'submit',
+  RESET = 'reset'
+}
+
+export enum ButtonVariant {
+  PRIMARY = 'primary',
+  SECONDARY = 'secondary',
+  DESTRUCTIVE = 'destructive'
+}
 
 export interface ButtonProps {
   /**
