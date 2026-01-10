@@ -1,0 +1,36 @@
+/* FormItem Base Styles */
+.formItem {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Label Container */
+.label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* Required Indicator */
+.required {
+  color: var(--error-color, #E0091F) !important;
+  margin-left: 0.25rem;
+}
+
+/* Disabled State */
+.disabled .label {
+  opacity: 0.7;
+}
+
+/* Error State */
+.error .label {
+  color: var(--error-color, #E0091F);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .formItem {
+    margin-bottom: 1rem;
+  }
+}
