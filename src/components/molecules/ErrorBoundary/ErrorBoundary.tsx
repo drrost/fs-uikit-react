@@ -1,5 +1,5 @@
 import React, {Component, ErrorInfo, ReactNode} from 'react';
-import './ErrorBoundary.css';
+import './ErrorBoundary.module.css';
 import {Label} from "../../atoms/Label";
 import {HeadingSize, LabelType} from "../../atoms/Label/Label";
 import {Button} from "../../atoms/Button";

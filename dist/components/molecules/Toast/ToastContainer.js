@@ -1,6 +1,6 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import React, { forwardRef, useCallback, useImperativeHandle, useState } from 'react';
-import './ToastContainer.css';
+import './ToastContainer.moduel.css';
 import Toast, { ToastType } from './Toast';
 /**
  * ToastContainer component for managing multiple toasts

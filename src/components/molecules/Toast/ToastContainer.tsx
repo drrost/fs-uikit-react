@@ -4,7 +4,7 @@ import React, {
   useImperativeHandle,
   useState
 } from 'react';
-import './ToastContainer.css';
+import './ToastContainer.moduel.css';
 import Toast, {ToastType} from './Toast';
 
 export interface ToastItem {

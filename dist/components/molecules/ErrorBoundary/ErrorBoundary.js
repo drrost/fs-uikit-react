@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Component } from 'react';
-import './ErrorBoundary.css';
+import './ErrorBoundary.module.css';
 import { Label } from "../../atoms/Label";
 import { HeadingSize, LabelType } from "../../atoms/Label/Label";
 import { Button } from "../../atoms/Button";

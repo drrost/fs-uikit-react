@@ -1,5 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
-import './ErrorBoundary.css';
+import './ErrorBoundary.module.css';
 export interface ErrorBoundaryProps {
     /**
      * The child components to render

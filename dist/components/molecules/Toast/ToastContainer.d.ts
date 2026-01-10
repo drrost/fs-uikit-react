@@ -1,5 +1,5 @@
 import React from 'react';
-import './ToastContainer.css';
+import './ToastContainer.moduel.css';
 import { ToastType } from './Toast';
 export interface ToastItem {
     id: string;
