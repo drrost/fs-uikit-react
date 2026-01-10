@@ -1,0 +1,503 @@
+import styles from './Input.module.css';
+import React, {ChangeEvent, useEffect, useRef, useState} from 'react';
+import CopyIcon from '../../../assets/icons/CopyIcon';
+import EyeIcon from '../../../assets/icons/EyeIcon';
+import GearIcon from '../../../assets/icons/GearIcon';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+export enum InputType {
+  TEXT = 'text',
+  PASSWORD = 'password',
+  EMAIL = 'email',
+  NUMBER = 'number',
+  TEL = 'tel',
+  URL = 'url',
+  SELECT = 'select',
+  MULTISELECT = 'multiselect',
+  DATE = 'date',
+  TIME = 'time',
+  TEXT_AREA = 'textarea'
+}
+
+
+export interface InputProps {
+  /**
+   * Input value - string for regular inputs, string array for multiselect
+   */
+  value?: string | string[];
+  /**
+   * Placeholder text
+   */
+  placeholder?: string;
+  /**
+   * Input type
+   * @default InputType.TEXT
+   */
+  type?: InputType;
+  /**
+   * Whether the input is disabled
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Whether the input is required
+   * @default false
+   */
+  required?: boolean;
+  /**
+   * Whether the input has an error
+   * @default false
+   */
+  error?: boolean;
+  /**
+   * Error message to display
+   */
+  errorMessage?: string;
+  /**
+   * Callback for value changes
+   */
+  onChange?: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  /**
+   * Optional additional className
+   */
+  className?: string;
+  /**
+   * Options for a select input type
+   */
+  options?: SelectOption[];
+  /**
+   * Whether to show a copy button
+   * @default false
+   */
+  showCopyButton?: boolean;
+  /**
+   * Type-specific settings
+   * @default {}
+   */
+  typeSettings?: Record<string, any>;
+  /**
+   * Callback for when a password is generated
+   */
+  onGeneratePassword?: (password: string) => void;
+  /**
+   * Input name attribute
+   */
+  name?: string;
+  /**
+   * Icon component to display on the left side of the input
+   */
+  leftIcon?: React.ReactNode;
+}
+
+/**
+ * Input component for user text input with various styling options
+ */
+export const Input = ({
+  value,
+  placeholder,
+  type = InputType.TEXT,
+  disabled = false,
+  required = false,
+  error = false,
+  errorMessage,
+  onChange,
+  className = '',
+  options = [],
+  showCopyButton = false,
+  typeSettings = {},
+  onGeneratePassword,
+  name,
+  leftIcon
+}: InputProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedLabel, setSelectedLabel] = useState('');
+  const [selectedValues, setSelectedValues] = useState<string[]>([]);
+  const [selectedLabels, setSelectedLabels] = useState<string[]>([]);
+  const [showPassword, setShowPassword] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Function to generate a random password
+  const generatePassword = () => {
+    const length = 12;
+    const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const numbers = "0123456789";
+    const specialChars = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+    const alphanumeric = letters + numbers;
+
+    // Decide whether to include 1 or 2 special characters
+    const specialCharCount = Math.floor(Math.random() * 2) + 1; // 1 or 2
+
+    // Create an array to hold all characters of the password
+    const passwordArray = new Array(length).fill('');
+
+    // Randomly select positions for special characters
+    const specialCharPositions: number[] = [];
+    while (specialCharPositions.length < specialCharCount) {
+      const pos = Math.floor(Math.random() * length);
+      if (!specialCharPositions.includes(pos)) {
+        specialCharPositions.push(pos);
+      }
+    }
+
+    // Place special characters at the selected positions
+    for (const pos of specialCharPositions) {
+      const randomSpecialChar = specialChars[Math.floor(Math.random() * specialChars.length)];
+      passwordArray[pos] = randomSpecialChar;
+    }
+
+    // Fill the rest with alphanumeric characters
+    for (let i = 0; i < length; i++) {
+      if (!specialCharPositions.includes(i)) {
+        const randomChar = alphanumeric[Math.floor(Math.random() * alphanumeric.length)];
+        passwordArray[i] = randomChar;
+      }
+    }
+
+    // Join the array to create the password string
+    const newPassword = passwordArray.join('');
+
+    // Copy the generated password to clipboard
+    navigator.clipboard.writeText(newPassword)
+      .catch(err => {
+        console.error('Failed to copy password to clipboard: ', err);
+      });
+
+    if (onChange) {
+      // Create a synthetic event to maintain compatibility with existing onChange handlers
+      const syntheticEvent = {
+        target: {
+          value: newPassword,
+          name: name
+        },
+        currentTarget: {
+          value: newPassword,
+          name: name
+        }
+      } as unknown as ChangeEvent<HTMLInputElement>;
+
+      onChange(syntheticEvent);
+    }
+
+    // Call the onGeneratePassword callback if provided
+    if (onGeneratePassword) {
+      onGeneratePassword(newPassword);
+    }
+  };
+
+  // Function to handle copying the input value to clipboard
+  const handleCopy = () => {
+    if (value) {
+      const textToCopy = Array.isArray(value) ? value.join(', ') : value;
+      navigator.clipboard.writeText(textToCopy)
+        .catch(err => {
+          console.error('Failed to copy text: ', err);
+        });
+    }
+  };
+
+  const inputClasses = [
+    styles.input,
+    styles.medium,
+    disabled ? styles.disabled : '',
+    error ? styles.error : '',
+    className
+  ].filter(Boolean).join(' ');
+
+  // Calculate the input type based on current type and password visibility
+  const getInputType = (currentType: InputType, isPasswordVisible: boolean): InputType => {
+    if (currentType === InputType.TIME) {
+      return InputType.TEXT;
+    }
+    if (currentType === InputType.PASSWORD) {
+      return isPasswordVisible ? InputType.TEXT : InputType.PASSWORD;
+    }
+    return currentType;
+  };
+
+  // Initialize selected values and labels for multiselect
+  useEffect(() => {
+    if (type === InputType.MULTISELECT && options.length > 0) {
+      if (Array.isArray(value) && value.length > 0) {
+        const selectedOpts = options.filter(opt => value.includes(opt.value));
+        setSelectedValues(selectedOpts.map(opt => opt.value));
+        setSelectedLabels(selectedOpts.map(opt => opt.label));
+      } else {
+        setSelectedValues([]);
+        setSelectedLabels([]);
+      }
+    }
+  }, [value, options, type]);
+
+  // Set the selected label based on the value for single select or rank selector
+  useEffect(() => {
+    if ((type === InputType.SELECT) && value && !Array.isArray(value)) {
+      const optionsToUse = options;
+      if (optionsToUse.length > 0) {
+        const option = optionsToUse.find(opt => opt.value === value);
+        if (option) {
+          setSelectedLabel(option.label);
+        }
+      }
+    }
+  }, [value, options, type]);
+
+  // Handle outside click to close dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  // Handle option selection
+  const handleOptionSelect = (option: SelectOption, event?: React.MouseEvent) => {
+    // Prevent event propagation for multiselect to keep dropdown open
+    if (event && type === InputType.MULTISELECT) {
+      event.stopPropagation();
+    }
+
+    if (type === InputType.MULTISELECT) {
+      // For multiselect, toggle the selected option
+      let newSelectedValues: string[];
+      let newSelectedLabels: string[];
+
+      if (selectedValues.includes(option.value)) {
+        // Remove the option if already selected
+        newSelectedValues = selectedValues.filter(val => val !== option.value);
+        newSelectedLabels = selectedLabels.filter(label => label !== option.label);
+      } else {
+        // Add the option if not already selected
+        newSelectedValues = [...selectedValues, option.value];
+        newSelectedLabels = [...selectedLabels, option.label];
+      }
+
+      setSelectedValues(newSelectedValues);
+      setSelectedLabels(newSelectedLabels);
+
+      if (onChange) {
+        // Create a synthetic event to maintain compatibility with existing onChange handlers
+        const syntheticEvent = {
+          target: {
+            value: newSelectedValues,
+            name: name
+          },
+          currentTarget: {
+            value: newSelectedValues,
+            name: name
+          }
+        } as unknown as ChangeEvent<HTMLInputElement>;
+
+        onChange(syntheticEvent);
+      }
+
+      // Don't close the dropdown for multiselect
+    } else {
+      // For single select, just set the selected option
+      setSelectedLabel(option.label);
+      setIsOpen(false);
+
+      if (onChange) {
+        // Create a synthetic event to maintain compatibility with existing onChange handlers
+        const syntheticEvent = {
+          target: {
+            value: option.value,
+            name: name
+          },
+          currentTarget: {
+            value: option.value,
+            name: name
+          }
+        } as unknown as ChangeEvent<HTMLInputElement>;
+
+        onChange(syntheticEvent);
+      }
+    }
+  };
+
+  // Render date picker
+  if (type === InputType.DATE) {
+    return (
+      <div className={styles.container}>
+        {/*<DatePicker*/}
+        {/*  value={value as string || ''}*/}
+        {/*  placeholder={placeholder || 'дд.мм.рррр'}*/}
+        {/*  disabled={disabled}*/}
+        {/*  required={required}*/}
+        {/*  error={error}*/}
+        {/*  errorMessage={errorMessage}*/}
+        {/*  onChange={(dateValue) => {*/}
+        {/*    if (onChange) {*/}
+        {/*      // Create a synthetic event to maintain compatibility with existing onChange handlers*/}
+        {/*      const syntheticEvent = {*/}
+        {/*        target: {*/}
+        {/*          value: dateValue,*/}
+        {/*          name: name*/}
+        {/*        },*/}
+        {/*        currentTarget: {*/}
+        {/*          value: dateValue,*/}
+        {/*          name: name*/}
+        {/*        }*/}
+        {/*      } as unknown as ChangeEvent<HTMLInputElement>;*/}
+
+        {/*      onChange(syntheticEvent);*/}
+        {/*    }*/}
+        {/*  }}*/}
+        {/*  className={className}*/}
+        {/*/>*/}
+      </div>
+    );
+  }
+
+  // Render select, multiselect, or rank selector dropdown
+  if (type === InputType.SELECT || type === InputType.MULTISELECT) {
+    return (
+      <div className={styles.container} ref={dropdownRef}>
+        {leftIcon && (
+          <div className={styles.leftIcon}>
+            {leftIcon}
+          </div>
+        )}
+        <div 
+          className={`${inputClasses} ${styles.select}`}
+          onClick={() => !disabled && setIsOpen(!isOpen)}
+        >
+          {type === InputType.MULTISELECT 
+            ? (selectedLabels.length > 0 
+                ? selectedLabels.join(', ') 
+                : placeholder || 'Оберіть значення')
+            : (selectedLabel || placeholder)
+          }
+          <span className={`${styles.selectArrow} ${isOpen ? styles.open : ''}`}>▼</span>
+        </div>
+
+        {isOpen && !disabled && (
+          <div className={styles.selectDropdown}>
+            {options.map((option) => (
+              <div 
+                key={option.value}
+                className={`${styles.selectOption} ${
+                  type === InputType.MULTISELECT
+                    ? selectedValues.includes(option.value) ? styles.selected : ''
+                    : (type === InputType.SELECT) && value === option.value ? styles.selected : ''
+                }`}
+                onClick={(e) => { handleOptionSelect(option, e); }}
+              >
+                {type === InputType.MULTISELECT && (
+                  <span className={styles.multiselectCheckbox}>
+                    {selectedValues.includes(option.value) ? '☑' : '☐'} 
+                  </span>
+                )}
+                {option.label}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {error && errorMessage && (
+          <div className={styles.errorMessage}>{errorMessage}</div>
+        )}
+      </div>
+    );
+  }
+
+  // Render textarea
+  if (type === InputType.TEXT_AREA) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.wrapper}>
+          {leftIcon && (
+            <div className={styles.leftIcon}>
+              {leftIcon}
+            </div>
+          )}
+          <textarea
+            className={inputClasses}
+            value={value as string}
+            placeholder={placeholder}
+            disabled={disabled}
+            required={required}
+            onChange={onChange}
+            name={name}
+          />
+          {showCopyButton && value && (
+            <div 
+              className={styles.copyButton} 
+              onClick={handleCopy}
+              title="Copy to clipboard"
+            >
+              <CopyIcon width={16} height={16} />
+            </div>
+          )}
+        </div>
+        {error && errorMessage && (
+          <div className={styles.errorMessage}>{errorMessage}</div>
+        )}
+      </div>
+    );
+  }
+
+  // Render standard input
+  return (
+    <div className={styles.container}>
+      <div className={styles.wrapper}>
+        {leftIcon && (
+          <div className={styles.leftIcon}>
+            {leftIcon}
+          </div>
+        )}
+        <input
+          className={inputClasses}
+          type={getInputType(type, showPassword)}
+          value={value}
+          placeholder={placeholder}
+          disabled={disabled}
+          required={required}
+          onChange={onChange}
+          name={name}
+        />
+        {showCopyButton && value && (
+          <div 
+            className={styles.copyButton} 
+            onClick={handleCopy}
+            title="Copy to clipboard"
+          >
+            <CopyIcon width={16} height={16} />
+          </div>
+        )}
+        {type === InputType.PASSWORD && (
+          <div 
+            className={styles.eyeButton} 
+            onClick={() => { setShowPassword(!showPassword); }}
+            title={showPassword ? "Hide password" : "Show password"}
+          >
+            <EyeIcon width={20} height={20} active={showPassword} />
+          </div>
+        )}
+        {type === InputType.PASSWORD && typeSettings.showGeneratePasswordIcon && (
+          <div 
+            className={styles.generatePasswordButton} 
+            onClick={generatePassword}
+            title="Generate password"
+          >
+            <GearIcon width={20} height={20} />
+          </div>
+        )}
+      </div>
+      {error && errorMessage && (
+        <div className={styles.errorMessage}>{errorMessage}</div>
+      )}
+    </div>
+  );
+};
+
+export default Input;

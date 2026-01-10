@@ -1,0 +1,272 @@
+/* Input Base Styles */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  user-select: none;
+  position: relative;
+}
+
+.wrapper {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  font-family: var(--input-font-family, 'Helvetica', sans-serif);
+  font-size: 1rem;
+  color: var(--label-color, #2D2D2D);
+  background-color: var(--input-bg-color, #FFFFFF);
+  border: 1px solid var(--default-stroke, #565656);
+  padding: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: 2px solid var(--focus-color, #73DDFF);
+}
+
+.input::placeholder {
+  color: var(--input-placeholder-color, #999999);
+}
+
+/* Input Sizes */
+.medium {
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  height: 2.25rem;
+}
+
+/* Textarea Styles */
+textarea.input {
+  min-height: 6rem;
+  height: auto;
+  resize: vertical;
+  line-height: 1.25;
+}
+
+/* Input States */
+.disabled {
+  background-color: var(--input-disabled-bg-color, #F5F5F5);
+  color: var(--input-disabled-color, #999999);
+  cursor: not-allowed;
+  border-color: var(--input-disabled-border-color, #DDDDDD);
+}
+
+.error {
+  border-color: var(--error-color, #E0091F);
+}
+
+.error:focus {
+  outline: 2px solid var(--error-color);
+}
+
+/* Error Message */
+.errorMessage {
+  font-family: var(--input-error-font-family, 'Helvetica', sans-serif);
+  font-size: 0.75rem;
+  color: var(--input-error-color, #D32F2F);
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+/* Hover States */
+.input:hover:not(.disabled) {
+  border-color: var(--input-hover-border-color, #999999);
+}
+
+/* Focus-visible for accessibility */
+.input:focus-visible {
+  outline: 2px solid var(--focus-color);
+}
+
+/* Select Dropdown Styles */
+.select {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.selectArrow {
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.selectArrow.open {
+  transform: rotate(180deg);
+}
+
+.selectDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--input-bg-color, #FFFFFF);
+  border: 1px solid var(--default-stroke, #565656);
+  border-top: none;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.selectOption {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.selectOption:hover {
+  background-color: var(--hover-bg-color, #F5F5F5);
+}
+
+.selectOption.selected {
+  background-color: var(--selected-bg-color, #E6F7FF);
+  font-weight: 500;
+}
+
+/* Multiselect Styles */
+.multiselectCheckbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 1rem;
+  color: var(--primary-color, #1890ff);
+  width: 20px;
+  text-align: center;
+}
+
+.selectOption.selected .multiselectCheckbox {
+  color: var(--primary-color, #1890ff);
+  font-weight: bold;
+}
+
+/* Copy Button Styles */
+.copyButton {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--label-color, #2D2D2D);
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.copyButton:hover {
+  background-color: var(--hover-bg-color, #F5F5F5);
+}
+
+/* Eye Button Styles */
+.eyeButton {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--label-color, #2D2D2D);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.eyeButton:hover {
+  color: var(--shade-color, #21574D);
+}
+
+/* Generate Password Button Styles */
+.generatePasswordButton {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--label-color, #2D2D2D);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Left Icon Styles */
+.leftIcon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--label-color, #2D2D2D);
+  z-index: 1;
+}
+
+.generatePasswordButton:hover {
+  color: var(--shade-color, #21574D);
+}
+
+/* Adjust positioning when multiple buttons are present */
+.wrapper .copyButton + .eyeButton,
+.wrapper .eyeButton + .copyButton,
+.wrapper .copyButton + .generatePasswordButton,
+.wrapper .generatePasswordButton + .copyButton {
+  right: 36px;
+}
+
+.wrapper .eyeButton + .generatePasswordButton,
+.wrapper .generatePasswordButton + .eyeButton {
+  right: 36px;
+}
+
+.wrapper .copyButton + .eyeButton + .generatePasswordButton,
+.wrapper .copyButton + .generatePasswordButton + .eyeButton {
+  right: 64px;
+}
+
+/* Adjust input padding when buttons are present */
+.wrapper .input {
+  padding-right: 36px;
+}
+
+/* Add left padding when left icon is present */
+.wrapper:has(.leftIcon) .input {
+  padding-left: 36px;
+}
+
+/* When multiple buttons are present, add more padding */
+.wrapper:has(.copyButton):has(.eyeButton) .input {
+  padding-right: 64px;
+}
+
+.wrapper:has(.copyButton):has(.generatePasswordButton) .input,
+.wrapper:has(.eyeButton):has(.generatePasswordButton) .input {
+  padding-right: 64px;
+}
+
+.wrapper:has(.copyButton):has(.eyeButton):has(.generatePasswordButton) .input {
+  padding-right: 92px;
+}
