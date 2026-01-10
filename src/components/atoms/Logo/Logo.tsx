@@ -1,4 +1,4 @@
-import './Logo.css';
+import './Logo.module.css';
 
 export interface LogoProps {
   /**

@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import './Logo.css';
+import './Logo.module.css';
 /**
  * Logo component with fixed dimensions of 40x40 pixels
  */
