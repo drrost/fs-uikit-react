@@ -15,4 +15,4 @@ export * from "./components/molecules/Search/Search";
 export * from "./components/molecules/StatusTag/StatusTag";
 export * from "./components/molecules/StickyPanel/StickyPanel";
 export * from "./components/molecules/TabPanel/TabPanel";
-export * from "./components/molecules/Toast/Toast";
+export * from "./components/molecules/Toast";
