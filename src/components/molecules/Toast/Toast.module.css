@@ -1,0 +1,108 @@
+/* Toast Base Styles */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  min-height: 104px;
+  display: flex;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+/* Color Bar */
+.colorBar {
+  width: 0.5rem;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Type-specific color bar colors */
+.success .colorBar {
+  background-color: var(--success-color, #0B8831);
+}
+
+.error .colorBar {
+  background-color: var(--error-color, #E0091F);
+}
+
+.info .colorBar {
+  background-color: var(--info-color, #2C72DB);
+}
+
+/* Icon Container */
+.icon {
+  display: flex;
+  align-items: flex-start;
+  padding: 1rem 6px 1rem 0.5rem;
+  margin-left: 0.5rem; /* Space after color bar */
+}
+
+/* Type-specific icon colors */
+.success .icon svg circle {
+  fill: var(--success-color, #0B8831);
+}
+
+.error .icon svg circle {
+  fill: var(--error-color, #E0091F);
+}
+
+.info .icon svg circle {
+  fill: var(--info-color, #2C72DB);
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 1rem 1rem 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Message */
+.message {
+  color: var(--default-stroke, #757575);
+  margin-top: 0.25rem;
+}
+
+/* Close Button */
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close:hover {
+  opacity: 0.8;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, 20px); }
+}
+
+.toast {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.closing {
+  animation: fadeOut 0.3s ease-in forwards;
+}

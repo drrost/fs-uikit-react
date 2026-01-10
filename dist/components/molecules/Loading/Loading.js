@@ -1,0 +1,14 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import styles from './Loading.module.css';
+import { Label } from "../../atoms/Label";
+/**
+ * Loading component for displaying loading states
+ */
+export const Loading = ({ text, className = '' }) => {
+    const containerClasses = [
+        styles.container,
+        className
+    ].filter(Boolean).join(' ');
+    return (_jsxs("div", { className: containerClasses, children: [_jsx("div", { className: styles.spinner, children: _jsx("svg", { viewBox: "0 0 24 24", xmlns: "http://www.w3.org/2000/svg", children: _jsx("circle", { className: styles.spinnerCircle, cx: "12", cy: "12", r: "10", fill: "none", stroke: "currentColor", strokeWidth: "2" }) }) }), _jsx(Label, { text: text || '' })] }));
+};
+export default Loading;

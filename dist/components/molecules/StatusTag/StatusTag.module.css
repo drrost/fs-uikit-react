@@ -1,0 +1,49 @@
+/* StatusTag Base Styles */
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+  min-width: 2rem;
+  min-height: 1rem;
+}
+
+/* StatusTag Type Colors */
+.green {
+  background-color: var(--success-color, #0B8831); /* Green */
+}
+
+.black {
+  background-color: var(--dark-stroke, #2D2D2D); /* Black */
+}
+
+.orange {
+  background-color: var(--warning-color, #FF5900); /* Orange */
+}
+
+.blue {
+  background-color: var(--info-color, #2C72DB); /* Blue */
+}
+
+.gray {
+  background-color: #CCCCCC; /* Gray */
+}
+
+.red {
+  background-color: var(--error-color, #E0091F); /* Red */
+}
+
+/* Text Colors */
+.whiteText {
+  color: white !important;
+}
+
+.grayText {
+  color: var(--label-color, #2D2D2D);
+}
+
+/* Label Styles */
+.label {
+  margin: 0;
+  text-align: center;
+}

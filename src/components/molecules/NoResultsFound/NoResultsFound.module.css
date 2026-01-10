@@ -1,0 +1,22 @@
+/* NoResultsFound Component Styles */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Icon Styles */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color, #C14138);
+  margin-bottom: 1rem;
+}
+
+.icon svg {
+  width: 96px;
+  height: 96px;
+}

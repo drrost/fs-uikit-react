@@ -1,0 +1,52 @@
+/* StickyPanel Base Styles */
+.fs-sticky-panel {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 4.5rem;
+  width: 100%;
+
+  background-color: white;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #A8A8A8;
+}
+
+/* Ensure StickyPanel doesn't exceed the width of the main content area */
+.container .fs-sticky-panel {
+  width: auto;
+  max-width: 100%;
+  right: auto;
+}
+
+.fs-sticky-panel__content {
+  width: 100%;
+  max-width: 1416px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.fs-sticky-panel__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+.fs-sticky-panel__primary-actions {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.fs-sticky-panel__button {
+  min-width: 137px;
+  height: 38px;
+}

@@ -1,0 +1,24 @@
+/* ErrorHappened Component Styles */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Error Icon Styles */
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--error-color, #E53935);
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0.5rem;
+}
+
+.errorIcon svg {
+  width: 100%;
+  height: 100%;
+}

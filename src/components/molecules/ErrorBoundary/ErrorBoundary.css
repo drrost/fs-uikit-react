@@ -1,0 +1,49 @@
+/**
+ * Styles for the ErrorBoundary component
+ */
+
+.fs-error-boundary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.fs-error-boundary-content {
+  max-width: 600px;
+  padding: 2rem;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.fs-error-boundary-message {
+  margin: 1rem 0 2rem;
+  color: #6c757d;
+}
+
+.fs-error-boundary-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fs-error-boundary-details {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dee2e6;
+  text-align: left;
+}
+
+.fs-error-boundary-details pre {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background-color: #f1f3f5;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  color: #e83e8c;
+}
