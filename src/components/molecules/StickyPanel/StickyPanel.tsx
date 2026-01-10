@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import './StickyPanel.css';
+import './StickyPanel.module.css';
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
 
