@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from 'react';
-import './TabPanel.css';
+import './TabPanel.module.css';
 import { Label } from "../../atoms/Label";
 import { ParagraphSize } from "../../atoms/Label/Label";
 /**

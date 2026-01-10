@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import './TabPanel.css';
+import './TabPanel.module.css';
 import {Label} from "../../atoms/Label";
 import {ParagraphSize} from "../../atoms/Label/Label";
 

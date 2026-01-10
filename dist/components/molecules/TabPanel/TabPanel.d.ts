@@ -1,5 +1,5 @@
 import React from 'react';
-import './TabPanel.css';
+import './TabPanel.module.css';
 export interface TabItem {
     /**
      * Unique identifier for the tab

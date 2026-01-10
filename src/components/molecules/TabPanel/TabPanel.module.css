@@ -1,0 +1,133 @@
+/* TabPanel Base Styles */
+.fs-tab-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 2.5rem;
+}
+
+/* Tabs Container */
+.fs-tab-panel__tabs {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.fs-tab-panel__tabsbottom {
+  position: absolute;
+  height: 1px;
+  width: 100%;
+  background-color: var(--light-stroke, #A8A8A8);
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* Individual Tab */
+.fs-tab-panel__tab {
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  height: 100%;
+}
+
+/* Active Tab */
+.fs-tab-panel__tab--active {
+}
+
+/* Hover state for non-active tabs */
+.fs-tab-panel__tab:not(.fs-tab-panel__tab--active):hover {
+  /* No background color change on hover */
+}
+
+/* Disabled Tab */
+.fs-tab-panel__tab--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Focus state */
+.fs-tab-panel__tab:focus {
+  outline: 2px solid var(--focus-color, #4C58C0);
+  outline-offset: -2px;
+}
+
+/* Label */
+.fs-tab-panel__tab-label {
+  color: var(--label-color, #2D2D2D);
+  padding: 0.5rem 1rem;
+}
+
+.fs-tab-panel__tab-label--active {
+  color: var(--default-stroke, #565656);
+  padding: 0.5rem 1rem;
+}
+
+/* Indicators */
+.fs-tab-panel__top-indicator {
+  width: 100%;
+  height: 1px;
+  background-color: var(--light-stroke, #A8A8A8);
+  position: absolute;
+  top: 0;
+}
+
+.fs-tab-panel__top-indicator--active {
+  width: 100%;
+  height: 4px;
+  background-color: var(--primary-color, #187B69);
+  position: absolute;
+  top: 0;
+}
+
+.fs-tab-panel__left-indicator {
+  width: 1px;
+  height: 100%;
+  background-color: var(--light-stroke, #187B69);
+  position: absolute;
+  left: 0;
+}
+
+.fs-tab-panel__left-indicator--active {
+  width: 1px;
+  height: 100%;
+  background-color: var(--primary-color, #187B69);
+  position: absolute;
+  left: 0
+}
+
+.fs-tab-panel__right-indicator {
+  width: 1px;
+  height: 100%;
+  background-color: var(--light-stroke, #A8A8A8);
+  position: absolute;
+  right: 0
+}
+
+.fs-tab-panel__right-indicator--active {
+  width: 1px;
+  height: 100%;
+  background-color: var(--primary-color, #187B69);
+  position: absolute;
+  right: 0
+}
+
+/* Bottom*/
+
+.fs-tab-panel__bottom-indicator {
+  width: 100%;
+  height: 1px;
+  background-color: var(--light-stroke, #A8A8A8);
+  position: absolute;
+  bottom: 0
+}
+
+.fs-tab-panel__bottom-indicator--active {
+  width: 100%;
+  height: 1px;
+  background-color: var(--light-stroke, #A8A8A8);
+  background-color: white;
+  position: absolute;
+  bottom: 0
+}
