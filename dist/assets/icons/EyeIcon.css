@@ -1,0 +1,11 @@
+.eye-icon {
+  color: black;
+}
+
+.eye-icon--active {
+  color: var(--primary-color, #1890ff);
+}
+
+.fs-input-eye-button:hover .eye-icon {
+  color: var(--shade-color, #21574D);
+}

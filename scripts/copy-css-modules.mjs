@@ -3,6 +3,7 @@ import path from "node:path";
 
 const SRC = path.resolve("src");
 const DIST = path.resolve("dist");
+const ICONS_DIR = path.resolve("src/assets/icons");
 
 async function walk(dir) {
     const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -12,7 +13,9 @@ async function walk(dir) {
             await walk(full);
             continue;
         }
-        if (e.isFile() && e.name.endsWith(".module.css")) {
+        const isModuleCss = e.isFile() && e.name.endsWith(".module.css");
+        const isIconsCss = e.isFile() && full.startsWith(ICONS_DIR) && e.name.endsWith(".css");
+        if (isModuleCss || isIconsCss) {
             const rel = path.relative(SRC, full);
             const out = path.join(DIST, rel);
 
