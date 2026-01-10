@@ -53,7 +53,7 @@ WithInitialActiveTab.args = {
 
 // TabPanel with callback tracking
 export const WithCallback = () => {
-  const [lastSelectedTab, setLastSelectedTab] = useState('tab1');
+  const [lastSelectedTab, setLastSelectedTab] = useState(0);
 
   return (
     <div>
@@ -62,7 +62,7 @@ export const WithCallback = () => {
       </div>
       <TabPanel
         tabs={sampleTabs}
-        initialActiveTab="tab1"
+        initialActiveTab={0}
         onTabChange={(tabId) => { setLastSelectedTab(tabId); }}
       />
       <div style={{ marginTop: '20px' }}>
