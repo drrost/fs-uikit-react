@@ -1,0 +1,110 @@
+/* Checkbox Base Styles */
+.container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.checkbox {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #718096;
+  border-radius: 3px;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.checkbox:checked {
+  background-color: #3182ce;
+  border-color: #3182ce;
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  display: block;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.label {
+  margin-left: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a202c;
+  cursor: pointer;
+}
+
+/* Checkbox Sizes */
+.small {
+  width: 14px;
+  height: 14px;
+}
+
+.small:checked::after {
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+}
+
+.medium {
+  width: 18px;
+  height: 18px;
+}
+
+.large {
+  width: 22px;
+  height: 22px;
+}
+
+.large:checked::after {
+  left: 6px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+}
+
+/* Checkbox Variants */
+.primary:checked {
+  background-color: #3182ce;
+  border-color: #3182ce;
+}
+
+.secondary:checked {
+  background-color: #718096;
+  border-color: #718096;
+}
+
+/* Disabled State */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.disabled + .label {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Focus State */
+.checkbox:focus {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+/* Hover State */
+.checkbox:not(.disabled):hover {
+  border-color: #4299e1;
+}
