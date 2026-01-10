@@ -1,0 +1,95 @@
+/* TransparentButton Base Styles */
+.button {
+  font-weight: 700;
+  font-family: var(--button-font-family, 'Helvetica', sans-serif), sans-serif;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  outline: none;
+  user-select: none;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+
+/* Button Variants */
+.primary {
+  color: var(--info-color, #2C72DB);
+}
+
+.primary:hover {
+  opacity: 0.8;
+}
+
+.primary:active {
+  opacity: 0.6;
+}
+
+.destructive {
+  color: var(--error-color, #E0091F);
+}
+
+.destructive:hover {
+  opacity: 0.8;
+}
+
+.destructive:active {
+  opacity: 0.6;
+}
+
+.tertiary {
+  color: var(--default-stroke, #565656);
+}
+
+.tertiary:hover {
+  opacity: 0.8;
+}
+
+.tertiary:active {
+  opacity: 0.6;
+}
+
+/* Disabled State */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.disabled:hover, .disabled:active {
+  opacity: 0.5;
+}
+
+/* Icon Styling */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+/* Text Styling */
+.text {
+  margin-left: 8px;
+}
+
+/* Icon-only button styling */
+.iconOnly .text {
+  display: none;
+}
+
+/* Focus State */
+.button:focus {
+  /* No outline as per requirements */
+}
+
+.destructive:focus {
+  /* No outline as per requirements */
+}
+
+.tertiary:focus {
+  /* No outline as per requirements */
+}

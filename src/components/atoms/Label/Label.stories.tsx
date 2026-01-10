@@ -6,7 +6,7 @@ import {
   ParagraphSize,
   TextAlign
 } from './Label';
-import type {StoryFn} from '@storybook/react';
+import type {StoryFn} from '@storybook/react/dist';
 
 export default {
   title: 'Atoms/Label',
