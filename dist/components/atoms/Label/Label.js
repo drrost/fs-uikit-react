@@ -39,7 +39,6 @@ export const Label = ({ text, type = LabelType.PARAGRAPH, headingSize = HeadingS
         sizeClass = styles[`paragraph${paragraphSize}`];
     }
     const typeClass = type ? styles[type.toLowerCase()] : '';
-    // If the type is HEADING, always apply a bold class regardless of bold property
     const boldClass = (type === LabelType.HEADING || bold) ? styles.bold : '';
     const underlinedClass = underlined ? styles.underlined : '';
     const italicClass = italic ? styles.italic : '';

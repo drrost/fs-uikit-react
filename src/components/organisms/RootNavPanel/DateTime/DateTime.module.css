@@ -8,18 +8,18 @@
   align-items: center;
 }
 
-.hours,
-.minutes,
-.date {
+.content .hours,
+.content .minutes,
+.content .date {
   display: inline-block;
   color: #FFFFFF;
 }
 
-.date {
+.content .date {
   margin-left: 0.5rem;
 }
 
-.colon {
+.content .colon {
   display: inline-block;
   color: #FFFFFF;
   margin: 0 0.15rem 0.15rem 0;
