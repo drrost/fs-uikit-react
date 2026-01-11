@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import './Table.module.css';
+import styles from './Table.module.css';
 import {Label} from "../../atoms/Label";
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
@@ -181,7 +181,6 @@ export const Table = ({
   className = '',
   ...props
 }: TableProps) => {
-  const baseClass = 'fs-table';
   const tableRef = useRef<HTMLDivElement>(null);
 
   // State for pagination
@@ -365,22 +364,21 @@ export const Table = ({
   // Render table header
   const renderHeader = () => {
     const headerClasses = [
-      `${baseClass}__header`,
-      sticky ? `${baseClass}__header--sticky` : ''
+      styles.header,
+      sticky ? styles.sticky : ''
     ].filter(Boolean).join(' ');
 
     return (
       <div className={headerClasses}>
-        <div className={`${baseClass}__row`}>
+        <div className={styles.row}>
           {columns.map(column => {
             const sortable = column.sortable;
             const currentSorter = sorters.find(s => s.columnKey === column.key);
             const sortOrder = currentSorter?.order;
 
             const headerCellClasses = [
-              `${baseClass}__header-cell`,
-              sortable ? `${baseClass}__header-cell--sortable` : '',
-              sortOrder ? `${baseClass}__header-cell--${sortOrder}` : ''
+              styles.headerCell,
+              sortable ? styles.headerCellSortable : ''
             ].filter(Boolean).join(' ');
 
             const cellStyle: React.CSSProperties = {
@@ -396,11 +394,11 @@ export const Table = ({
                 style={cellStyle}
                 onClick={() => sortable && handleSort(column.key)}
               >
-                <span className={`${baseClass}__header-cell-content`}>
+                <span className={styles.headerCellContent}>
                   <Label text={column.title}/>
                 </span>
                 {sortable && (
-                  <span className={`${baseClass}__sort-icon`}>
+                  <span className={styles.sortIcon}>
                     {sortOrder === 'ascend' ? '↑' : sortOrder === 'descend' ? '↓' : '⇅'}
                   </span>
                 )}
@@ -427,7 +425,7 @@ export const Table = ({
     if (!rowActions || rowActions.length === 0 || hoveredRowIndex !== rowIndex) return null;
 
     return (
-      <div className={`${baseClass}__row-actions`}>
+      <div className={styles.rowActions}>
         {rowActions.map(action => {
           let actionIcon = '';
           let actionTitle = '';
@@ -439,7 +437,7 @@ export const Table = ({
             return (
               <button
                 key={action.type}
-                className={`${baseClass}__row-action ${baseClass}__row-action--${action.type}`}
+                className={`${styles.rowAction} ${styles.rowActionEdit}`}
                 title={actionTitle}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -454,7 +452,7 @@ export const Table = ({
               <Button
                 key={action.type}
                 variant={ButtonVariant.DESTRUCTIVE}
-                className={`${baseClass}__row-action--delete`}
+                className={styles.rowActionDelete}
                 icon={<CanIcon width="16" height="16"/>}
                 onClick={() => {
                   // e.stopPropagation();
@@ -467,7 +465,7 @@ export const Table = ({
             return (
               <Button
                 key={action.type}
-                className={`fs-table__row-action`}
+                className={styles.rowAction}
                 icon={<ChevronIcon width="16" height="16"/>}
                 onClick={() => {
                   // e.stopPropagation();
@@ -489,19 +487,19 @@ export const Table = ({
 
     if (visibleData.length === 0) {
       return (
-        <div className={`${baseClass}__empty`}>
+        <div className={styles.empty}>
           <Label text="No data to display"/>
         </div>
       );
     }
 
     return (
-      <div className={`${baseClass}__body`}>
+      <div className={styles.body}>
         {visibleData.map((record, rowIndex) => {
           const rowClasses = [
-            `${baseClass}__row`,
-            enableDragAndDrop ? `${baseClass}__row--draggable` : '',
-            hoveredRowIndex === rowIndex ? `${baseClass}__row--hovered` : ''
+            styles.row,
+            enableDragAndDrop ? styles.rowDraggable : '',
+            hoveredRowIndex === rowIndex ? styles.rowHovered : ''
           ].filter(Boolean).join(' ');
 
           return (
@@ -517,7 +515,7 @@ export const Table = ({
             >
               {columns.map(column => {
                 const cellClasses = [
-                  `${baseClass}__cell`
+                  styles.cell
                 ].filter(Boolean).join(' ');
 
                 const cellStyle: React.CSSProperties = {
@@ -568,21 +566,21 @@ export const Table = ({
     const totalPages = Math.ceil(data.length / pageSize);
 
     return (
-      <div className={`${baseClass}__pagination`}>
+      <div className={styles.pagination}>
         <button
-          className={`${baseClass}__pagination-button`}
+          className={styles.paginationButton}
           disabled={currentPage === 1}
           onClick={() => { handlePageChange(currentPage - 1); }}
         >
           <Label text="Previous"/>
         </button>
 
-        <span className={`${baseClass}__pagination-info`}>
+        <span className={styles.paginationInfo}>
           <Label text={`Page ${currentPage} of ${totalPages}`}/>
         </span>
 
         <button
-          className={`${baseClass}__pagination-button`}
+          className={styles.paginationButton}
           disabled={currentPage === totalPages}
           onClick={() => { handlePageChange(currentPage + 1); }}
         >
@@ -591,7 +589,7 @@ export const Table = ({
 
         {paginationConfig.showSizeChanger && (
           <select
-            className={`${baseClass}__pagination-size-changer`}
+            className={styles.paginationSizeChanger}
             value={pageSize}
             onChange={e => { handlePageChange(1, Number(e.target.value)); }}
           >
@@ -607,7 +605,7 @@ export const Table = ({
   };
 
   const tableClasses = [
-    baseClass,
+    styles.table,
     className
   ].filter(Boolean).join(' ');
 

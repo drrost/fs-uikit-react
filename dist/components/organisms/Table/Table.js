@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import './Table.module.css';
+import styles from './Table.module.css';
 import { Label } from "../../atoms/Label";
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";
@@ -18,7 +18,6 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
     pageSizeOptions: [10, 20, 50, 100],
     showSizeChanger: false
 }, onClick, onSort, onFilter, onPageChange, onRowOrderChange, className = '', ...props }) => {
-    const baseClass = 'fs-table';
     const tableRef = useRef(null);
     // State for pagination
     const [currentPage, setCurrentPage] = useState(1);
@@ -178,24 +177,23 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
     // Render table header
     const renderHeader = () => {
         const headerClasses = [
-            `${baseClass}__header`,
-            sticky ? `${baseClass}__header--sticky` : ''
+            styles.header,
+            sticky ? styles.sticky : ''
         ].filter(Boolean).join(' ');
-        return (_jsx("div", { className: headerClasses, children: _jsx("div", { className: `${baseClass}__row`, children: columns.map(column => {
+        return (_jsx("div", { className: headerClasses, children: _jsx("div", { className: styles.row, children: columns.map(column => {
                     const sortable = column.sortable;
                     const currentSorter = sorters.find(s => s.columnKey === column.key);
                     const sortOrder = currentSorter?.order;
                     const headerCellClasses = [
-                        `${baseClass}__header-cell`,
-                        sortable ? `${baseClass}__header-cell--sortable` : '',
-                        sortOrder ? `${baseClass}__header-cell--${sortOrder}` : ''
+                        styles.headerCell,
+                        sortable ? styles.headerCellSortable : ''
                     ].filter(Boolean).join(' ');
                     const cellStyle = {
                         width: column.width,
                         textAlign: column.align || cellConfig.defaultAlign,
                         justifyContent: column.align === 'right' ? 'flex-end' : column.align === 'center' ? 'center' : 'flex-start'
                     };
-                    return (_jsxs("div", { className: headerCellClasses, style: cellStyle, onClick: () => sortable && handleSort(column.key), children: [_jsx("span", { className: `${baseClass}__header-cell-content`, children: _jsx(Label, { text: column.title }) }), sortable && (_jsx("span", { className: `${baseClass}__sort-icon`, children: sortOrder === 'ascend' ? '↑' : sortOrder === 'descend' ? '↓' : '⇅' }))] }, column.key));
+                    return (_jsxs("div", { className: headerCellClasses, style: cellStyle, onClick: () => sortable && handleSort(column.key), children: [_jsx("span", { className: styles.headerCellContent, children: _jsx(Label, { text: column.title }) }), sortable && (_jsx("span", { className: styles.sortIcon, children: sortOrder === 'ascend' ? '↑' : sortOrder === 'descend' ? '↓' : '⇅' }))] }, column.key));
                 }) }) }));
     };
     // Handle row action click
@@ -211,25 +209,25 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
     const renderRowActions = (record, rowIndex) => {
         if (!rowActions || rowActions.length === 0 || hoveredRowIndex !== rowIndex)
             return null;
-        return (_jsx("div", { className: `${baseClass}__row-actions`, children: rowActions.map(action => {
+        return (_jsx("div", { className: styles.rowActions, children: rowActions.map(action => {
                 let actionIcon = '';
                 let actionTitle = '';
                 if (action.type === 'edit') {
                     actionIcon = '✎';
                     actionTitle = 'Edit';
-                    return (_jsx("button", { className: `${baseClass}__row-action ${baseClass}__row-action--${action.type}`, title: actionTitle, onClick: (e) => {
+                    return (_jsx("button", { className: `${styles.rowAction} ${styles.rowActionEdit}`, title: actionTitle, onClick: (e) => {
                             e.stopPropagation();
                             handleRowActionClick(action.type, record, rowIndex);
                         }, children: actionIcon }, action.type));
                 }
                 else if (action.type === 'delete') {
-                    return (_jsx(Button, { variant: ButtonVariant.DESTRUCTIVE, className: `${baseClass}__row-action--delete`, icon: _jsx(CanIcon, { width: "16", height: "16" }), onClick: () => {
+                    return (_jsx(Button, { variant: ButtonVariant.DESTRUCTIVE, className: styles.rowActionDelete, icon: _jsx(CanIcon, { width: "16", height: "16" }), onClick: () => {
                             // e.stopPropagation();
                             handleRowActionClick(action.type, record, rowIndex);
                         } }, action.type));
                 }
                 else if (action.type === 'check') {
-                    return (_jsx(Button, { className: `fs-table__row-action`, icon: _jsx(ChevronIcon, { width: "16", height: "16" }), onClick: () => {
+                    return (_jsx(Button, { className: styles.rowAction, icon: _jsx(ChevronIcon, { width: "16", height: "16" }), onClick: () => {
                             // e.stopPropagation();
                             handleRowActionClick(action.type, record, rowIndex);
                         } }, action.type));
@@ -241,17 +239,17 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
     const renderBody = () => {
         const visibleData = getVisibleData();
         if (visibleData.length === 0) {
-            return (_jsx("div", { className: `${baseClass}__empty`, children: _jsx(Label, { text: "No data to display" }) }));
+            return (_jsx("div", { className: styles.empty, children: _jsx(Label, { text: "No data to display" }) }));
         }
-        return (_jsx("div", { className: `${baseClass}__body`, children: visibleData.map((record, rowIndex) => {
+        return (_jsx("div", { className: styles.body, children: visibleData.map((record, rowIndex) => {
                 const rowClasses = [
-                    `${baseClass}__row`,
-                    enableDragAndDrop ? `${baseClass}__row--draggable` : '',
-                    hoveredRowIndex === rowIndex ? `${baseClass}__row--hovered` : ''
+                    styles.row,
+                    enableDragAndDrop ? styles.rowDraggable : '',
+                    hoveredRowIndex === rowIndex ? styles.rowHovered : ''
                 ].filter(Boolean).join(' ');
                 return (_jsxs("div", { className: rowClasses, draggable: enableDragAndDrop, onDragStart: e => { handleDragStart(e, rowIndex); }, onDragOver: handleDragOver, onDrop: e => { handleDrop(e, rowIndex); }, onMouseEnter: () => { setHoveredRowIndex(rowIndex); }, onMouseLeave: () => { setHoveredRowIndex(null); }, children: [columns.map(column => {
                             const cellClasses = [
-                                `${baseClass}__cell`
+                                styles.cell
                             ].filter(Boolean).join(' ');
                             const cellStyle = {
                                 width: column.width,
@@ -274,10 +272,10 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
         if (!enablePagination)
             return null;
         const totalPages = Math.ceil(data.length / pageSize);
-        return (_jsxs("div", { className: `${baseClass}__pagination`, children: [_jsx("button", { className: `${baseClass}__pagination-button`, disabled: currentPage === 1, onClick: () => { handlePageChange(currentPage - 1); }, children: _jsx(Label, { text: "Previous" }) }), _jsx("span", { className: `${baseClass}__pagination-info`, children: _jsx(Label, { text: `Page ${currentPage} of ${totalPages}` }) }), _jsx("button", { className: `${baseClass}__pagination-button`, disabled: currentPage === totalPages, onClick: () => { handlePageChange(currentPage + 1); }, children: _jsx(Label, { text: "Next" }) }), paginationConfig.showSizeChanger && (_jsx("select", { className: `${baseClass}__pagination-size-changer`, value: pageSize, onChange: e => { handlePageChange(1, Number(e.target.value)); }, children: paginationConfig.pageSizeOptions?.map(size => (_jsxs("option", { value: size, children: [size, " / page"] }, size))) }))] }));
+        return (_jsxs("div", { className: styles.pagination, children: [_jsx("button", { className: styles.paginationButton, disabled: currentPage === 1, onClick: () => { handlePageChange(currentPage - 1); }, children: _jsx(Label, { text: "Previous" }) }), _jsx("span", { className: styles.paginationInfo, children: _jsx(Label, { text: `Page ${currentPage} of ${totalPages}` }) }), _jsx("button", { className: styles.paginationButton, disabled: currentPage === totalPages, onClick: () => { handlePageChange(currentPage + 1); }, children: _jsx(Label, { text: "Next" }) }), paginationConfig.showSizeChanger && (_jsx("select", { className: styles.paginationSizeChanger, value: pageSize, onChange: e => { handlePageChange(1, Number(e.target.value)); }, children: paginationConfig.pageSizeOptions?.map(size => (_jsxs("option", { value: size, children: [size, " / page"] }, size))) }))] }));
     };
     const tableClasses = [
-        baseClass,
+        styles.table,
         className
     ].filter(Boolean).join(' ');
     return (_jsxs("div", { ref: tableRef, className: tableClasses, ...props, children: [renderHeader(), renderBody(), renderPagination()] }));
