@@ -1,0 +1,12 @@
+/* DeleteConfirmationPopup Component Styles */
+.fs-delete-confirmation-popup__content {
+  margin-bottom: 20px;
+}
+
+.fs-delete-confirmation-popup__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
