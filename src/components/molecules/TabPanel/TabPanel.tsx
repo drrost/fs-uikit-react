@@ -5,7 +5,7 @@ import { ParagraphSize } from '../../atoms/Label/Label';
 
 export interface TabItem {
   id: string;
-  label: React.ReactNode;
+  label: string;
   disabled?: boolean;
 }
 
@@ -77,7 +77,7 @@ export const TabPanel = ({
                 )}
               />
               <Label
-                text={tab.label as string}
+                text={tab.label}
                 paragraphSize={ParagraphSize.SIZE_18}
                 className={cn(
                   styles.fsTabPanelTabLabel,
