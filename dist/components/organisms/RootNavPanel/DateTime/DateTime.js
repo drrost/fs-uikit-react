@@ -1,20 +1,14 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
-import './DateTime.module.css';
+import styles from './DateTime.module.css';
 import { Label } from "../../../atoms/Label";
 import { HeadingSize, LabelType } from "../../../atoms/Label/Label";
-/**
- * DateTime component that displays current time and date
- * and updates automatically every second
- */
 export const DateTime = ({ className = '', blink = false }) => {
     const [dateTime, setDateTime] = useState(new Date());
     useEffect(() => {
-        // Update time every second
         const timer = setInterval(() => {
             setDateTime(new Date());
         }, 1000);
-        // Clean up the interval on component unmount
         return () => { clearInterval(timer); };
     }, []);
     // Format: 'mm:HH dd.MM.YYYY'
@@ -24,6 +18,6 @@ export const DateTime = ({ className = '', blink = false }) => {
     const month = String(dateTime.getMonth() + 1).padStart(2, '0');
     const year = dateTime.getFullYear();
     const dateString = `${day}.${month}.${year}`;
-    return (_jsx("div", { className: `fs-date-time ${className}`, children: _jsxs("div", { className: "fs-date-time__content", children: [_jsx(Label, { text: hours, type: LabelType.HEADING, headingSize: HeadingSize.S, className: "fs-date-time__hours" }), _jsx(Label, { text: ':', type: LabelType.HEADING, headingSize: HeadingSize.S, className: `fs-date-time__colon${blink ? ' fs-date-time__colon--blink' : ''}` }), _jsx(Label, { text: minutes, type: LabelType.HEADING, headingSize: HeadingSize.S, className: "fs-date-time__minutes" }), _jsx(Label, { text: dateString, type: LabelType.HEADING, headingSize: HeadingSize.S, className: "fs-date-time__date" })] }) }));
+    return (_jsx("div", { className: [styles.container, className].filter(Boolean).join(' '), children: _jsxs("div", { className: styles.content, children: [_jsx(Label, { text: hours, type: LabelType.HEADING, headingSize: HeadingSize.S, className: styles.hours }), _jsx(Label, { text: ':', type: LabelType.HEADING, headingSize: HeadingSize.S, className: [styles.colon, blink ? styles.blink : ''].filter(Boolean).join(' ') }), _jsx(Label, { text: minutes, type: LabelType.HEADING, headingSize: HeadingSize.S, className: styles.minutes }), _jsx(Label, { text: dateString, type: LabelType.HEADING, headingSize: HeadingSize.S, className: styles.date })] }) }));
 };
 export default DateTime;

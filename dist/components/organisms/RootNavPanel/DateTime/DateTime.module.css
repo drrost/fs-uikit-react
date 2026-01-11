@@ -1,32 +1,32 @@
-/* DateTime Component Styles */
-.fs-date-time {
+/* DateTime Component Styles (CSS Modules, similar to Label) */
+.container {
   display: inline-block;
   white-space: nowrap;
 }
 
-.fs-date-time__content {
+.content {
   display: flex;
   align-items: center;
 }
 
-.fs-date-time__hours,
-.fs-date-time__minutes,
-.fs-date-time__date {
+.hours,
+.minutes,
+.date {
   display: inline-block;
   color: white;
 }
 
-.fs-date-time__date {
+.date {
   margin-left: 0.5rem;
 }
 
-.fs-date-time__colon {
+.colon {
   display: inline-block;
   color: white;
   margin: 0 0.15rem 0.15rem 0;
 }
 
-.fs-date-time__colon--blink {
+.blink {
   animation: blink 1s infinite;
 }
 

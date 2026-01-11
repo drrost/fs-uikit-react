@@ -1,34 +1,21 @@
 import {useEffect, useState} from 'react';
-import './DateTime.module.css';
+import styles from './DateTime.module.css';
 import {Label} from "../../../atoms/Label";
 import {HeadingSize, LabelType} from "../../../atoms/Label/Label";
 
 export interface DateTimeProps {
-  /**
-   * Optional additional className
-   */
   className?: string;
-  /**
-   * Whether the colon between hours and minutes should blink
-   * @default false
-   */
   blink?: boolean;
 }
 
-/**
- * DateTime component that displays current time and date
- * and updates automatically every second
- */
 export const DateTime = ({ className = '', blink = false }: DateTimeProps) => {
   const [dateTime, setDateTime] = useState(new Date());
 
   useEffect(() => {
-    // Update time every second
     const timer = setInterval(() => {
       setDateTime(new Date());
     }, 1000);
 
-    // Clean up the interval on component unmount
     return () => { clearInterval(timer); };
   }, []);
 
@@ -42,31 +29,31 @@ export const DateTime = ({ className = '', blink = false }: DateTimeProps) => {
   const dateString = `${day}.${month}.${year}`;
 
   return (
-    <div className={`fs-date-time ${className}`}>
-      <div className="fs-date-time__content">
+    <div className={[styles.container, className].filter(Boolean).join(' ')}>
+      <div className={styles.content}>
         <Label
           text={hours}
           type={LabelType.HEADING}
           headingSize={HeadingSize.S}
-          className="fs-date-time__hours"
+          className={styles.hours}
         />
         <Label
           text={':'}
           type={LabelType.HEADING}
           headingSize={HeadingSize.S}
-          className={`fs-date-time__colon${blink ? ' fs-date-time__colon--blink' : ''}`}
+          className={[styles.colon, blink ? styles.blink : ''].filter(Boolean).join(' ')}
         />
         <Label
           text={minutes}
           type={LabelType.HEADING}
           headingSize={HeadingSize.S}
-          className="fs-date-time__minutes"
+          className={styles.minutes}
         />
         <Label
           text={dateString}
           type={LabelType.HEADING}
           headingSize={HeadingSize.S}
-          className="fs-date-time__date"
+          className={styles.date}
         />
       </div>
     </div>

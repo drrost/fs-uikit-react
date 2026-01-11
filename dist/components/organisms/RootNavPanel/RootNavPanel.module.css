@@ -29,6 +29,7 @@
 
 .logo {
   margin-right: 12px;
+  display: flex;
 }
 
 .label {

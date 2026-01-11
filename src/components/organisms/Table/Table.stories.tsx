@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Table, TableColumn, TableProps} from './Table';
-import {StatusTagType} from '@/components/molecules/StatusTag/StatusTag';
+import {StatusTagType} from "../../molecules/StatusTag/StatusTag";
 
 export default {
   title: 'Organisms/Table',
