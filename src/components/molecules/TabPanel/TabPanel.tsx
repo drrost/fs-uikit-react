@@ -34,9 +34,9 @@ export const TabPanel = ({
   };
 
   return (
-    <div className={cn(styles.fsTabPanel, className)}>
-      <div className={styles.fsTabPanelTabs}>
-        <div className={styles.fsTabPanelTabsbottom} />
+    <div className={cn(styles.container, className)}>
+      <div className={styles.tabs}>
+        <div className={styles.tabsBottom} />
         {tabs.map((tab, index) => {
           const isActive = index === activeTabId;
 
@@ -44,8 +44,8 @@ export const TabPanel = ({
             <div
               key={tab.id}
               className={cn(
-                styles.fsTabPanelTab,
-                isActive && styles.fsTabPanelTabActive,
+                styles.tab,
+                isActive && styles.tabActive,
                 tab.disabled && styles.fsTabPanelTabDisabled
               )}
               onClick={() => handleTabClick(index, tab.disabled)}
@@ -54,34 +54,34 @@ export const TabPanel = ({
             >
               <div
                 className={cn(
-                  styles.fsTabPanelTopIndicator,
-                  isActive && styles.fsTabPanelTopIndicatorActive
+                  styles.topIndicator,
+                  isActive && styles.topIndicatorActive
                 )}
               />
               <div
                 className={cn(
-                  styles.fsTabPanelBottomIndicator,
-                  isActive && styles.fsTabPanelBottomIndicatorActive
+                  styles.bottomIndicator,
+                  isActive && styles.bottomIndicatorActive
                 )}
               />
               <div
                 className={cn(
-                  styles.fsTabPanelLeftIndicator,
-                  isActive && styles.fsTabPanelLeftIndicatorActive
+                  styles.leftIndicator,
+                  isActive && styles.leftIndicatorActive
                 )}
               />
               <div
                 className={cn(
-                  styles.fsTabPanelRightIndicator,
-                  isActive && styles.fsTabPanelRightIndicatorActive
+                  styles.rightIndicator,
+                  isActive && styles.rightIndicatorActive
                 )}
               />
               <Label
                 text={tab.label}
                 paragraphSize={ParagraphSize.SIZE_18}
                 className={cn(
-                  styles.fsTabPanelTabLabel,
-                  isActive && styles.fsTabPanelTabLabelActive
+                  styles.label,
+                  isActive && styles.labelActive
                 )}
               />
             </div>

@@ -13,9 +13,9 @@ export const TabPanel = ({ tabs, initialActiveTab = 0, onTabChange, className = 
         setActiveTabId(tabId);
         onTabChange?.(tabId);
     };
-    return (_jsx("div", { className: cn(styles.fsTabPanel, className), children: _jsxs("div", { className: styles.fsTabPanelTabs, children: [_jsx("div", { className: styles.fsTabPanelTabsbottom }), tabs.map((tab, index) => {
+    return (_jsx("div", { className: cn(styles.container, className), children: _jsxs("div", { className: styles.tabs, children: [_jsx("div", { className: styles.tabsBottom }), tabs.map((tab, index) => {
                     const isActive = index === activeTabId;
-                    return (_jsxs("div", { className: cn(styles.fsTabPanelTab, isActive && styles.fsTabPanelTabActive, tab.disabled && styles.fsTabPanelTabDisabled), onClick: () => handleTabClick(index, tab.disabled), "aria-selected": isActive, role: "tab", children: [_jsx("div", { className: cn(styles.fsTabPanelTopIndicator, isActive && styles.fsTabPanelTopIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelBottomIndicator, isActive && styles.fsTabPanelBottomIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelLeftIndicator, isActive && styles.fsTabPanelLeftIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelRightIndicator, isActive && styles.fsTabPanelRightIndicatorActive) }), _jsx(Label, { text: tab.label, paragraphSize: ParagraphSize.SIZE_18, className: cn(styles.fsTabPanelTabLabel, isActive && styles.fsTabPanelTabLabelActive) })] }, tab.id));
+                    return (_jsxs("div", { className: cn(styles.tab, isActive && styles.tabActive, tab.disabled && styles.fsTabPanelTabDisabled), onClick: () => handleTabClick(index, tab.disabled), "aria-selected": isActive, role: "tab", children: [_jsx("div", { className: cn(styles.topIndicator, isActive && styles.topIndicatorActive) }), _jsx("div", { className: cn(styles.bottomIndicator, isActive && styles.bottomIndicatorActive) }), _jsx("div", { className: cn(styles.leftIndicator, isActive && styles.leftIndicatorActive) }), _jsx("div", { className: cn(styles.rightIndicator, isActive && styles.rightIndicatorActive) }), _jsx(Label, { text: tab.label, paragraphSize: ParagraphSize.SIZE_18, className: cn(styles.label, isActive && styles.labelActive) })] }, tab.id));
                 })] }) }));
 };
 export default TabPanel;
