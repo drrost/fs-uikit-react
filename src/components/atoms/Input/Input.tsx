@@ -368,15 +368,40 @@ export const Input = ({
           </div>
         )}
         <div 
-          className={`${inputClasses} ${styles.select}`}
+          className={`${inputClasses} ${styles.select} ${type === InputType.MULTISELECT ? styles.selectMultiselect : ''}`}
           onClick={() => !disabled && setIsOpen(!isOpen)}
         >
-          {type === InputType.MULTISELECT 
-            ? (selectedLabels.length > 0 
-                ? selectedLabels.join(', ') 
-                : placeholder || 'Оберіть значення')
-            : (selectedLabel || placeholder)
-          }
+          {type === InputType.MULTISELECT ? (
+            selectedValues.length > 0 ? (
+              <div className={styles.chipsContainer}>
+                {selectedValues.map((val) => {
+                  const label = options.find(o => o.value === val)?.label || val;
+                  return (
+                    <span key={val} className={styles.chip} onClick={(e) => e.stopPropagation()}>
+                      {label}
+                      <span 
+                        className={styles.chipRemove}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const option = options.find(o => o.value === val);
+                          if (option) {
+                            handleOptionSelect(option as SelectOption, e as unknown as React.MouseEvent);
+                          }
+                        }}
+                        title="Remove"
+                      >
+                        ×
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+            ) : (
+              <span className={styles.placeholder}>{placeholder || 'Оберіть значення'}</span>
+            )
+          ) : (
+            <span>{selectedLabel || placeholder}</span>
+          )}
           <span className={`${styles.selectArrow} ${isOpen ? styles.open : ''}`}>▼</span>
         </div>
 

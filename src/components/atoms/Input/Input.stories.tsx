@@ -25,6 +25,7 @@ export default {
           InputType.TEL,
           InputType.URL,
           InputType.SELECT,
+          InputType.MULTISELECT,
           InputType.TIME
         ] 
       },
@@ -278,6 +279,36 @@ export const InputTypesWithLeftIcons = () => (
     <Input placeholder="Textarea with icon" type={InputType.TEXT_AREA} leftIcon={<UserIcon width={16} height={16} />} />
   </div>
 );
+
+export const MultiselectExample = () => {
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const options = [
+    { value: 'kiev', label: 'Київ' },
+    { value: 'lviv', label: 'Львів' },
+    { value: 'kharkiv', label: 'Харків' },
+    { value: 'odesa', label: 'Одеса' },
+    { value: 'dnipro', label: 'Дніпро' },
+  ];
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const next = e.target.value as unknown as string[];
+    setSelected(next);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '480px' }}>
+      <Input
+        placeholder="Виберіть міста"
+        type={InputType.MULTISELECT}
+        options={options}
+        value={selected}
+        onChange={handleChange}
+      />
+      <div>Обрано: {selected.join(', ') || 'нічого'}</div>
+    </div>
+  );
+};
 
 export const FormExample = () => {
   const [formData, setFormData] = useState({
