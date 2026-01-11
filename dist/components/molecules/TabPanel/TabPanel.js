@@ -1,37 +1,21 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from 'react';
-import './TabPanel.module.css';
-import { Label } from "../../atoms/Label";
-import { ParagraphSize } from "../../atoms/Label/Label";
-/**
- * TabPanel component for switching between different content views
- */
-export const TabPanel = ({ tabs, initialActiveTab, onTabChange, className = '', }) => {
-    // Initialize with initialActiveTab or first tab
-    const [activeTabId, setActiveTabId] = useState(initialActiveTab || 0);
-    // Handle tab click - internal state management
+import styles from './TabPanel.module.css';
+import { Label } from '../../atoms/Label';
+import { ParagraphSize } from '../../atoms/Label/Label';
+// Small helper to compose class names
+const cn = (...v) => v.filter(Boolean).join(' ');
+export const TabPanel = ({ tabs, initialActiveTab = 0, onTabChange, className = '', }) => {
+    const [activeTabId, setActiveTabId] = useState(initialActiveTab);
     const handleTabClick = (tabId, disabled) => {
         if (disabled)
             return;
         setActiveTabId(tabId);
-        // Notify via callback if provided
-        if (onTabChange) {
-            onTabChange(tabId);
-        }
+        onTabChange?.(tabId);
     };
-    const baseClass = 'fs-tab-panel';
-    const tabsClass = `${baseClass}__tabs`;
-    const tabsBottomClass = `${baseClass}__tabsbottom`;
-    // Find the active tab
-    // const activeTab = tabs.find(tab => tab.id === activeTabId);
-    return (_jsx("div", { className: `${baseClass} ${className}`, children: _jsxs("div", { className: tabsClass, children: [_jsx("div", { className: tabsBottomClass }), tabs.map((tab, index) => {
+    return (_jsx("div", { className: cn(styles.fsTabPanel, className), children: _jsxs("div", { className: styles.fsTabPanelTabs, children: [_jsx("div", { className: styles.fsTabPanelTabsbottom }), tabs.map((tab, index) => {
                     const isActive = index === activeTabId;
-                    const tabClass = `${baseClass}__tab ${isActive ? `${baseClass}__tab--active` : ''} ${tab.disabled ? `${baseClass}__tab--disabled` : ''}`;
-                    const topIndicatorClass = `${baseClass}__top-indicator ${isActive ? `${baseClass}__top-indicator--active` : ''}`;
-                    const leftIndicatorClass = `${baseClass}__left-indicator ${isActive ? `${baseClass}__left-indicator--active` : ''}`;
-                    const rightIndicatorClass = `${baseClass}__right-indicator ${isActive ? `${baseClass}__right-indicator--active` : ''}`;
-                    const bottomIndicatorClass = `${baseClass}__bottom-indicator ${isActive ? `${baseClass}__bottom-indicator--active` : ''}`;
-                    return (_jsxs("div", { className: tabClass, onClick: () => { handleTabClick(index, tab.disabled); }, "aria-selected": isActive, role: "tab", children: [_jsx("div", { className: topIndicatorClass }), _jsx("div", { className: bottomIndicatorClass }), _jsx("div", { className: leftIndicatorClass }), _jsx("div", { className: rightIndicatorClass }), _jsx(Label, { text: tab.label, paragraphSize: ParagraphSize.SIZE_18, className: `${baseClass}__tab-label` })] }, tab.id));
+                    return (_jsxs("div", { className: cn(styles.fsTabPanelTab, isActive && styles.fsTabPanelTabActive, tab.disabled && styles.fsTabPanelTabDisabled), onClick: () => handleTabClick(index, tab.disabled), "aria-selected": isActive, role: "tab", children: [_jsx("div", { className: cn(styles.fsTabPanelTopIndicator, isActive && styles.fsTabPanelTopIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelBottomIndicator, isActive && styles.fsTabPanelBottomIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelLeftIndicator, isActive && styles.fsTabPanelLeftIndicatorActive) }), _jsx("div", { className: cn(styles.fsTabPanelRightIndicator, isActive && styles.fsTabPanelRightIndicatorActive) }), _jsx(Label, { text: tab.label, paragraphSize: ParagraphSize.SIZE_18, className: cn(styles.fsTabPanelTabLabel, isActive && styles.fsTabPanelTabLabelActive) })] }, tab.id));
                 })] }) }));
 };
 export default TabPanel;
