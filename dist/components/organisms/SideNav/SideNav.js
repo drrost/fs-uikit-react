@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import React, { useCallback, useEffect, useState } from 'react';
-import './SideNav.css';
+import './SideNav.module.css';
 import { Label } from "../../atoms/Label";
 import { HeadingSize, LabelType, ParagraphSize } from "../../atoms/Label/Label";
 import ChevronIcon from "../../../assets/icons/ChevronIcon";

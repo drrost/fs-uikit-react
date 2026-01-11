@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
-import './DateTime.css';
+import './DateTime.module.css';
 import { Label } from "../../../atoms/Label";
 import { HeadingSize, LabelType } from "../../../atoms/Label/Label";
 /**

@@ -1,4 +1,4 @@
-import './Table.css';
+import './Table.module.css';
 export interface SorterResult {
     columnKey: string;
     order: 'ascend' | 'descend';

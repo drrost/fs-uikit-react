@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import ModalPopup, { ModalSizeV1 } from '../ModalPopup/ModalPopup';
-import './DeleteConfirmationPopup.css';
+import './DeleteConfirmationPopup.module.css';
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";
 /**

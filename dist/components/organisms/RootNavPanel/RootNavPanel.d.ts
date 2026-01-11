@@ -1,4 +1,4 @@
-import './RootNavPanel.css';
+import './RootNavPanel.module.css';
 export interface RootNavPanelProps {
     /**
      * Optional additional className

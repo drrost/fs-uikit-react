@@ -1,5 +1,5 @@
 import {DateTime} from './DateTime';
-import './RootNavPanel.css';
+import './RootNavPanel.module.css';
 import {useCallback, useEffect, useState} from 'react';
 import {Logo} from "../../atoms/Logo";
 import {Label} from "../../atoms/Label";

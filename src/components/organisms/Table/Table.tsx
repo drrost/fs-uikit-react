@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import './Table.css';
+import './Table.module.css';
 import {Label} from "../../atoms/Label";
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";

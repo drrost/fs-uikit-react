@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import './ModalPopup.css';
+import './ModalPopup.module.css';
 import {Label} from "../../atoms/Label";
 import {HeadingSize, LabelType} from "../../atoms/Label/Label";
 import CloseIcon from "../../../assets/icons/CloseIcon";

@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import './Table.css';
+import './Table.module.css';
 import { Label } from "../../atoms/Label";
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";

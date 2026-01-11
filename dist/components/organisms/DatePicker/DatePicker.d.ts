@@ -1,4 +1,4 @@
-import './DatePicker.css';
+import './DatePicker.module.css';
 export interface DatePickerProps {
     /**
      * Selected date value in dd.MM.YYYY format

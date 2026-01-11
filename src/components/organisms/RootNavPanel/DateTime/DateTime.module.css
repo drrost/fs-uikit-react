@@ -1,0 +1,40 @@
+/* DateTime Component Styles */
+.fs-date-time {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.fs-date-time__content {
+  display: flex;
+  align-items: center;
+}
+
+.fs-date-time__hours,
+.fs-date-time__minutes,
+.fs-date-time__date {
+  display: inline-block;
+  color: white;
+}
+
+.fs-date-time__date {
+  margin-left: 0.5rem;
+}
+
+.fs-date-time__colon {
+  display: inline-block;
+  color: white;
+  margin: 0 0.15rem 0.15rem 0;
+}
+
+.fs-date-time__colon--blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

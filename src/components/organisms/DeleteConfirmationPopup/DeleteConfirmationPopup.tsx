@@ -1,5 +1,5 @@
 import ModalPopup, {ModalPopupProps, ModalSizeV1} from '../ModalPopup/ModalPopup';
-import './DeleteConfirmationPopup.css';
+import './DeleteConfirmationPopup.module.css';
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
 

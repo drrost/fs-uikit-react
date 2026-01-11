@@ -1,5 +1,5 @@
 import { ModalPopupProps } from '../ModalPopup/ModalPopup';
-import './DeleteConfirmationPopup.css';
+import './DeleteConfirmationPopup.module.css';
 export type DeleteConfirmationPopupProps = Omit<ModalPopupProps, 'primaryButtonText' | 'secondaryButtonText' | 'onPrimaryButtonClick' | 'onSecondaryButtonClick' | 'children' | 'title'> & {
     name: string;
     /**

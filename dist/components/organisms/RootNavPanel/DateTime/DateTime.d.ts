@@ -1,4 +1,4 @@
-import './DateTime.css';
+import './DateTime.module.css';
 export interface DateTimeProps {
     /**
      * Optional additional className
