@@ -1,4 +1,3 @@
-import './Logo.module.css';
 export interface LogoProps {
     /**
      * Optional additional className

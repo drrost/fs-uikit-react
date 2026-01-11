@@ -4,7 +4,7 @@ import React, {
   useImperativeHandle,
   useState
 } from 'react';
-import './ToastContainer.module.css';
+import styles from './ToastContainer.module.css';
 import Toast, {ToastType} from './Toast';
 
 export interface ToastItem {
@@ -51,9 +51,8 @@ export const ToastContainer = forwardRef<ToastContainerRef, ToastContainerProps>
     removeToast
   }));
 
-  const baseClass = 'fs-toast-container';
   const containerClasses = [
-    baseClass,
+    styles.toastContainer,
     className
   ].filter(Boolean).join(' ');
 

@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
-import './StickyPanel.module.css';
+import styles from './StickyPanel.module.css';
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";
 /**
@@ -8,7 +8,6 @@ import { ButtonVariant } from "../../atoms/Button/Button";
  * Used for form actions like save, cancel, delete
  */
 export const StickyPanel = ({ primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, primaryButtonLoading = false, secondaryButtonText, onSecondaryButtonClick, destructiveButtonText, onDestructiveButtonClick, className = '', children, }) => {
-    const baseClass = 'fs-sticky-panel';
     const panelRef = useRef(null);
     const [width, setWidth] = useState('100%');
     useEffect(() => {
@@ -34,6 +33,6 @@ export const StickyPanel = ({ primaryButtonText, onPrimaryButtonClick, primaryBu
     const style = {
         width,
     };
-    return (_jsx("div", { className: `${baseClass} ${className}`, ref: panelRef, style: style, children: _jsxs("div", { className: `${baseClass}__content`, children: [children, _jsxs("div", { className: `${baseClass}__buttons`, children: [destructiveButtonText && onDestructiveButtonClick && (_jsx(Button, { title: destructiveButtonText, variant: ButtonVariant.DESTRUCTIVE, onClick: onDestructiveButtonClick, className: `${baseClass}__button` })), _jsxs("div", { className: `${baseClass}__primary-actions`, children: [primaryButtonText && onPrimaryButtonClick && (_jsx(Button, { title: primaryButtonText, variant: ButtonVariant.PRIMARY, onClick: onPrimaryButtonClick, disabled: primaryButtonDisabled, loading: primaryButtonLoading, className: `${baseClass}__button` })), secondaryButtonText && onSecondaryButtonClick && (_jsx(Button, { title: secondaryButtonText, variant: ButtonVariant.SECONDARY, onClick: onSecondaryButtonClick, className: `${baseClass}__button` }))] })] })] }) }));
+    return (_jsx("div", { className: [styles.panel, className].filter(Boolean).join(' '), ref: panelRef, style: style, children: _jsxs("div", { className: styles.content, children: [children, _jsxs("div", { className: styles.buttons, children: [destructiveButtonText && onDestructiveButtonClick && (_jsx(Button, { title: destructiveButtonText, variant: ButtonVariant.DESTRUCTIVE, onClick: onDestructiveButtonClick, className: styles.button })), _jsxs("div", { className: styles.primaryActions, children: [primaryButtonText && onPrimaryButtonClick && (_jsx(Button, { title: primaryButtonText, variant: ButtonVariant.PRIMARY, onClick: onPrimaryButtonClick, disabled: primaryButtonDisabled, loading: primaryButtonLoading, className: styles.button })), secondaryButtonText && onSecondaryButtonClick && (_jsx(Button, { title: secondaryButtonText, variant: ButtonVariant.SECONDARY, onClick: onSecondaryButtonClick, className: styles.button }))] })] })] }) }));
 };
 export default StickyPanel;

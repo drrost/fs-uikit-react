@@ -1,5 +1,4 @@
 import React from 'react';
-import './StickyPanel.module.css';
 export interface StickyPanelProps {
     /**
      * Primary button text

@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import './StickyPanel.module.css';
+import styles from './StickyPanel.module.css';
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
 
@@ -62,7 +62,6 @@ export const StickyPanel = ({
   className = '',
   children,
 }: StickyPanelProps) => {
-  const baseClass = 'fs-sticky-panel';
   const panelRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<string>('100%');
 
@@ -94,19 +93,19 @@ export const StickyPanel = ({
   };
 
   return (
-    <div className={`${baseClass} ${className}`} ref={panelRef} style={style}>
-      <div className={`${baseClass}__content`}>
+    <div className={[styles.panel, className].filter(Boolean).join(' ')} ref={panelRef} style={style}>
+      <div className={styles.content}>
         {children}
-        <div className={`${baseClass}__buttons`}>
+        <div className={styles.buttons}>
           {destructiveButtonText && onDestructiveButtonClick && (
             <Button
               title={destructiveButtonText}
               variant={ButtonVariant.DESTRUCTIVE}
               onClick={onDestructiveButtonClick}
-              className={`${baseClass}__button`}
+              className={styles.button}
             />
           )}
-          <div className={`${baseClass}__primary-actions`}>
+          <div className={styles.primaryActions}>
             {primaryButtonText && onPrimaryButtonClick && (
               <Button
                 title={primaryButtonText}
@@ -114,7 +113,7 @@ export const StickyPanel = ({
                 onClick={onPrimaryButtonClick}
                 disabled={primaryButtonDisabled}
                 loading={primaryButtonLoading}
-                className={`${baseClass}__button`}
+                className={styles.button}
               />
             )}
             {secondaryButtonText && onSecondaryButtonClick && (
@@ -122,7 +121,7 @@ export const StickyPanel = ({
                 title={secondaryButtonText}
                 variant={ButtonVariant.SECONDARY}
                 onClick={onSecondaryButtonClick}
-                className={`${baseClass}__button`}
+                className={styles.button}
               />
             )}
           </div>

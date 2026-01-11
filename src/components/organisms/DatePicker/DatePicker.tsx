@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import './DatePicker.module.css';
+import styles from './DatePicker.module.css';
 import {Input} from "../../atoms/Input";
 import {InputType} from "../../atoms/Input/Input";
 
@@ -147,7 +147,7 @@ export const DatePicker = ({
 
     // Add empty cells for days before the first day of the month
     for (let i = 0; i < firstDayAdjusted; i++) {
-      days.push(<div key={`empty-${i}`} className="fs-date-picker__day fs-date-picker__day--empty"></div>);
+      days.push(<div key={`empty-${i}`} className={[styles.day, styles.empty].join(' ')}></div>);
     }
 
     // Add days of the month
@@ -162,7 +162,7 @@ export const DatePicker = ({
       days.push(
         <div 
           key={`day-${i}`} 
-          className={`fs-date-picker__day ${isSelected ? 'fs-date-picker__day--selected' : ''}`}
+          className={[styles.day, isSelected ? styles.selected : ''].filter(Boolean).join(' ')}
           onClick={() => { handleDateSelect(date); }}
         >
           {i}
@@ -222,17 +222,14 @@ export const DatePicker = ({
     return date.toLocaleString('uk-UA', { month: 'long' });
   };
 
-  const baseClass = 'fs-date-picker';
   const containerClasses = [
-    baseClass,
-    disabled ? `${baseClass}--disabled` : '',
-    error ? `${baseClass}--error` : '',
+    styles.datePicker,
     className
   ].filter(Boolean).join(' ');
 
   return (
     <div className={containerClasses}>
-      <div className={`${baseClass}__input-container`} ref={inputRef}>
+      <div className={styles.inputContainer} ref={inputRef}>
         <Input
           type={InputType.TEXT}
           value={inputValue}
@@ -243,48 +240,48 @@ export const DatePicker = ({
           errorMessage={errorMessage}
           onChange={handleInputChange}
           // onClick={toggleCalendar}
-          className={`${baseClass}__input`}
+          className={styles.input}
         />
       </div>
 
       {isCalendarOpen && (
-        <div className={`${baseClass}__calendar`} ref={calendarRef}>
-          <div className={`${baseClass}__calendar-header`}>
+        <div className={styles.calendar} ref={calendarRef}>
+          <div className={styles.calendarHeader}>
             <button 
-              className={`${baseClass}__nav-button`}
+              className={styles.navButton}
               onClick={handlePrevMonth}
             >
               &lt;
             </button>
-            <div className={`${baseClass}__month-year`}>
+            <div className={styles.monthYear}>
               {formatMonthName(currentMonth)} {currentMonth.getFullYear()}
             </div>
             <button 
-              className={`${baseClass}__nav-button`}
+              className={styles.navButton}
               onClick={handleNextMonth}
             >
               &gt;
             </button>
           </div>
 
-          <div className={`${baseClass}__weekdays`}>
-            <div className={`${baseClass}__weekday`}>Пн</div>
-            <div className={`${baseClass}__weekday`}>Вт</div>
-            <div className={`${baseClass}__weekday`}>Ср</div>
-            <div className={`${baseClass}__weekday`}>Чт</div>
-            <div className={`${baseClass}__weekday`}>Пт</div>
-            <div className={`${baseClass}__weekday`}>Сб</div>
-            <div className={`${baseClass}__weekday`}>Нд</div>
+          <div className={styles.weekdays}>
+            <div className={styles.weekday}>Пн</div>
+            <div className={styles.weekday}>Вт</div>
+            <div className={styles.weekday}>Ср</div>
+            <div className={styles.weekday}>Чт</div>
+            <div className={styles.weekday}>Пт</div>
+            <div className={styles.weekday}>Сб</div>
+            <div className={styles.weekday}>Нд</div>
           </div>
 
-          <div className={`${baseClass}__days`}>
+          <div className={styles.days}>
             {generateCalendarDays()}
           </div>
         </div>
       )}
 
       {error && errorMessage && (
-        <div className={`${baseClass}__error-message`}>
+        <div className={styles.errorMessage}>
           {errorMessage}
         </div>
       )}

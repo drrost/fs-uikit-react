@@ -1,5 +1,4 @@
 import React from 'react';
-import './ModalPopup.module.css';
 export declare enum ModalSizeV1 {
     SMALL = "SMALL",
     BIG = "BIG",

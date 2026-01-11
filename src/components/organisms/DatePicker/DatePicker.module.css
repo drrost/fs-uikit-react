@@ -1,26 +1,30 @@
-.fs-date-picker {
+.datePicker {
   display: flex;
   flex-direction: column;
   width: 100%;
   font-family: var(--font-family);
 }
 
-.fs-date-picker__required {
+.required {
   color: var(--color-error);
   margin-left: 4px;
 }
 
-.fs-date-picker__input-container {
+.inputContainer {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.fs-date-picker__input {
+.input {
   width: 100%;
 }
 
-.fs-date-picker__calendar {
+.inputError {
+  border-color: var(--color-error);
+}
+
+.calendar {
   position: absolute;
   z-index: 10;
   margin-top: 4px;
@@ -32,19 +36,19 @@
   padding: 12px;
 }
 
-.fs-date-picker__calendar-header {
+.calendarHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
 }
 
-.fs-date-picker__month-year {
+.monthYear {
   font-weight: bold;
   text-transform: capitalize;
 }
 
-.fs-date-picker__nav-button {
+.navButton {
   background: none;
   border: none;
   cursor: pointer;
@@ -53,31 +57,31 @@
   border-radius: 4px;
 }
 
-.fs-date-picker__nav-button:hover {
+.navButton:hover {
   background-color: var(--color-background-hover);
 }
 
-.fs-date-picker__weekdays {
+.weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
   margin-bottom: 8px;
 }
 
-.fs-date-picker__weekday {
+.weekday {
   text-align: center;
   font-weight: bold;
   font-size: 12px;
   padding: 4px;
 }
 
-.fs-date-picker__days {
+.days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
 }
 
-.fs-date-picker__day {
+.day {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -87,25 +91,21 @@
   font-size: 14px;
 }
 
-.fs-date-picker__day:hover:not(.fs-date-picker__day--empty):not(.fs-date-picker__day--selected) {
+.day:hover:not(.empty):not(.selected) {
   background-color: var(--color-background-hover);
 }
 
-.fs-date-picker__day--selected {
+.selected {
   background-color: var(--color-primary);
   color: white;
 }
 
-.fs-date-picker__day--empty {
+.empty {
   cursor: default;
 }
 
-.fs-date-picker__error-message {
+.errorMessage {
   color: var(--color-error);
   font-size: 12px;
   margin-top: 4px;
-}
-
-.fs-date-picker--error .fs-date-picker__input {
-  border-color: var(--color-error);
 }

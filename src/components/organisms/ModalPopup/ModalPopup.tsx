@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import './ModalPopup.module.css';
+import styles from './ModalPopup.module.css';
 import {Label} from "../../atoms/Label";
 import {HeadingSize, LabelType} from "../../atoms/Label/Label";
 import CloseIcon from "../../../assets/icons/CloseIcon";
@@ -74,11 +74,14 @@ export const ModalPopup = ({
   ...props
 }: ModalPopupProps) => {
 
-  const baseClass = 'fs-modal-popup';
-  const sizeClass = `${baseClass}--${size.toLowerCase()}`;
+  const sizeClass = size === ModalSizeV1.SMALL
+    ? styles.small
+    : size === ModalSizeV1.BIG
+      ? styles.big
+      : styles.fullscreen;
 
   const modalClasses = [
-    baseClass,
+    styles.modal,
     sizeClass,
     className
   ].filter(Boolean).join(' ');
@@ -108,24 +111,24 @@ export const ModalPopup = ({
   }, [onClose]);
 
   return (
-    <div className={`${baseClass}__backdrop`} onClick={handleBackdropClick}>
+    <div className={styles.backdrop} onClick={handleBackdropClick}>
       <div className={modalClasses} {...props}>
-        <div className={`${baseClass}__header`}>
+        <div className={styles.header}>
           <Label 
             text={title}
             type={LabelType.HEADING}
             headingSize={HeadingSize.M}
-            className={`${baseClass}__title`}
+            className={styles.title}
           />
-          <div className={`${baseClass}__close-icon`} onClick={onClose}>
+          <div className={styles.closeIcon} onClick={onClose}>
             <CloseIcon />
           </div>
         </div>
-        <div className={`${baseClass}__content`}>
+        <div className={styles.content}>
           {children}
         </div>
         {(primaryButtonText || secondaryButtonText) && (
-          <div className={`${baseClass}__footer`}>
+          <div className={styles.footer}>
             {primaryButtonText && (
               <Button
                 variant={ButtonVariant.PRIMARY}

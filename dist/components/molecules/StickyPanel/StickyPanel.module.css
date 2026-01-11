@@ -1,5 +1,5 @@
 /* StickyPanel Base Styles */
-.fs-sticky-panel {
+.panel {
   position: absolute;
   bottom: 0;
   right: 0;
@@ -16,13 +16,13 @@
 }
 
 /* Ensure StickyPanel doesn't exceed the width of the main content area */
-.container .fs-sticky-panel {
+:global(.container) :local(.panel) {
   width: auto;
   max-width: 100%;
   right: auto;
 }
 
-.fs-sticky-panel__content {
+.content {
   width: 100%;
   max-width: 1416px;
   padding: 0 16px;
@@ -32,7 +32,7 @@
   height: 100%;
 }
 
-.fs-sticky-panel__buttons {
+.buttons {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -40,13 +40,13 @@
   gap: 16px;
 }
 
-.fs-sticky-panel__primary-actions {
+.primaryActions {
   display: flex;
   gap: 16px;
   margin-left: auto;
 }
 
-.fs-sticky-panel__button {
+.button {
   min-width: 137px;
   height: 38px;
 }

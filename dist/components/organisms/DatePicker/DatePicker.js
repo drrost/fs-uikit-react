@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
-import './DatePicker.module.css';
+import styles from './DatePicker.module.css';
 import { Input } from "../../atoms/Input";
 import { InputType } from "../../atoms/Input/Input";
 /**
@@ -81,7 +81,7 @@ export const DatePicker = ({ value, placeholder = 'дд.мм.рррр', disabled
         const days = [];
         // Add empty cells for days before the first day of the month
         for (let i = 0; i < firstDayAdjusted; i++) {
-            days.push(_jsx("div", { className: "fs-date-picker__day fs-date-picker__day--empty" }, `empty-${i}`));
+            days.push(_jsx("div", { className: [styles.day, styles.empty].join(' ') }, `empty-${i}`));
         }
         // Add days of the month
         const selectedDate = parseDate(value);
@@ -90,7 +90,7 @@ export const DatePicker = ({ value, placeholder = 'дд.мм.рррр', disabled
             const isSelected = selectedDate?.getDate() === i &&
                 selectedDate.getMonth() === month &&
                 selectedDate.getFullYear() === year;
-            days.push(_jsx("div", { className: `fs-date-picker__day ${isSelected ? 'fs-date-picker__day--selected' : ''}`, onClick: () => { handleDateSelect(date); }, children: i }, `day-${i}`));
+            days.push(_jsx("div", { className: [styles.day, isSelected ? styles.selected : ''].filter(Boolean).join(' '), onClick: () => { handleDateSelect(date); }, children: i }, `day-${i}`));
         }
         return days;
     };
@@ -134,15 +134,12 @@ export const DatePicker = ({ value, placeholder = 'дд.мм.рррр', disabled
     const formatMonthName = (date) => {
         return date.toLocaleString('uk-UA', { month: 'long' });
     };
-    const baseClass = 'fs-date-picker';
     const containerClasses = [
-        baseClass,
-        disabled ? `${baseClass}--disabled` : '',
-        error ? `${baseClass}--error` : '',
+        styles.datePicker,
         className
     ].filter(Boolean).join(' ');
-    return (_jsxs("div", { className: containerClasses, children: [_jsx("div", { className: `${baseClass}__input-container`, ref: inputRef, children: _jsx(Input, { type: InputType.TEXT, value: inputValue, placeholder: placeholder, disabled: disabled, required: required, error: error, errorMessage: errorMessage, onChange: handleInputChange, 
+    return (_jsxs("div", { className: containerClasses, children: [_jsx("div", { className: styles.inputContainer, ref: inputRef, children: _jsx(Input, { type: InputType.TEXT, value: inputValue, placeholder: placeholder, disabled: disabled, required: required, error: error, errorMessage: errorMessage, onChange: handleInputChange, 
                     // onClick={toggleCalendar}
-                    className: `${baseClass}__input` }) }), isCalendarOpen && (_jsxs("div", { className: `${baseClass}__calendar`, ref: calendarRef, children: [_jsxs("div", { className: `${baseClass}__calendar-header`, children: [_jsx("button", { className: `${baseClass}__nav-button`, onClick: handlePrevMonth, children: "<" }), _jsxs("div", { className: `${baseClass}__month-year`, children: [formatMonthName(currentMonth), " ", currentMonth.getFullYear()] }), _jsx("button", { className: `${baseClass}__nav-button`, onClick: handleNextMonth, children: ">" })] }), _jsxs("div", { className: `${baseClass}__weekdays`, children: [_jsx("div", { className: `${baseClass}__weekday`, children: "\u041F\u043D" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u0412\u0442" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u0421\u0440" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u0427\u0442" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u041F\u0442" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u0421\u0431" }), _jsx("div", { className: `${baseClass}__weekday`, children: "\u041D\u0434" })] }), _jsx("div", { className: `${baseClass}__days`, children: generateCalendarDays() })] })), error && errorMessage && (_jsx("div", { className: `${baseClass}__error-message`, children: errorMessage }))] }));
+                    className: styles.input }) }), isCalendarOpen && (_jsxs("div", { className: styles.calendar, ref: calendarRef, children: [_jsxs("div", { className: styles.calendarHeader, children: [_jsx("button", { className: styles.navButton, onClick: handlePrevMonth, children: "<" }), _jsxs("div", { className: styles.monthYear, children: [formatMonthName(currentMonth), " ", currentMonth.getFullYear()] }), _jsx("button", { className: styles.navButton, onClick: handleNextMonth, children: ">" })] }), _jsxs("div", { className: styles.weekdays, children: [_jsx("div", { className: styles.weekday, children: "\u041F\u043D" }), _jsx("div", { className: styles.weekday, children: "\u0412\u0442" }), _jsx("div", { className: styles.weekday, children: "\u0421\u0440" }), _jsx("div", { className: styles.weekday, children: "\u0427\u0442" }), _jsx("div", { className: styles.weekday, children: "\u041F\u0442" }), _jsx("div", { className: styles.weekday, children: "\u0421\u0431" }), _jsx("div", { className: styles.weekday, children: "\u041D\u0434" })] }), _jsx("div", { className: styles.days, children: generateCalendarDays() })] })), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
 };
 export default DatePicker;

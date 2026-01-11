@@ -1,5 +1,4 @@
-/* Logo Base Styles */
-.fs-logo {
+.logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -9,23 +8,23 @@
 }
 
 /* When logo is clickable */
-.fs-logo[role="button"] {
+.logo[role="button"] {
   cursor: pointer;
   transition: opacity 0.3s ease;
 }
 
-.fs-logo[role="button"]:hover {
+.logo[role="button"]:hover {
   opacity: 0.8;
 }
 
-.fs-logo[role="button"]:focus {
+.logo[role="button"]:focus {
   outline: 2px solid var(--focus-color, #646cff);
   outline-offset: 2px;
 }
 
 /* Ensure SVG and image are properly sized */
-.fs-logo svg,
-.fs-logo img {
+.logo svg,
+.logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;

@@ -1,17 +1,11 @@
-import './Logo.module.css';
+import styles from './Logo.module.css';
 
 export interface LogoProps {
-  /**
-   * Optional additional className
-   */
   className?: string;
   /**
    * Optional alt text for the logo
    */
   alt?: string;
-  /**
-   * Optional onClick handler
-   */
   onClick?: () => void;
   /**
    * Optional image source for the logo
@@ -30,10 +24,8 @@ export const Logo = ({
   image,
   ...props
 }: LogoProps) => {
-  const baseClass = 'fs-logo';
-
   const logoClasses = [
-    baseClass,
+    styles.logo,
     className
   ].filter(Boolean).join(' ');
 

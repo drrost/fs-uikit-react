@@ -1,6 +1,6 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 import React, { forwardRef, useCallback, useImperativeHandle, useState } from 'react';
-import './ToastContainer.module.css';
+import styles from './ToastContainer.module.css';
 import Toast, { ToastType } from './Toast';
 /**
  * ToastContainer component for managing multiple toasts
@@ -20,9 +20,8 @@ export const ToastContainer = forwardRef(({ className = '', }, ref) => {
         addToast,
         removeToast
     }));
-    const baseClass = 'fs-toast-container';
     const containerClasses = [
-        baseClass,
+        styles.toastContainer,
         className
     ].filter(Boolean).join(' ');
     return (_jsx("div", { className: containerClasses, children: toasts.map((toast) => (_jsx(Toast, { type: toast.type, title: toast.title, message: toast.message, duration: toast.duration, onClose: () => { removeToast(toast.id); } }, toast.id))) }));

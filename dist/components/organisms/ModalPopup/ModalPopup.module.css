@@ -1,5 +1,4 @@
-/* ModalPopup Component Styles */
-.fs-modal-popup__backdrop {
+.backdrop {
   position: fixed;
   top: 0;
   left: 0;
@@ -13,7 +12,7 @@
 }
 
 /* Modal Base Styles */
-.fs-modal-popup {
+.modal {
   background-color: white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   display: flex;
@@ -23,21 +22,21 @@
 }
 
 /* Modal Sizes */
-.fs-modal-popup--small {
+.small {
   width: 490px;
 }
 
-.fs-modal-popup--big {
+.big {
   width: 1006px;
 }
 
-.fs-modal-popup--fullscreen {
+.fullscreen {
   width: 90vw;
   height: 90vh;
 }
 
 /* Modal Header */
-.fs-modal-popup__header {
+.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -45,12 +44,12 @@
   border-bottom: 1px solid var(--border-color, #e0e0e0);
 }
 
-.fs-modal-popup__title {
+.title {
   flex: 1;
   margin: 0;
 }
 
-.fs-modal-popup__close-icon {
+.closeIcon {
   cursor: pointer;
   color: var(--text-secondary-color, #666666);
   display: flex;
@@ -62,19 +61,19 @@
   transition: color 0.2s ease;
 }
 
-.fs-modal-popup__close-icon:hover {
+.closeIcon:hover {
   color: var(--text-primary-color, #333333);
 }
 
 /* Modal Content */
-.fs-modal-popup__content {
+.content {
   flex: 1;
   padding: 24px;
   overflow-y: auto;
 }
 
 /* Modal Footer */
-.fs-modal-popup__footer {
+.footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -85,8 +84,8 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .fs-modal-popup--small,
-  .fs-modal-popup--big {
+  .small,
+  .big {
     width: 90%;
   }
 }
