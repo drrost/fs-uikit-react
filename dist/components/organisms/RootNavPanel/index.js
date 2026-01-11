@@ -1,2 +1,1 @@
-export { RootNavPanel } from './RootNavPanel';
-export { default } from './RootNavPanel';
+export * from './RootNavPanel';

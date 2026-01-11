@@ -235,5 +235,3 @@ export const SideNav = ({
     </div>
   );
 };
-
-export default SideNav;

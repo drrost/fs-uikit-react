@@ -60,4 +60,3 @@ export interface SideNavProps {
  * SideNav component for displaying a navigation menu with collapsible sub-menus
  */
 export declare const SideNav: ({ menuItems, headerText, headerIcon, className, width, collapsed, onToggleCollapse, ...props }: SideNavProps) => import("react/jsx-runtime").JSX.Element;
-export default SideNav;

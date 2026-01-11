@@ -1,2 +1,1 @@
-export { Table } from './Table';
-export { default } from './Table';
+export * from './Table';

@@ -1,2 +1,1 @@
-export { SideNav } from './SideNav';
-export { default } from './SideNav';
+export * from './SideNav';
