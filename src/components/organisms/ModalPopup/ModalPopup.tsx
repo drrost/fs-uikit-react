@@ -6,7 +6,7 @@ import CloseIcon from "../../../assets/icons/CloseIcon";
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
 
-export enum ModalSize {
+export enum ModalSizeV1 {
   SMALL = 'SMALL',
   BIG = 'BIG',
   FULLSCREEN = 'FULLSCREEN'
@@ -29,7 +29,7 @@ export interface ModalPopupProps {
    * Modal size
    * @default ModalSize.SMALL
    */
-  size?: ModalSize;
+  size?: ModalSizeV1;
   /**
    * Primary button text
    */
@@ -64,7 +64,7 @@ export const ModalPopup = ({
   title,
   children,
   onClose,
-  size = ModalSize.SMALL,
+  size = ModalSizeV1.SMALL,
   primaryButtonText,
   onPrimaryButtonClick,
   primaryButtonDisabled = false,

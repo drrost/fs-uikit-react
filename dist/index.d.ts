@@ -19,7 +19,7 @@ export * from "./components/molecules/Toast";
 export * from "./components/organisms/DatePicker";
 export * from "./components/organisms/DeleteConfirmationPopup";
 export * from "./components/organisms/ModalPopup";
-export * from "./components/organisms/ModalPopupV2/ModalPopupV2";
+export * from "./components/organisms/ModalPopupV2";
 export * from "./components/organisms/RootNavPanel";
 export * from "./components/organisms/SideNav";
 export * from "./components/organisms/Table";

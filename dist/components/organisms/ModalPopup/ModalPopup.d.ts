@@ -1,6 +1,6 @@
 import React from 'react';
 import './ModalPopup.css';
-export declare enum ModalSize {
+export declare enum ModalSizeV1 {
     SMALL = "SMALL",
     BIG = "BIG",
     FULLSCREEN = "FULLSCREEN"
@@ -22,7 +22,7 @@ export interface ModalPopupProps {
      * Modal size
      * @default ModalSize.SMALL
      */
-    size?: ModalSize;
+    size?: ModalSizeV1;
     /**
      * Primary button text
      */

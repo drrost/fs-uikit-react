@@ -1,4 +1,4 @@
-import ModalPopup, {ModalPopupProps, ModalSize} from '../ModalPopup/ModalPopup';
+import ModalPopup, {ModalPopupProps, ModalSizeV1} from '../ModalPopup/ModalPopup';
 import './DeleteConfirmationPopup.css';
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
@@ -67,7 +67,7 @@ export const DeleteConfirmationPopup = ({
     <ModalPopup
       title={'Видалити ' + name + '?'}
       onClose={onClose}
-      size={ModalSize.SMALL}
+      size={ModalSizeV1.SMALL}
       className={`fs-delete-confirmation-popup ${className}`}
       {...props}
     >

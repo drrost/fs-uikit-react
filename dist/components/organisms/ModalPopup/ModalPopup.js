@@ -6,16 +6,16 @@ import { HeadingSize, LabelType } from "../../atoms/Label/Label";
 import CloseIcon from "../../../assets/icons/CloseIcon";
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";
-export var ModalSize;
-(function (ModalSize) {
-    ModalSize["SMALL"] = "SMALL";
-    ModalSize["BIG"] = "BIG";
-    ModalSize["FULLSCREEN"] = "FULLSCREEN";
-})(ModalSize || (ModalSize = {}));
+export var ModalSizeV1;
+(function (ModalSizeV1) {
+    ModalSizeV1["SMALL"] = "SMALL";
+    ModalSizeV1["BIG"] = "BIG";
+    ModalSizeV1["FULLSCREEN"] = "FULLSCREEN";
+})(ModalSizeV1 || (ModalSizeV1 = {}));
 /**
  * ModalPopup component for displaying modal dialogs with header, content, and footer
  */
-export const ModalPopup = ({ title, children, onClose, size = ModalSize.SMALL, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
+export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
     const baseClass = 'fs-modal-popup';
     const sizeClass = `${baseClass}--${size.toLowerCase()}`;
     const modalClasses = [
