@@ -1,15 +1,9 @@
 export interface LogoProps {
-    /**
-     * Optional additional className
-     */
     className?: string;
     /**
      * Optional alt text for the logo
      */
     alt?: string;
-    /**
-     * Optional onClick handler
-     */
     onClick?: () => void;
     /**
      * Optional image source for the logo
