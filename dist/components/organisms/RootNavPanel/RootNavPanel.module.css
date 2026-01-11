@@ -1,5 +1,4 @@
-/* RootNavPanel Base Styles */
-.fs-root-nav-panel {
+.rootNavPanel {
   display: flex;
   align-items: center;
   height: 64px;
@@ -10,13 +9,13 @@
 }
 
 /* Hidden state */
-.fs-root-nav-panel--hidden {
+.hidden {
   height: 0;
   overflow: hidden;
   padding: 0;
 }
 
-.fs-root-nav-panel__content {
+.content {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,15 +23,15 @@
   width: 100%;
 }
 
-.fs-root-nav-panel__left-content {
+.leftContent {
   display: flex;
 }
 
-.fs-root-nav-panel__logo {
+.logo {
   margin-right: 12px;
 }
 
-.fs-root-nav-panel__label {
+.label {
   margin-left: 8px;
   color: #FFFFFF;
 }

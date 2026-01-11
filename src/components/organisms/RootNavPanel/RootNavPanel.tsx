@@ -1,5 +1,5 @@
 import {DateTime} from './DateTime';
-import './RootNavPanel.module.css';
+import styles from './RootNavPanel.module.css';
 import {useCallback, useEffect, useState} from 'react';
 import {Logo} from "../../atoms/Logo";
 import {Label} from "../../atoms/Label";
@@ -40,7 +40,6 @@ export const RootNavPanel = ({
   onLogoClick,
   ...props
 }: RootNavPanelProps) => {
-  const baseClass = 'fs-root-nav-panel';
   const [isVisible, setIsVisible] = useState<boolean>(true);
 
   const handleToggleVisibility = useCallback(() => {
@@ -62,8 +61,8 @@ export const RootNavPanel = ({
   }, [handleToggleVisibility]);
 
   const rootNavPanelClasses = [
-    baseClass,
-    isVisible ? '' : `${baseClass}--hidden`,
+    styles.rootNavPanel,
+    isVisible ? '' : styles.hidden,
     className
   ].filter(Boolean).join(' ');
 
@@ -72,19 +71,19 @@ export const RootNavPanel = ({
       className={rootNavPanelClasses}
       {...props}
     >
-      <div className={`${baseClass}__content`}>
-        <div className={`${baseClass}__left-content`}>
+      <div className={styles.content}>
+        <div className={styles.leftContent}>
           <Logo
             alt={logoAlt}
             image={logoImage}
             onClick={onLogoClick}
-            className={`${baseClass}__logo`}
+            className={styles.logo}
           />
           <Label
             text={labelText}
             type={LabelType.HEADING}
             headingSize={HeadingSize.S}
-            className={`${baseClass}__label`}
+            className={styles.label}
           />
         </div>
         <div>

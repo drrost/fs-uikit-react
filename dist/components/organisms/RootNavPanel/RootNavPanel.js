@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { DateTime } from './DateTime';
-import './RootNavPanel.module.css';
+import styles from './RootNavPanel.module.css';
 import { useCallback, useEffect, useState } from 'react';
 import { Logo } from "../../atoms/Logo";
 import { Label } from "../../atoms/Label";
@@ -10,7 +10,6 @@ import { HeadingSize, LabelType } from "../../atoms/Label/Label";
  * and centered vertically with a height of 64px
  */
 export const RootNavPanel = ({ className = '', logoAlt = 'Logo', logoImage, labelText, onLogoClick, ...props }) => {
-    const baseClass = 'fs-root-nav-panel';
     const [isVisible, setIsVisible] = useState(true);
     const handleToggleVisibility = useCallback(() => {
         setIsVisible(prevState => !prevState);
@@ -28,10 +27,10 @@ export const RootNavPanel = ({ className = '', logoAlt = 'Logo', logoImage, labe
         };
     }, [handleToggleVisibility]);
     const rootNavPanelClasses = [
-        baseClass,
-        isVisible ? '' : `${baseClass}--hidden`,
+        styles.rootNavPanel,
+        isVisible ? '' : styles.hidden,
         className
     ].filter(Boolean).join(' ');
-    return (_jsx("div", { className: rootNavPanelClasses, ...props, children: _jsxs("div", { className: `${baseClass}__content`, children: [_jsxs("div", { className: `${baseClass}__left-content`, children: [_jsx(Logo, { alt: logoAlt, image: logoImage, onClick: onLogoClick, className: `${baseClass}__logo` }), _jsx(Label, { text: labelText, type: LabelType.HEADING, headingSize: HeadingSize.S, className: `${baseClass}__label` })] }), _jsx("div", { children: _jsx(DateTime, {}) })] }) }));
+    return (_jsx("div", { className: rootNavPanelClasses, ...props, children: _jsxs("div", { className: styles.content, children: [_jsxs("div", { className: styles.leftContent, children: [_jsx(Logo, { alt: logoAlt, image: logoImage, onClick: onLogoClick, className: styles.logo }), _jsx(Label, { text: labelText, type: LabelType.HEADING, headingSize: HeadingSize.S, className: styles.label })] }), _jsx("div", { children: _jsx(DateTime, {}) })] }) }));
 };
 export default RootNavPanel;
