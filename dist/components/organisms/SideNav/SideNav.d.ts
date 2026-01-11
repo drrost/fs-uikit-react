@@ -1,5 +1,4 @@
 import React from 'react';
-import './SideNav.module.css';
 export interface MenuItem {
     /**
      * Unique identifier for the menu item

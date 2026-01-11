@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import './SideNav.module.css';
+import styles from './SideNav.module.css';
 import {Label} from "../../atoms/Label";
 import {HeadingSize, LabelType, ParagraphSize} from "../../atoms/Label/Label";
 import ChevronIcon from "../../../assets/icons/ChevronIcon";
@@ -75,7 +75,6 @@ export const SideNav = ({
   onToggleCollapse,
   ...props
 }: SideNavProps) => {
-  const baseClass = 'fs-side-nav';
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
   const [isCollapsed, setIsCollapsed] = useState<boolean>(collapsed);
 
@@ -117,8 +116,8 @@ export const SideNav = ({
   }, [handleToggleCollapse]);
 
   const sideNavClasses = [
-    baseClass,
-    isCollapsed ? `${baseClass}--collapsed` : '',
+    styles.sideNav,
+    isCollapsed ? styles.collapsed : '',
     className
   ].filter(Boolean).join(' ');
 
@@ -133,11 +132,9 @@ export const SideNav = ({
     const hasSubItems = item.subItems && item.subItems.length > 0;
     const isExpanded = expandedItems[item.id];
     const itemClasses = [
-      `${baseClass}__item`,
-      `${baseClass}__item--level-${level}`,
-      item.active ? `${baseClass}__item--active` : '',
-      hasSubItems ? `${baseClass}__item--has-children` : '',
-      isExpanded ? `${baseClass}__item--expanded` : ''
+      styles.item,
+      styles[`itemLevel${level}` as keyof typeof styles],
+      item.active ? styles.itemActive : '',
     ].filter(Boolean).join(' ');
 
     // Don't render sub-items when collapsed
@@ -147,8 +144,8 @@ export const SideNav = ({
 
     return (
       <div key={item.id} className={itemClasses}>
-        <div 
-          className={`${baseClass}__item-content`}
+        <div
+          className={styles.itemContent}
           onClick={() => {
             if (!isCollapsed && hasSubItems) {
               toggleSubMenu(item.id);
@@ -160,27 +157,27 @@ export const SideNav = ({
           title={isCollapsed ? item.label : undefined}
         >
           {item.icon && (
-            <div className={`${baseClass}__item-icon`}>
+            <div className={styles.itemIcon}>
               {item.icon}
             </div>
           )}
           {!isCollapsed && (
-            <Label 
+            <Label
               text={item.label}
               type={LabelType.PARAGRAPH}
               bold={item.active}
               paragraphSize={level === 0 ? ParagraphSize.SIZE_18 : ParagraphSize.SIZE_16}
-              className={`${baseClass}__item-label`}
+              className={styles.itemLabel}
             />
           )}
           {!isCollapsed && hasSubItems && (
-            <div className={`${baseClass}__item-arrow ${isExpanded ? `${baseClass}__item-arrow--expanded` : ''}`}>
+            <div className={[styles.itemArrow, isExpanded ? styles.itemArrowExpanded : ''].filter(Boolean).join(' ')}>
               <ChevronIcon width="20" height="20" />
             </div>
           )}
         </div>
         {!isCollapsed && hasSubItems && isExpanded && (
-          <div className={`${baseClass}__sub-menu`}>
+          <div className={styles.subMenu}>
             {item.subItems!.map(subItem => renderMenuItem(subItem, level + 1))}
           </div>
         )}
@@ -189,33 +186,33 @@ export const SideNav = ({
   };
 
   return (
-    <div className={`${baseClass}__container`}>
-      <div 
+    <div className={styles.container}>
+      <div
         className={sideNavClasses}
         style={{ width: isCollapsed ? '0px' : width }}
         {...props}
       >
-        <div className={`${baseClass}__header ${(!headerText && !headerIcon) ? `${baseClass}__header--empty` : ''}`}>
+        <div className={[styles.header, (!headerText && !headerIcon) ? styles.headerEmpty : ''].filter(Boolean).join(' ')}>
           {!isCollapsed && headerIcon && (
-            <div className={`${baseClass}__header-icon`}>
+            <div className={styles.headerIcon}>
               {headerIcon}
             </div>
           )}
           {!isCollapsed && headerText && (
-            <Label 
+            <Label
               text={headerText}
               type={LabelType.HEADING}
               headingSize={HeadingSize.M}
-              className={`${baseClass}__header-text`}
+              className={styles.headerText}
             />
           )}
         </div>
-        <div className={`${baseClass}__menu`}>
+        <div className={styles.menu}>
           {menuItems.map(item => renderMenuItem(item))}
         </div>
         {!isCollapsed && (
-          <div 
-            className={`${baseClass}__toggle-button`}
+          <div
+            className={styles.toggleButton}
             onClick={handleToggleCollapse}
             title="Collapse"
           >
@@ -224,8 +221,8 @@ export const SideNav = ({
         )}
       </div>
       {isCollapsed && (
-        <div 
-          className={`${baseClass}__floating-toggle`}
+        <div
+          className={styles.floatingToggle}
           onClick={handleToggleCollapse}
           title="Expand"
         >
