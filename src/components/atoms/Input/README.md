@@ -58,3 +58,156 @@ import { Input, InputType } from 'components/atoms/Input';
 | className | string | '' | Additional CSS class names |
 
 Plus all standard HTML input attributes.
+
+## Examples by InputType
+
+Below are concise examples for every available `InputType`.
+
+```jsx
+import { useState } from 'react';
+import { Input, InputType } from 'components/atoms/Input';
+```
+
+- Text
+```jsx
+<Input 
+  type={InputType.TEXT}
+  placeholder="Your name"
+  onChange={(e) => console.log('text:', e.target.value)}
+/>
+```
+
+- Password
+```jsx
+<Input 
+  type={InputType.PASSWORD}
+  placeholder="Create password"
+  onChange={(e) => console.log('password:', e.target.value)}
+/>
+```
+
+- Email
+```jsx
+<Input 
+  type={InputType.EMAIL}
+  placeholder="example@domain.com"
+  onChange={(e) => console.log('email:', e.target.value)}
+/>
+```
+
+- Number
+```jsx
+<Input 
+  type={InputType.NUMBER}
+  placeholder="123"
+  onChange={(e) => console.log('number:', e.target.value)}
+/>
+```
+
+- Telephone
+```jsx
+<Input 
+  type={InputType.TEL}
+  placeholder="+1 555 000 1122"
+  onChange={(e) => console.log('tel:', e.target.value)}
+/>
+```
+
+- URL
+```jsx
+<Input 
+  type={InputType.URL}
+  placeholder="https://example.com"
+  onChange={(e) => console.log('url:', e.target.value)}
+/>
+```
+
+- Date
+```jsx
+<Input 
+  type={InputType.DATE}
+  placeholder="дд.мм.рррр"
+  onChange={(e) => console.log('date:', e.target.value)}
+/>
+```
+
+- Time
+```jsx
+<Input 
+  type={InputType.TIME}
+  placeholder="HH:MM"
+  onChange={(e) => console.log('time:', e.target.value)}
+/>
+```
+
+- Text Area
+```jsx
+<Input 
+  type={InputType.TEXT_AREA}
+  placeholder="Multiline text..."
+  onChange={(e) => console.log('textarea:', e.target.value)}
+/>
+```
+
+- Select
+```jsx
+import { useState } from 'react';
+
+const [value, setValue] = useState('');
+
+<Input
+  type={InputType.SELECT}
+  placeholder="Choose one"
+  value={value}
+  onChange={(e) => setValue(e.target.value)}
+  options={[
+    { value: 'opt1', label: 'Option 1' },
+    { value: 'opt2', label: 'Option 2' },
+    { value: 'opt3', label: 'Option 3' },
+  ]}
+/>
+```
+
+- Multiselect
+```jsx
+import { useState } from 'react';
+
+const [values, setValues] = useState([]);
+
+<Input
+  type={InputType.MULTISELECT}
+  placeholder="Choose multiple"
+  value={values}
+  onChange={(e) => setValues(e.target.value)}
+  options={[
+    { value: 'red', label: 'Red' },
+    { value: 'green', label: 'Green' },
+    { value: 'blue', label: 'Blue' },
+  ]}
+/>
+```
+
+- Multiselect (searchable)
+```jsx
+import { useState } from 'react';
+
+const [values, setValues] = useState([]);
+
+<Input
+  type={InputType.MULTISELECT_SEARCHABLE}
+  placeholder="Search and choose"
+  value={values}
+  onChange={(e) => setValues(e.target.value)}
+  options={[
+    { value: 'kyiv', label: 'Kyiv' },
+    { value: 'lviv', label: 'Lviv' },
+    { value: 'odesa', label: 'Odesa' },
+    { value: 'dnipro', label: 'Dnipro' },
+  ]}
+/>
+```
+
+Notes:
+- `SELECT` expects a single `string` value, while `MULTISELECT` and `MULTISELECT_SEARCHABLE` expect `string[]`.
+- Provide `options` for `SELECT` and both multiselect types.
+- Common props like `disabled`, `required`, `error`, `errorMessage`, and `className` work across all types.
