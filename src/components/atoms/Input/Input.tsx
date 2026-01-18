@@ -18,6 +18,7 @@ export enum InputType {
   URL = 'url',
   SELECT = 'select',
   MULTISELECT = 'multiselect',
+  MULTISELECT_SEARCHABLE = 'multiselect_searchable',
   DATE = 'date',
   TIME = 'time',
   TEXT_AREA = 'textarea'
@@ -118,6 +119,7 @@ export const Input = ({
   const [selectedValues, setSelectedValues] = useState<string[]>([]);
   const [selectedLabels, setSelectedLabels] = useState<string[]>([]);
   const [showPassword, setShowPassword] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Function to generate a random password
@@ -218,9 +220,9 @@ export const Input = ({
     return currentType;
   };
 
-  // Initialize selected values and labels for multiselect
+  // Initialize selected values and labels for multiselect (including searchable)
   useEffect(() => {
-    if (type === InputType.MULTISELECT && options.length > 0) {
+    if ((type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE) && options.length > 0) {
       if (Array.isArray(value) && value.length > 0) {
         const selectedOpts = options.filter(opt => value.includes(opt.value));
         setSelectedValues(selectedOpts.map(opt => opt.value));
@@ -250,6 +252,7 @@ export const Input = ({
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false);
+        setSearchQuery('');
       }
     };
 
@@ -262,11 +265,11 @@ export const Input = ({
   // Handle option selection
   const handleOptionSelect = (option: SelectOption, event?: React.MouseEvent) => {
     // Prevent event propagation for multiselect to keep dropdown open
-    if (event && type === InputType.MULTISELECT) {
+    if (event && (type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE)) {
       event.stopPropagation();
     }
 
-    if (type === InputType.MULTISELECT) {
+    if (type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE) {
       // For multiselect, toggle the selected option
       let newSelectedValues: string[];
       let newSelectedLabels: string[];
@@ -298,6 +301,11 @@ export const Input = ({
         } as unknown as ChangeEvent<HTMLInputElement>;
 
         onChange(syntheticEvent);
+      }
+
+      // Clear search query after selection in searchable multiselect
+      if (type === InputType.MULTISELECT_SEARCHABLE) {
+        setSearchQuery('');
       }
 
       // Don't close the dropdown for multiselect
@@ -358,8 +366,30 @@ export const Input = ({
     );
   }
 
-  // Render select, multiselect, or rank selector dropdown
-  if (type === InputType.SELECT || type === InputType.MULTISELECT) {
+  // Render select, multiselect, or searchable multiselect dropdown
+  if (type === InputType.SELECT || type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE) {
+    const isMulti = type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE;
+    const isSearchable = type === InputType.MULTISELECT_SEARCHABLE;
+
+    // Filter options when searchable
+    const filteredOptions = isSearchable
+      ? options.filter(o =>
+          (o.label?.toLowerCase().includes(searchQuery.toLowerCase())) ||
+          (o.value?.toLowerCase().includes(searchQuery.toLowerCase()))
+        )
+      : options;
+
+    const handleSelectClick = () => {
+      if (disabled) return;
+      const nextOpen = !isOpen;
+      setIsOpen(nextOpen);
+      if (nextOpen) {
+        setSearchQuery('');
+      } else {
+        setSearchQuery('');
+      }
+    };
+
     return (
       <div className={styles.container} ref={dropdownRef}>
         {leftIcon && (
@@ -368,10 +398,10 @@ export const Input = ({
           </div>
         )}
         <div 
-          className={`${inputClasses} ${styles.select} ${type === InputType.MULTISELECT ? styles.selectMultiselect : ''}`}
-          onClick={() => !disabled && setIsOpen(!isOpen)}
+          className={`${inputClasses} ${styles.select} ${isMulti ? styles.selectMultiselect : ''}`}
+          onClick={handleSelectClick}
         >
-          {type === InputType.MULTISELECT ? (
+          {isMulti ? (
             selectedValues.length > 0 ? (
               <div className={styles.chipsContainer}>
                 {selectedValues.map((val) => {
@@ -406,25 +436,41 @@ export const Input = ({
         </div>
 
         {isOpen && !disabled && (
-          <div className={styles.selectDropdown}>
-            {options.map((option) => (
-              <div 
-                key={option.value}
-                className={`${styles.selectOption} ${
-                  type === InputType.MULTISELECT
-                    ? selectedValues.includes(option.value) ? styles.selected : ''
-                    : (type === InputType.SELECT) && value === option.value ? styles.selected : ''
-                }`}
-                onClick={(e) => { handleOptionSelect(option, e); }}
-              >
-                {type === InputType.MULTISELECT && (
-                  <span className={styles.multiselectCheckbox}>
-                    {selectedValues.includes(option.value) ? '☑' : '☐'} 
-                  </span>
-                )}
-                {option.label}
+          <div className={styles.selectDropdown} onClick={(e) => e.stopPropagation()}>
+            {isSearchable && (
+              <div className={styles.dropdownSearchWrapper}>
+                <input
+                  className={styles.dropdownSearchInput}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Пошук..."
+                  autoFocus
+                />
               </div>
-            ))}
+            )}
+            {filteredOptions.length === 0 ? (
+              <div className={`${styles.selectOption} ${styles.noOptions}`}>Нічого не знайдено</div>
+            ) : (
+              filteredOptions.map((option) => (
+                <div 
+                  key={option.value}
+                  className={`${styles.selectOption} ${
+                    isMulti
+                      ? selectedValues.includes(option.value) ? styles.selected : ''
+                      : (type === InputType.SELECT) && value === option.value ? styles.selected : ''
+                  }`}
+                  onClick={(e) => { handleOptionSelect(option, e); }}
+                >
+                  {isMulti && (
+                    <span className={styles.multiselectCheckbox}>
+                      {selectedValues.includes(option.value) ? '☑' : '☐'} 
+                    </span>
+                  )}
+                  {option.label}
+                </div>
+              ))
+            )}
           </div>
         )}
 

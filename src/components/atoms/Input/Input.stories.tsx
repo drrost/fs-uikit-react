@@ -26,6 +26,7 @@ export default {
           InputType.URL,
           InputType.SELECT,
           InputType.MULTISELECT,
+          InputType.MULTISELECT_SEARCHABLE,
           InputType.TIME
         ] 
       },
@@ -301,6 +302,34 @@ export const MultiselectExample = () => {
       <Input
         placeholder="Виберіть міста"
         type={InputType.MULTISELECT}
+        options={options}
+        value={selected}
+        onChange={handleChange}
+      />
+      <div>Обрано: {selected.join(', ') || 'нічого'}</div>
+    </div>
+  );
+};
+
+export const MultiselectSearchableExample = () => {
+  const [selected, setSelected] = useState<string[]>([]);
+
+  // Generate a large list of options to demonstrate search
+  const options = Array.from({ length: 200 }).map((_, i) => ({
+    value: `city_${i + 1}`,
+    label: `Місто ${i + 1}`,
+  }));
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const next = e.target.value as unknown as string[];
+    setSelected(next);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '480px' }}>
+      <Input
+        placeholder="Почніть вводити для пошуку..."
+        type={InputType.MULTISELECT_SEARCHABLE}
         options={options}
         value={selected}
         onChange={handleChange}

@@ -125,10 +125,34 @@ textarea.input {
   background-color: var(--input-bg-color, #FFFFFF);
   border: 1px solid var(--default-stroke, #565656);
   border-top: none;
-  max-height: 200px;
+  max-height: 240px;
   overflow-y: auto;
   z-index: 10;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Search inside dropdown for MULTISELECT_SEARCHABLE */
+.dropdownSearchWrapper {
+  position: sticky;
+  top: 0;
+  background: var(--input-bg-color, #FFFFFF);
+  padding: 8px;
+  border-bottom: 1px solid var(--input-hover-border-color, #999999);
+  z-index: 1;
+}
+
+.dropdownSearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--input-hover-border-color, #999999);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.noOptions {
+  color: var(--input-placeholder-color, #999999);
+  cursor: default;
 }
 
 .selectOption {
