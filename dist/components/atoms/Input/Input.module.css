@@ -92,6 +92,21 @@ textarea.input {
   user-select: none;
 }
 
+/* Multiselect select box adjusts height to fit chips */
+.selectMultiselect {
+  height: auto !important;
+  min-height: 2.25rem;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.placeholder {
+  color: var(--input-placeholder-color, #999999);
+}
+
 .selectArrow {
   font-size: 0.75rem;
   margin-left: 0.5rem;
@@ -110,10 +125,34 @@ textarea.input {
   background-color: var(--input-bg-color, #FFFFFF);
   border: 1px solid var(--default-stroke, #565656);
   border-top: none;
-  max-height: 200px;
+  max-height: 240px;
   overflow-y: auto;
   z-index: 10;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Search inside dropdown for MULTISELECT_SEARCHABLE */
+.dropdownSearchWrapper {
+  position: sticky;
+  top: 0;
+  background: var(--input-bg-color, #FFFFFF);
+  padding: 8px;
+  border-bottom: 1px solid var(--input-hover-border-color, #999999);
+  z-index: 1;
+}
+
+.dropdownSearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid var(--input-hover-border-color, #999999);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.noOptions {
+  color: var(--input-placeholder-color, #999999);
+  cursor: default;
 }
 
 .selectOption {
@@ -146,6 +185,43 @@ textarea.input {
 .selectOption.selected .multiselectCheckbox {
   color: var(--primary-color, #1890ff);
   font-weight: bold;
+}
+
+/* Chips for Multiselect */
+.chipsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--hover-bg-color, #F5F5F5);
+  border: 1px solid var(--input-hover-border-color, #999999);
+  color: var(--label-color, #2D2D2D);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--label-color, #2D2D2D);
+  transition: background-color 0.2s ease;
+}
+
+.chipRemove:hover {
+  background-color: rgba(0,0,0,0.06);
 }
 
 /* Copy Button Styles */

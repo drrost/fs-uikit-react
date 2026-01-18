@@ -12,6 +12,7 @@ export declare enum InputType {
     URL = "url",
     SELECT = "select",
     MULTISELECT = "multiselect",
+    MULTISELECT_SEARCHABLE = "multiselect_searchable",
     DATE = "date",
     TIME = "time",
     TEXT_AREA = "textarea"
