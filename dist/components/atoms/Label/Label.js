@@ -25,6 +25,7 @@ export var ParagraphSize;
     ParagraphSize["SIZE_18"] = "18";
     ParagraphSize["SIZE_16"] = "16";
     ParagraphSize["SIZE_12"] = "12";
+    ParagraphSize["SIZE_8"] = "8";
 })(ParagraphSize || (ParagraphSize = {}));
 /**
  * Label component for displaying text with various styling options
