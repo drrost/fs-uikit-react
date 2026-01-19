@@ -18,8 +18,7 @@ export declare enum ParagraphSize {
     SIZE_20 = "20",
     SIZE_18 = "18",
     SIZE_16 = "16",
-    SIZE_12 = "12",
-    SIZE_8 = "8"
+    SIZE_12 = "12"
 }
 export interface LabelProps {
     /**
