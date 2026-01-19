@@ -15,7 +15,8 @@ export declare enum InputType {
     MULTISELECT_SEARCHABLE = "multiselect_searchable",
     DATE = "date",
     TIME = "time",
-    TEXT_AREA = "textarea"
+    TEXT_AREA = "textarea",
+    COLOR_PICKER = "color"
 }
 export interface InputProps {
     /**

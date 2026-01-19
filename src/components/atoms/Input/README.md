@@ -140,6 +140,15 @@ import { Input, InputType } from 'components/atoms/Input';
 />
 ```
 
+- Color Picker
+```jsx
+<Input 
+  type={InputType.COLOR_PICKER}
+  value="#ff0000"
+  onChange={(e) => console.log('color:', e.target.value)}
+/>
+```
+
 - Text Area
 ```jsx
 <Input 

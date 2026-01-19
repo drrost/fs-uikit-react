@@ -27,7 +27,8 @@ export default {
           InputType.SELECT,
           InputType.MULTISELECT,
           InputType.MULTISELECT_SEARCHABLE,
-          InputType.TIME
+          InputType.TIME,
+          InputType.COLOR_PICKER
         ] 
       },
       defaultValue: InputType.TEXT,
@@ -99,6 +100,7 @@ export const InputTypes = () => (
     <Input placeholder="Tel input" type={InputType.TEL} />
     <Input placeholder="URL input" type={InputType.URL} />
     <Input placeholder="Time input" type={InputType.TIME} />
+    <Input type={InputType.COLOR_PICKER} value="#ff0000" />
     <Input 
       placeholder="Select input" 
       type={InputType.SELECT} 
@@ -457,6 +459,23 @@ export const FormExample = () => {
       >
         Submit Form
       </button>
+    </div>
+  );
+};
+
+
+// Color Picker example
+export const ColorPicker = () => {
+  const [color, setColor] = useState('#00ffcc');
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setColor(e.target.value);
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxWidth: '300px' }}>
+      <Input type={InputType.COLOR_PICKER} value={color} onChange={handleChange} />
+      <div>Selected color: {color}</div>
     </div>
   );
 };

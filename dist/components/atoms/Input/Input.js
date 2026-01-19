@@ -18,6 +18,7 @@ export var InputType;
     InputType["DATE"] = "date";
     InputType["TIME"] = "time";
     InputType["TEXT_AREA"] = "textarea";
+    InputType["COLOR_PICKER"] = "color";
 })(InputType || (InputType = {}));
 /**
  * Input component for user text input with various styling options
