@@ -27,7 +27,13 @@ export default {
           InputType.NUMBER,
           InputType.TEL,
           InputType.URL,
-          InputType.TIME
+          InputType.SELECT,
+          InputType.MULTISELECT,
+          InputType.MULTISELECT_SEARCHABLE,
+          InputType.DATE,
+          InputType.TIME,
+          InputType.TEXT_AREA,
+          InputType.COLOR_PICKER
         ] 
       },
       defaultValue: InputType.TEXT,
@@ -226,27 +232,66 @@ export const FormWithMultipleItems = () => {
 
 // Different input types
 export const InputTypes = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '400px' }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '500px' }}>
     <FormItem label="Text Input" placeholder="Text input" type={InputType.TEXT} />
     <FormItem label="Password Input" placeholder="Password input" type={InputType.PASSWORD} />
     <FormItem label="Email Input" placeholder="Email input" type={InputType.EMAIL} />
     <FormItem label="Number Input" placeholder="Number input" type={InputType.NUMBER} />
     <FormItem label="Tel Input" placeholder="Tel input" type={InputType.TEL} />
     <FormItem label="URL Input" placeholder="URL input" type={InputType.URL} />
+    <FormItem label="Select Input" placeholder="Select input" type={InputType.SELECT} options={[
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+      { value: 'option3', label: 'Option 3' }
+    ]} />
+    <FormItem label="Multiselect Input" placeholder="Choose options" type={InputType.MULTISELECT} options={[
+      { value: 'opt1', label: 'Option 1' },
+      { value: 'opt2', label: 'Option 2' },
+      { value: 'opt3', label: 'Option 3' },
+      { value: 'opt4', label: 'Option 4' }
+    ]} />
+    <FormItem label="Multiselect Searchable" placeholder="Search and select" type={InputType.MULTISELECT_SEARCHABLE} options={[
+      { value: 'alpha', label: 'Alpha' },
+      { value: 'beta', label: 'Beta' },
+      { value: 'gamma', label: 'Gamma' },
+      { value: 'delta', label: 'Delta' }
+    ]} />
+    <FormItem label="Date Input" placeholder="Date input" type={InputType.DATE} />
     <FormItem label="Time Input" placeholder="Time input" type={InputType.TIME} />
+    <FormItem label="Textarea Input" placeholder="Textarea input" type={InputType.TEXT_AREA} />
+    <FormItem label="Color Picker" type={InputType.COLOR_PICKER} value="#ff0000" />
   </div>
 );
 
 // Different input types row
 export const InputTypesRow = () => (
-  <div style={{ display: 'flex', flexDirection: 'row', gap: '1rem', maxWidth: '100%' }}>
-    <FormItem label="Text Input" placeholder="Text input" type={InputType.TEXT} required/>
-    <FormItem label="Password Input" placeholder="Password input" type={InputType.PASSWORD} />
-    <FormItem label="Email Input" placeholder="Email input" type={InputType.EMAIL} />
-    <FormItem label="Number Input" placeholder="Number input" type={InputType.NUMBER} />
-    <FormItem label="Tel Input" placeholder="Tel input" type={InputType.TEL} />
-    <FormItem label="URL Input" placeholder="URL input" type={InputType.URL} />
-    <FormItem label="Time Input" placeholder="Time input" type={InputType.TIME} />
-    <FormItem label="Time Input" placeholder="Date input" type={InputType.DATE} />
+  <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '1rem', maxWidth: '100%' }}>
+    <FormItem label="Text" placeholder="Text" type={InputType.TEXT} required/>
+    <FormItem label="Password" placeholder="Password" type={InputType.PASSWORD} />
+    <FormItem label="Email" placeholder="Email" type={InputType.EMAIL} />
+    <FormItem label="Number" placeholder="Number" type={InputType.NUMBER} />
+    <FormItem label="Tel" placeholder="Tel" type={InputType.TEL} />
+    <FormItem label="URL" placeholder="URL" type={InputType.URL} />
+    <FormItem label="Select" placeholder="Select" type={InputType.SELECT} options={[
+      { value: 'option1', label: 'Option 1' },
+      { value: 'option2', label: 'Option 2' },
+      { value: 'option3', label: 'Option 3' }
+    ]} />
+    <FormItem label="Multiselect" placeholder="Choose..." type={InputType.MULTISELECT} options={[
+      { value: 'opt1', label: 'Option 1' },
+      { value: 'opt2', label: 'Option 2' },
+      { value: 'opt3', label: 'Option 3' },
+      { value: 'opt4', label: 'Option 4' }
+    ]} />
+    <FormItem label="Multiselect Searchable" placeholder="Search..." type={InputType.MULTISELECT_SEARCHABLE} options={[
+      { value: 'alpha', label: 'Alpha' },
+      { value: 'beta', label: 'Beta' },
+      { value: 'gamma', label: 'Gamma' },
+      { value: 'delta', label: 'Delta' }
+    ]} />
+    <FormItem label="Date" placeholder="Date" type={InputType.DATE} />
+    <FormItem label="Time" placeholder="Time" type={InputType.TIME} />
+    <FormItem label="Textarea" placeholder="Textarea" type={InputType.TEXT_AREA} />
+    <FormItem label="Color" type={InputType.COLOR_PICKER} value="#00aaee" />
   </div>
 );
