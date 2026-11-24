@@ -1,6 +1,8 @@
 # FS UI Kit (React + TypeScript)
 
-Private React component library distributed directly from a private GitHub repo as an npm git dependency. No publish to npmjs is required. This repo includes prebuilt `dist/` artifacts so consumer projects do not compile TypeScript from `node_modules`.
+React component library distributed through GitHub git dependencies and npm.
+This repo includes prebuilt `dist/` artifacts so consumer projects do not
+compile TypeScript from `node_modules`.
 
 ## Install (git+ssh)
 
@@ -71,9 +73,11 @@ npm run build:storybook
 
 ## Release and versioning
 
-- Each release is a git tag (e.g., `v0.1.0`).
-- For every release/tag, ensure `dist/` is regenerated from `src/` and committed so consumers can install directly without building.
-- Consumers can pin to a tag or commit hash for immutable installs.
+Publish to npm (requires npm authentication)
+
+```bash
+npm run release:publish
+```
 
 ## Notes for maintainers
 

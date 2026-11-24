@@ -18,6 +18,7 @@ export * from "./components/molecules/StickyPanel/StickyPanel";
 export * from "./components/molecules/TabPanel/TabPanel";
 export * from "./components/molecules/Toast";
 
+export * from "./components/organisms/CrudTable";
 export * from "./components/organisms/DatePicker";
 export * from "./components/organisms/DeleteConfirmationPopup";
 export * from "./components/organisms/ModalPopup";

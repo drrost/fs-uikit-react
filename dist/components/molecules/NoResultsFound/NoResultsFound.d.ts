@@ -7,9 +7,13 @@ export interface NoResultsFoundProps {
      * Optional additional className
      */
     className?: string;
+    /**
+     * Optional description below the text
+     */
+    description?: string;
 }
 /**
  * NoResultsFound component for displaying when search returns no results
  */
-export declare const NoResultsFound: ({ text, className }: NoResultsFoundProps) => import("react/jsx-runtime").JSX.Element;
+export declare const NoResultsFound: ({ text, className, description, }: NoResultsFoundProps) => import("react/jsx-runtime").JSX.Element;
 export default NoResultsFound;
