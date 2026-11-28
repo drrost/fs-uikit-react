@@ -3,8 +3,7 @@ import { useState } from 'react';
 import styles from './TabPanel.module.css';
 import { Label } from '../../atoms/Label';
 import { ParagraphSize } from '../../atoms/Label/Label';
-// Small helper to compose class names
-const cn = (...v) => v.filter(Boolean).join(' ');
+import { cn } from '../../../utils/cn';
 export const TabPanel = ({ tabs, initialActiveTab = 0, onTabChange, className = '', }) => {
     const [activeTabId, setActiveTabId] = useState(initialActiveTab);
     const handleTabClick = (tabId, disabled) => {

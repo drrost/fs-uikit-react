@@ -1,24 +1,22 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { EmptyState } from '../../molecules/EmptyState/EmptyState';
+import SpinnerIcon from '../../../assets/icons/SpinnerIcon';
+import { cn } from '../../../utils/cn';
+import { TableHeader } from './TableHeader';
+import { TableRow } from './TableRow';
+import { TablePagination } from './TablePagination';
 import styles from './Table.module.css';
-import { Label } from "../../atoms/Label";
-import { Button } from "../../atoms/Button";
-import { ButtonVariant } from "../../atoms/Button/Button";
-import CanIcon from "../../../assets/icons/CanIcon";
-import ChevronIcon from "../../../assets/icons/ChevronIcon";
-import { StatusTag } from "../../molecules/StatusTag";
-import { StatusTagType } from "../../molecules/StatusTag/StatusTag";
 /**
  * Table component for displaying tabular data with advanced features
  */
-export const Table = ({ data, columns, sticky = false, cellConfig = {
+export const Table = ({ data, columns, loading = false, cellConfig = {
     defaultAlign: 'left'
-}, enableVirtualization = false, enablePagination = false, enableDragAndDrop = false, rowActions, initialSorters = [], paginationConfig = {
+}, pagination = false, dragAndDrop = false, rowActions, initialSorters = [], paginationConfig = {
     pageSize: 10,
     pageSizeOptions: [10, 20, 50, 100],
     showSizeChanger: false
 }, onClick, onSort, onFilter, onPageChange, onRowOrderChange, className = '', ...props }) => {
-    const tableRef = useRef(null);
     // State for pagination
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(paginationConfig.pageSize);
@@ -26,12 +24,8 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
     const [sorters, setSorters] = useState(initialSorters);
     // State for filtering
     const [filters, setFilters] = useState({});
-    // State for virtualization
-    const [visibleRange, setVisibleRange] = useState({ start: 0, end: 0 });
-    // State for row hover
-    const [hoveredRowIndex, setHoveredRowIndex] = useState(null);
-    // Calculate visible data based on pagination and virtualization
-    const getVisibleData = useCallback(() => {
+    // Filter and sort before calculating pagination
+    const processedData = useMemo(() => {
         let visibleData = [...data];
         // Apply filters if any
         if (Object.keys(filters).length > 0) {
@@ -41,7 +35,8 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
                     if (!value)
                         return true;
                     const itemValue = item[key];
-                    return String(itemValue).toLowerCase().includes(String(value).toLowerCase());
+                    return String(itemValue).toLowerCase()
+                        .includes(String(value).toLowerCase());
                 });
             });
         }
@@ -61,18 +56,26 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
                 return 0;
             });
         }
+        return visibleData;
+    }, [data, filters, sorters]);
+    const totalPages = Math.max(1, Math.ceil(processedData.length / pageSize));
+    const page = Math.min(currentPage, totalPages);
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    }, [currentPage, totalPages]);
+    // Apply pagination to the processed data
+    const getVisibleData = () => {
+        let visibleData = processedData;
         // Apply pagination if enabled
-        if (enablePagination) {
-            const start = (currentPage - 1) * pageSize;
+        if (pagination) {
+            const start = (page - 1) * pageSize;
             const end = start + pageSize;
             visibleData = visibleData.slice(start, end);
         }
-        // Apply virtualization if enabled
-        if (enableVirtualization) {
-            visibleData = visibleData.slice(visibleRange.start, visibleRange.end);
-        }
         return visibleData;
-    }, [data, filters, sorters, currentPage, pageSize, enablePagination, enableVirtualization, visibleRange]);
+    };
     // Handle sorting
     const handleSort = (columnKey) => {
         const column = columns.find(col => col.key === columnKey);
@@ -115,169 +118,11 @@ export const Table = ({ data, columns, sticky = false, cellConfig = {
             onFilter(newFilters);
         }
     };
-    // Handle row drag and drop
-    const handleDragStart = (e, index) => {
-        if (!enableDragAndDrop)
-            return;
-        e.dataTransfer.setData('text/plain', String(index));
-    };
-    const handleDragOver = (e) => {
-        if (!enableDragAndDrop)
-            return;
-        e.preventDefault();
-    };
-    const handleDrop = (e, newIndex) => {
-        if (!enableDragAndDrop)
-            return;
-        e.preventDefault();
-        const oldIndex = Number(e.dataTransfer.getData('text/plain'));
-        if (oldIndex === newIndex)
-            return;
-        if (onRowOrderChange) {
-            onRowOrderChange(oldIndex, newIndex);
-        }
-    };
-    // Handle cell click
-    const handleCellClick = (record, rowIndex, columnKey) => {
-        if (onClick) {
-            onClick(record, rowIndex, {
-                columnKey,
-                value: record[columnKey]
-            });
-        }
-    };
-    // Update visible range for virtualization
-    useEffect(() => {
-        if (!enableVirtualization || !tableRef.current)
-            return;
-        const updateVisibleRange = () => {
-            const tableRect = tableRef.current?.getBoundingClientRect();
-            if (!tableRect)
-                return;
-            const rowHeight = 44; // As per requirements
-            const visibleHeight = tableRect.height;
-            const visibleRows = Math.ceil(visibleHeight / rowHeight);
-            const scrollTop = tableRef.current?.scrollTop || 0;
-            const startIndex = Math.floor(scrollTop / rowHeight);
-            const endIndex = startIndex + visibleRows + 5; // Add buffer
-            setVisibleRange({
-                start: Math.max(0, startIndex),
-                end: Math.min(data.length, endIndex)
-            });
-        };
-        updateVisibleRange();
-        const handleScroll = () => {
-            updateVisibleRange();
-        };
-        tableRef.current.addEventListener('scroll', handleScroll);
-        return () => {
-            tableRef.current?.removeEventListener('scroll', handleScroll);
-        };
-    }, [enableVirtualization, data.length]);
-    // Render table header
-    const renderHeader = () => {
-        const headerClasses = [
-            styles.header,
-            sticky ? styles.sticky : ''
-        ].filter(Boolean).join(' ');
-        return (_jsx("div", { className: headerClasses, children: _jsx("div", { className: styles.row, children: columns.map(column => {
-                    const sortable = column.sortable;
-                    const currentSorter = sorters.find(s => s.columnKey === column.key);
-                    const sortOrder = currentSorter?.order;
-                    const headerCellClasses = [
-                        styles.headerCell,
-                        sortable ? styles.headerCellSortable : ''
-                    ].filter(Boolean).join(' ');
-                    const cellStyle = {
-                        width: column.width,
-                        textAlign: column.align || cellConfig.defaultAlign,
-                        justifyContent: column.align === 'right' ? 'flex-end' : column.align === 'center' ? 'center' : 'flex-start'
-                    };
-                    return (_jsxs("div", { className: headerCellClasses, style: cellStyle, onClick: () => sortable && handleSort(column.key), children: [_jsx("span", { className: styles.headerCellContent, children: _jsx(Label, { text: column.title }) }), sortable && (_jsx("span", { className: styles.sortIcon, children: sortOrder === 'ascend' ? '↑' : sortOrder === 'descend' ? '↓' : '⇅' }))] }, column.key));
-                }) }) }));
-    };
-    // Handle row action click
-    const handleRowActionClick = (actionType, record, rowIndex) => {
-        if (!rowActions)
-            return;
-        const action = rowActions.find(action => action.type === actionType);
-        if (action) {
-            action.onClick(record, rowIndex);
-        }
-    };
-    // Render row actions
-    const renderRowActions = (record, rowIndex) => {
-        if (!rowActions || rowActions.length === 0 || hoveredRowIndex !== rowIndex)
-            return null;
-        return (_jsx("div", { className: styles.rowActions, children: rowActions.map(action => {
-                let actionIcon = '';
-                let actionTitle = '';
-                if (action.type === 'edit') {
-                    actionIcon = '✎';
-                    actionTitle = 'Edit';
-                    return (_jsx("button", { className: `${styles.rowAction} ${styles.rowActionEdit}`, title: actionTitle, onClick: (e) => {
-                            e.stopPropagation();
-                            handleRowActionClick(action.type, record, rowIndex);
-                        }, children: actionIcon }, action.type));
-                }
-                else if (action.type === 'delete') {
-                    return (_jsx(Button, { variant: ButtonVariant.DESTRUCTIVE, className: styles.rowActionDelete, icon: _jsx(CanIcon, { width: "16", height: "16" }), onClick: () => {
-                            // e.stopPropagation();
-                            handleRowActionClick(action.type, record, rowIndex);
-                        } }, action.type));
-                }
-                else if (action.type === 'check') {
-                    return (_jsx(Button, { className: styles.rowAction, icon: _jsx(ChevronIcon, { width: "16", height: "16" }), onClick: () => {
-                            // e.stopPropagation();
-                            handleRowActionClick(action.type, record, rowIndex);
-                        } }, action.type));
-                }
-                return null;
-            }) }));
-    };
-    // Render table body
-    const renderBody = () => {
-        const visibleData = getVisibleData();
-        if (visibleData.length === 0) {
-            return (_jsx("div", { className: styles.empty, children: _jsx(Label, { text: "No data to display" }) }));
-        }
-        return (_jsx("div", { className: styles.body, children: visibleData.map((record, rowIndex) => {
-                const rowClasses = [
-                    styles.row,
-                    enableDragAndDrop ? styles.rowDraggable : '',
-                    hoveredRowIndex === rowIndex ? styles.rowHovered : ''
-                ].filter(Boolean).join(' ');
-                return (_jsxs("div", { className: rowClasses, draggable: enableDragAndDrop, onDragStart: e => { handleDragStart(e, rowIndex); }, onDragOver: handleDragOver, onDrop: e => { handleDrop(e, rowIndex); }, onMouseEnter: () => { setHoveredRowIndex(rowIndex); }, onMouseLeave: () => { setHoveredRowIndex(null); }, children: [columns.map(column => {
-                            const cellClasses = [
-                                styles.cell
-                            ].filter(Boolean).join(' ');
-                            const cellStyle = {
-                                width: column.width,
-                                textAlign: column.align || cellConfig.defaultAlign,
-                                justifyContent: column.align === 'right' ? 'flex-end' : column.align === 'center' ? 'center' : 'flex-start'
-                            };
-                            // Get the cell value
-                            const value = record[column.key];
-                            // Use custom render function if provided
-                            const renderFunction = column.render;
-                            const displayValue = renderFunction ? renderFunction(value, record, rowIndex) : value;
-                            return (_jsx("div", { className: cellClasses, style: cellStyle, onClick: () => { handleCellClick(record, rowIndex, column.key); }, children: column.type === 'Status' ? ((() => {
-                                    return _jsx(StatusTag, { text: String(displayValue.text), type: displayValue.type || StatusTagType.GRAY });
-                                })()) : (_jsx(Label, { text: displayValue, truncate: true })) }, column.key));
-                        }), renderRowActions(record, rowIndex)] }, rowIndex));
-            }) }));
-    };
-    // Render pagination
-    const renderPagination = () => {
-        if (!enablePagination)
-            return null;
-        const totalPages = Math.ceil(data.length / pageSize);
-        return (_jsxs("div", { className: styles.pagination, children: [_jsx("button", { className: styles.paginationButton, disabled: currentPage === 1, onClick: () => { handlePageChange(currentPage - 1); }, children: _jsx(Label, { text: "Previous" }) }), _jsx("span", { className: styles.paginationInfo, children: _jsx(Label, { text: `Page ${currentPage} of ${totalPages}` }) }), _jsx("button", { className: styles.paginationButton, disabled: currentPage === totalPages, onClick: () => { handlePageChange(currentPage + 1); }, children: _jsx(Label, { text: "Next" }) }), paginationConfig.showSizeChanger && (_jsx("select", { className: styles.paginationSizeChanger, value: pageSize, onChange: e => { handlePageChange(1, Number(e.target.value)); }, children: paginationConfig.pageSizeOptions?.map(size => (_jsxs("option", { value: size, children: [size, " / page"] }, size))) }))] }));
-    };
-    const tableClasses = [
-        styles.table,
-        className
-    ].filter(Boolean).join(' ');
-    return (_jsxs("div", { ref: tableRef, className: tableClasses, ...props, children: [renderHeader(), renderBody(), renderPagination()] }));
+    const visibleData = getVisibleData();
+    const tableClasses = cn(styles.table, className);
+    if (loading) {
+        return (_jsx("div", { className: cn(styles.loading, className), role: "status", "aria-busy": "true", children: _jsx(SpinnerIcon, { className: styles.spinner }) }));
+    }
+    return (_jsxs("div", { className: tableClasses, ...props, children: [_jsxs("div", { className: styles.content, children: [_jsx(TableHeader, { columns: columns, defaultAlign: cellConfig.defaultAlign, sorters: sorters, onSort: handleSort }), visibleData.length === 0 ? (_jsx(EmptyState, {})) : (_jsx("div", { className: styles.body, children: visibleData.map((record, rowIndex) => (_jsx(TableRow, { record: record, rowIndex: rowIndex, columns: columns, defaultAlign: cellConfig.defaultAlign, rowActions: rowActions, dragAndDrop: dragAndDrop, onRowOrderChange: onRowOrderChange, onClick: onClick }, rowIndex))) }))] }), pagination && (_jsx(TablePagination, { page: page, pageSize: pageSize, totalPages: totalPages, pageSizeOptions: paginationConfig.pageSizeOptions, showSizeChanger: paginationConfig.showSizeChanger, empty: processedData.length === 0, onPageChange: handlePageChange }))] }));
 };
 export default Table;

@@ -2,112 +2,17 @@
 .table {
   display: flex;
   flex-direction: column;
-  background-color: var(--table-bg-color, #ffffff);
-  border: 1px solid var(--table-border-color, #e0e0e0);
-  overflow: hidden;
   box-sizing: border-box;
   width: 100%;
 }
 
-/* Table Header */
-.header {
+.content {
   display: flex;
   flex-direction: column;
-  background-color: var(--table-header-bg-color, #f5f5f5);
-  border-bottom: 1px solid var(--table-border-color, #e0e0e0);
-}
-
-.sticky {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-/* Table Row */
-.row {
-  display: flex;
-  height: 44px; /* As per requirements */
-  border-bottom: 1px solid var(--table-row-border-color, #f0f0f0);
-  position: relative; /* For positioning row actions */
-}
-
-.row:last-child {
-  border-bottom: none;
-}
-
-.rowDraggable {
-  cursor: move;
-}
-
-.rowHovered {
-  background-color: rgba(0, 0, 0, 0.02);
-}
-
-/* Row Actions */
-.rowActions {
-  position: absolute;
-  right: 8px;
-  top: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  z-index: 1;
-}
-
-.rowAction {
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  margin-left: 4px;
-  font-size: 14px;
-  transition: background-color 0.2s;
-}
-
-.rowAction:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-.rowActionEdit {
-  color: #1890ff;
-}
-
-.rowActionDelete {
-  color: #ff4d4f;
-  padding: 0;
-  height: 32px;
-  width: 32px;
-}
-
-/* Table Header Cell */
-.headerCell {
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  font-weight: bold;
-  height: 100%;
+  background-color: var(--table-bg-color, #ffffff);
+  border: 1px solid var(--table-border-color, #e0e0e0);
   box-sizing: border-box;
-}
-
-.headerCellSortable {
-  cursor: pointer;
-}
-
-.headerCellSortable:hover {
-  background-color: var(--table-header-hover-bg-color, #e8e8e8);
-}
-
-.headerCellContent {
-  flex: 1;
-}
-
-.sortIcon {
-  margin-left: 8px;
+  width: 100%;
 }
 
 /* Table Body */
@@ -117,16 +22,23 @@
   overflow-y: auto;
 }
 
-/* Table Cell */
-.cell {
+.loading {
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  height: 100%;
+  justify-content: center;
+  padding-block: 80px;
   box-sizing: border-box;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.spinner {
+  color: #2C72DB;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Empty State */
@@ -136,52 +48,4 @@
   justify-content: center;
   padding: 24px;
   color: var(--table-empty-text-color, #757575);
-}
-
-/* Pagination */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 12px 16px;
-  border-top: 1px solid var(--table-border-color, #e0e0e0);
-  background-color: var(--table-pagination-bg-color, #f5f5f5);
-}
-
-.paginationButton {
-  padding: 6px 12px;
-  margin: 0 4px;
-  background-color: var(--table-pagination-button-bg-color, #ffffff);
-  border: 1px solid var(--table-pagination-button-border-color, #d9d9d9);
-  border-radius: 2px;
-  cursor: pointer;
-}
-
-.paginationButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.paginationInfo {
-  margin: 0 12px;
-}
-
-.paginationSizeChanger {
-  margin-left: 12px;
-  padding: 6px;
-  border: 1px solid var(--table-pagination-button-border-color, #d9d9d9);
-  border-radius: 2px;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .headerCell,
-  .cell {
-    padding: 0 8px;
-  }
-
-  .pagination {
-    padding: 8px;
-    flex-wrap: wrap;
-  }
 }

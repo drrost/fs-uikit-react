@@ -10,24 +10,3 @@
 .toolbar .search {
   width: min(100%, 362px);
 }
-
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-block: 80px;
-  box-sizing: border-box;
-}
-
-.spinner {
-  width: 84px;
-  height: 84px;
-  color: #2c72db;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}

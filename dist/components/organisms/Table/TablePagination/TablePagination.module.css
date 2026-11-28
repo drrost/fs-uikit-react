@@ -1,0 +1,77 @@
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.paginationButtons {
+  display: flex;
+}
+
+.paginationButton {
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.paginationButton svg {
+  flex-shrink: 0;
+}
+
+.paginationButton[aria-disabled='false']:hover,
+.paginationButton[aria-disabled='false']:active {
+  background-color: #EEEEEE;
+  opacity: 1;
+}
+
+.paginationButton[aria-disabled='false']:active svg {
+  opacity: 0.7;
+}
+
+.paginationButton:focus-visible {
+  outline: 2px solid #73DDFF;
+  outline-offset: -2px;
+}
+
+.paginationButton[aria-disabled='true'],
+.paginationButton[aria-disabled='true']:hover,
+.paginationButton[aria-disabled='true']:active {
+  color: #A8A8A8;
+  opacity: 1;
+  cursor: default;
+}
+
+.paginationPrevious svg {
+  transform: rotate(180deg);
+}
+
+.paginationInfo {
+  white-space: nowrap;
+}
+
+.paginationSizeChanger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paginationSelect {
+  width: 76px;
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    flex-wrap: wrap;
+  }
+}

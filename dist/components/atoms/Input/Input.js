@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import CopyIcon from '../../../assets/icons/CopyIcon';
 import EyeIcon from '../../../assets/icons/EyeIcon';
 import GearIcon from '../../../assets/icons/GearIcon';
+import ChevronIcon from '../../../assets/icons/ChevronIcon';
+import { cn } from '../../../utils/cn';
 export var InputType;
 (function (InputType) {
     InputType["TEXT"] = "text";
@@ -250,7 +252,7 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
                                                     handleOptionSelect(option, e);
                                                 }
                                             }, title: "Remove", children: "\u00D7" })] }, val));
-                            }) })) : (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' }))) : (_jsx("span", { children: selectedLabel || placeholder })), _jsx("span", { className: `${styles.selectArrow} ${isOpen ? styles.open : ''}`, children: "\u25BC" })] }), isOpen && !disabled && (_jsxs("div", { className: styles.selectDropdown, onClick: (e) => e.stopPropagation(), children: [isSearchable && (_jsx("div", { className: styles.dropdownSearchWrapper, children: _jsx("input", { className: styles.dropdownSearchInput, type: "text", value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "\u041F\u043E\u0448\u0443\u043A...", autoFocus: true }) })), filteredOptions.length === 0 ? (_jsx("div", { className: `${styles.selectOption} ${styles.noOptions}`, children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => (_jsxs("div", { className: `${styles.selectOption} ${isMulti
+                            }) })) : (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' }))) : (_jsx("span", { children: selectedLabel || placeholder })), _jsx(ChevronIcon, { width: "20", height: "20", className: cn(styles.selectArrow, isOpen && styles.open) })] }), isOpen && !disabled && (_jsxs("div", { className: styles.selectDropdown, onClick: (e) => e.stopPropagation(), children: [isSearchable && (_jsx("div", { className: styles.dropdownSearchWrapper, children: _jsx("input", { className: styles.dropdownSearchInput, type: "text", value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "\u041F\u043E\u0448\u0443\u043A...", autoFocus: true }) })), filteredOptions.length === 0 ? (_jsx("div", { className: `${styles.selectOption} ${styles.noOptions}`, children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => (_jsxs("div", { className: `${styles.selectOption} ${isMulti
                                 ? selectedValues.includes(option.value) ? styles.selected : ''
                                 : (type === InputType.SELECT) && value === option.value ? styles.selected : ''}`, onClick: (e) => { handleOptionSelect(option, e); }, children: [isMulti && (_jsx("span", { className: styles.multiselectCheckbox, children: selectedValues.includes(option.value) ? '☑' : '☐' })), option.label] }, option.value))))] })), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
     }
