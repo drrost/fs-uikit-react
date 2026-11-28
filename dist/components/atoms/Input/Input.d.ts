@@ -85,9 +85,15 @@ export interface InputProps {
      * Icon component to display on the left side of the input
      */
     leftIcon?: React.ReactNode;
+    /** Accessible name for the input. */
+    'aria-label'?: string;
+    /** Describes input validation errors. */
+    'aria-describedby'?: string;
+    /** Native validation pattern for text inputs. */
+    pattern?: string;
 }
 /**
  * Input component for user text input with various styling options
  */
-export declare const Input: ({ value, placeholder, type, disabled, required, error, errorMessage, onChange, className, options, showCopyButton, typeSettings, onGeneratePassword, name, leftIcon }: InputProps) => import("react/jsx-runtime").JSX.Element;
+export declare const Input: ({ value, placeholder, type, disabled, required, error, errorMessage, onChange, className, options, showCopyButton, typeSettings, onGeneratePassword, name, leftIcon, "aria-label": ariaLabel, "aria-describedby": ariaDescribedBy, pattern }: InputProps) => import("react/jsx-runtime").JSX.Element;
 export default Input;

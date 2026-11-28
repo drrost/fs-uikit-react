@@ -6,6 +6,7 @@ import EyeIcon from '../../../assets/icons/EyeIcon';
 import GearIcon from '../../../assets/icons/GearIcon';
 import ChevronIcon from '../../../assets/icons/ChevronIcon';
 import { cn } from '../../../utils/cn';
+import { ColorPicker } from '../../organisms/ColorPicker';
 export var InputType;
 (function (InputType) {
     InputType["TEXT"] = "text";
@@ -25,7 +26,7 @@ export var InputType;
 /**
  * Input component for user text input with various styling options
  */
-export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = false, required = false, error = false, errorMessage, onChange, className = '', options = [], showCopyButton = false, typeSettings = {}, onGeneratePassword, name, leftIcon }) => {
+export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = false, required = false, error = false, errorMessage, onChange, className = '', options = [], showCopyButton = false, typeSettings = {}, onGeneratePassword, name, leftIcon, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedBy, pattern }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedLabel, setSelectedLabel] = useState('');
     const [selectedValues, setSelectedValues] = useState([]);
@@ -218,6 +219,15 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
             }
         }
     };
+    if (type === InputType.COLOR_PICKER) {
+        return (_jsx(ColorPicker, { value: value || '', placeholder: placeholder, disabled: disabled, required: required, error: error, errorMessage: errorMessage, className: className, name: name, label: ariaLabel, palette: typeSettings.palette, onChange: (color) => {
+                const target = { value: color, name };
+                onChange?.({
+                    target,
+                    currentTarget: target
+                });
+            } }));
+    }
     // Render date picker
     if (type === InputType.DATE) {
         return (_jsx("div", { className: styles.container }));
@@ -261,6 +271,6 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
         return (_jsxs("div", { className: styles.container, children: [_jsxs("div", { className: styles.wrapper, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsx("textarea", { className: inputClasses, value: value, placeholder: placeholder, disabled: disabled, required: required, onChange: onChange, name: name }), showCopyButton && value && (_jsx("div", { className: styles.copyButton, onClick: handleCopy, title: "Copy to clipboard", children: _jsx(CopyIcon, { width: 16, height: 16 }) }))] }), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
     }
     // Render standard input
-    return (_jsxs("div", { className: styles.container, children: [_jsxs("div", { className: styles.wrapper, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsx("input", { className: inputClasses, type: getInputType(type, showPassword), value: value, placeholder: placeholder, disabled: disabled, required: required, onChange: onChange, name: name }), showCopyButton && value && (_jsx("div", { className: styles.copyButton, onClick: handleCopy, title: "Copy to clipboard", children: _jsx(CopyIcon, { width: 16, height: 16 }) })), type === InputType.PASSWORD && (_jsx("div", { className: styles.eyeButton, onClick: () => { setShowPassword(!showPassword); }, title: showPassword ? "Hide password" : "Show password", children: _jsx(EyeIcon, { width: 20, height: 20, active: showPassword }) })), type === InputType.PASSWORD && typeSettings.showGeneratePasswordIcon && (_jsx("div", { className: styles.generatePasswordButton, onClick: generatePassword, title: "Generate password", children: _jsx(GearIcon, { width: 20, height: 20 }) }))] }), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
+    return (_jsxs("div", { className: styles.container, children: [_jsxs("div", { className: styles.wrapper, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsx("input", { className: inputClasses, type: getInputType(type, showPassword), "aria-label": ariaLabel, "aria-describedby": ariaDescribedBy, "aria-invalid": error || undefined, pattern: pattern, value: value, placeholder: placeholder, disabled: disabled, required: required, onChange: onChange, name: name }), showCopyButton && value && (_jsx("div", { className: styles.copyButton, onClick: handleCopy, title: "Copy to clipboard", children: _jsx(CopyIcon, { width: 16, height: 16 }) })), type === InputType.PASSWORD && (_jsx("div", { className: styles.eyeButton, onClick: () => { setShowPassword(!showPassword); }, title: showPassword ? "Hide password" : "Show password", children: _jsx(EyeIcon, { width: 20, height: 20, active: showPassword }) })), type === InputType.PASSWORD && typeSettings.showGeneratePasswordIcon && (_jsx("div", { className: styles.generatePasswordButton, onClick: generatePassword, title: "Generate password", children: _jsx(GearIcon, { width: 20, height: 20 }) }))] }), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
 };
 export default Input;

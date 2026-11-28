@@ -5,6 +5,7 @@ import EyeIcon from '../../../assets/icons/EyeIcon';
 import GearIcon from '../../../assets/icons/GearIcon';
 import ChevronIcon from '../../../assets/icons/ChevronIcon';
 import {cn} from '../../../utils/cn';
+import {ColorPicker} from '../../organisms/ColorPicker';
 
 export interface SelectOption {
   value: string;
@@ -95,6 +96,12 @@ export interface InputProps {
    * Icon component to display on the left side of the input
    */
   leftIcon?: React.ReactNode;
+  /** Accessible name for the input. */
+  'aria-label'?: string;
+  /** Describes input validation errors. */
+  'aria-describedby'?: string;
+  /** Native validation pattern for text inputs. */
+  pattern?: string;
 }
 
 /**
@@ -115,7 +122,10 @@ export const Input = ({
   typeSettings = {},
   onGeneratePassword,
   name,
-  leftIcon
+  leftIcon,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+  pattern
 }: InputProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState('');
@@ -335,6 +345,30 @@ export const Input = ({
     }
   };
 
+  if (type === InputType.COLOR_PICKER) {
+    return (
+      <ColorPicker
+        value={value as string || ''}
+        placeholder={placeholder}
+        disabled={disabled}
+        required={required}
+        error={error}
+        errorMessage={errorMessage}
+        className={className}
+        name={name}
+        label={ariaLabel}
+        palette={typeSettings.palette}
+        onChange={(color) => {
+          const target = {value: color, name};
+          onChange?.({
+            target,
+            currentTarget: target
+          } as unknown as ChangeEvent<HTMLInputElement>);
+        }}
+      />
+    );
+  }
+
   // Render date picker
   if (type === InputType.DATE) {
     return (
@@ -536,6 +570,10 @@ export const Input = ({
         <input
           className={inputClasses}
           type={getInputType(type, showPassword)}
+          aria-label={ariaLabel}
+          aria-describedby={ariaDescribedBy}
+          aria-invalid={error || undefined}
+          pattern={pattern}
           value={value}
           placeholder={placeholder}
           disabled={disabled}
