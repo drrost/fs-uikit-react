@@ -92,15 +92,42 @@ textarea.input {
   user-select: none;
 }
 
-/* Multiselect select box adjusts height to fit chips */
+/* Multiselect fields keep selected values on a single line. */
 .selectMultiselect {
-  height: auto !important;
-  min-height: 2.25rem;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  align-items: flex-start;
-  gap: 6px;
-  flex-wrap: wrap;
+  height: 36px;
+  min-width: 0;
+  padding: 5px 11px;
+  gap: 8px;
+  line-height: 20px;
+}
+
+.selectMultiselect .placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #6B6B6B;
+}
+
+.selectMultiselect .selectArrow {
+  margin-left: 0;
+}
+
+.selectMultiselect:hover:not(.disabled):not(.error) {
+  border-color: #2D2D2D;
+  box-shadow: inset 0 0 0 1px #2D2D2D;
+}
+
+.selectMultiselect:focus-within {
+  outline: 3px solid var(--focus-color, #73DDFF);
+}
+
+.selectMultiselect.error:hover {
+  border-color: var(--error-color, #E0091F);
+}
+
+.selectMultiselect.disabled {
+  background-color: #EEEEEE;
+  border-color: #565656;
 }
 
 .placeholder {
@@ -132,23 +159,53 @@ textarea.input {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Search inside dropdown for MULTISELECT_SEARCHABLE */
-.dropdownSearchWrapper {
-  position: sticky;
-  top: 0;
-  background: var(--input-bg-color, #FFFFFF);
-  padding: 8px;
-  border-bottom: 1px solid var(--input-hover-border-color, #999999);
-  z-index: 1;
+/* Search uses the field itself in the typing state. */
+.multiselectSearch {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 20px;
 }
 
-.dropdownSearchInput {
-  width: 100%;
+.multiselectSearch::placeholder {
+  color: #6B6B6B;
+}
+
+.multiselectDropdown {
+  top: 36px;
+  border: 1px solid #A8A8A8;
+  max-height: 162px;
   box-sizing: border-box;
-  padding: 6px 8px;
-  border: 1px solid var(--input-hover-border-color, #999999);
-  border-radius: 4px;
-  font-size: 0.95rem;
+  box-shadow: 0 0 8px 4px rgba(0, 0, 0, 0.25);
+  font-family: var(--input-font-family, 'Helvetica', sans-serif);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--label-color, #2D2D2D);
+}
+
+.multiselectDropdown .selectOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 5px 12px 6px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #A8A8A8;
+  background-color: #FFFFFF;
+  font-weight: 400;
+}
+
+.multiselectDropdown .selectOption:last-child {
+  border-bottom: 0;
+}
+
+.multiselectDropdown .selectOption:hover {
+  background-color: #DAE9FF;
 }
 
 .noOptions {
@@ -171,58 +228,103 @@ textarea.input {
   font-weight: 500;
 }
 
-/* Multiselect Styles */
+/* Multiselect checkboxes match the 20px design component. */
 .multiselectCheckbox {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 8px;
-  font-size: 1rem;
-  color: var(--primary-color, #1890ff);
+  position: relative;
+  flex: 0 0 20px;
   width: 20px;
-  text-align: center;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1px solid #2D2D2D;
+  background-color: #FFFFFF;
 }
 
 .selectOption.selected .multiselectCheckbox {
-  color: var(--primary-color, #1890ff);
-  font-weight: bold;
+  background-color: #DAE9FF;
 }
 
-/* Chips for Multiselect */
+.selectOption.selected .multiselectCheckbox::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #2D2D2D;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.valuesWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
 .chipsContainer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  position: relative;
+  gap: 4px;
   align-items: center;
+  overflow: hidden;
+  height: 24px;
 }
 
 .chip {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 6px;
-  background: var(--hover-bg-color, #F5F5F5);
-  border: 1px solid var(--input-hover-border-color, #999999);
+  gap: 4px;
+  height: 24px;
+  box-sizing: border-box;
+  background: #DAE9FF;
   color: var(--label-color, #2D2D2D);
-  border-radius: 12px;
-  padding: 2px 8px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  border-radius: 16px;
+  padding: 2px 12px;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.chip:hover .chipRemove:not(:disabled) {
+  background-color: #FFFFFF;
 }
 
 .chipRemove {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 16px;
   height: 16px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: transparent;
   cursor: pointer;
-  color: var(--label-color, #2D2D2D);
-  transition: background-color 0.2s ease;
 }
 
-.chipRemove:hover {
-  background-color: rgba(0,0,0,0.06);
+.chipRemove:disabled {
+  cursor: not-allowed;
+}
+
+.moreValues {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 32px;
+  height: 24px;
+  color: #6B6B6B;
+  background: linear-gradient(90deg, transparent, #FFFFFF 45%);
+  pointer-events: none;
+}
+
+.disabled .moreValues {
+  background: linear-gradient(90deg, transparent, #EEEEEE 45%);
 }
 
 /* Copy Button Styles */

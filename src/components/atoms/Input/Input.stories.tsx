@@ -283,6 +283,56 @@ export const InputTypesWithLeftIcons = () => (
   </div>
 );
 
+export const MultiselectStates = () => {
+  const options = [
+    { value: 'one', label: 'Label 1' },
+    { value: 'two', label: 'Label 2' },
+    { value: 'three', label: 'Label 3' },
+    { value: 'four', label: 'Label 4' },
+    { value: 'five', label: 'Label 5' },
+    { value: 'six', label: 'Label 6' },
+  ];
+  const [selected, setSelected] = useState(['one', 'two', 'three']);
+
+  return (
+    <div style={{ width: 240, display: 'grid', gap: 24 }}>
+      <Input
+        type={InputType.MULTISELECT}
+        placeholder="Select"
+        options={options}
+      />
+      <Input
+        type={InputType.MULTISELECT}
+        placeholder="Selected values"
+        options={options}
+        value={selected}
+        onChange={(event) => {
+          setSelected(event.target.value as unknown as string[]);
+        }}
+      />
+      <Input
+        type={InputType.MULTISELECT_SEARCHABLE}
+        placeholder="Search and select"
+        options={options}
+      />
+      <Input
+        type={InputType.MULTISELECT}
+        placeholder="Disabled"
+        options={options}
+        value={['one']}
+        disabled
+      />
+      <Input
+        type={InputType.MULTISELECT}
+        placeholder="Select"
+        options={options}
+        error
+        errorMessage="Choose at least one value"
+      />
+    </div>
+  );
+};
+
 export const MultiselectExample = () => {
   const [selected, setSelected] = useState<string[]>([]);
 

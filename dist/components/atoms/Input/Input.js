@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import styles from './Input.module.css';
 import { useEffect, useRef, useState } from 'react';
 import CopyIcon from '../../../assets/icons/CopyIcon';
+import CloseIcon from '../../../assets/icons/CloseIcon';
 import EyeIcon from '../../../assets/icons/EyeIcon';
 import GearIcon from '../../../assets/icons/GearIcon';
 import ChevronIcon from '../../../assets/icons/ChevronIcon';
@@ -33,7 +34,25 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
     const [selectedLabels, setSelectedLabels] = useState([]);
     const [showPassword, setShowPassword] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
+    const [hiddenValueCount, setHiddenValueCount] = useState(0);
+    const valuesRef = useRef(null);
     const dropdownRef = useRef(null);
+    useEffect(() => {
+        const container = valuesRef.current;
+        if (!container)
+            return;
+        const measure = () => {
+            const chips = Array.from(container.children);
+            const overflow = container.scrollWidth > container.clientWidth;
+            const availableWidth = container.clientWidth - (overflow ? 32 : 0);
+            const hidden = chips.filter(chip => chip.offsetLeft + chip.offsetWidth > availableWidth).length;
+            setHiddenValueCount(hidden);
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(container);
+        return () => observer.disconnect();
+    }, [selectedValues, options, isOpen, type]);
     // Function to generate a random password
     const generatePassword = () => {
         const length = 12;
@@ -241,30 +260,38 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
             ? options.filter(o => (o.label?.toLowerCase().includes(searchQuery.toLowerCase())) ||
                 (o.value?.toLowerCase().includes(searchQuery.toLowerCase())))
             : options;
+        const isTyping = isSearchable && isOpen;
         const handleSelectClick = () => {
             if (disabled)
                 return;
-            const nextOpen = !isOpen;
-            setIsOpen(nextOpen);
-            if (nextOpen) {
-                setSearchQuery('');
-            }
-            else {
-                setSearchQuery('');
-            }
+            setIsOpen(!isOpen);
+            setSearchQuery('');
         };
-        return (_jsxs("div", { className: styles.container, ref: dropdownRef, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsxs("div", { className: `${inputClasses} ${styles.select} ${isMulti ? styles.selectMultiselect : ''}`, onClick: handleSelectClick, children: [isMulti ? (selectedValues.length > 0 ? (_jsx("div", { className: styles.chipsContainer, children: selectedValues.map((val) => {
-                                const label = options.find(o => o.value === val)?.label || val;
-                                return (_jsxs("span", { className: styles.chip, onClick: (e) => e.stopPropagation(), children: [label, _jsx("span", { className: styles.chipRemove, onClick: (e) => {
-                                                e.stopPropagation();
-                                                const option = options.find(o => o.value === val);
-                                                if (option) {
-                                                    handleOptionSelect(option, e);
-                                                }
-                                            }, title: "Remove", children: "\u00D7" })] }, val));
-                            }) })) : (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' }))) : (_jsx("span", { children: selectedLabel || placeholder })), _jsx(ChevronIcon, { width: "20", height: "20", className: cn(styles.selectArrow, isOpen && styles.open) })] }), isOpen && !disabled && (_jsxs("div", { className: styles.selectDropdown, onClick: (e) => e.stopPropagation(), children: [isSearchable && (_jsx("div", { className: styles.dropdownSearchWrapper, children: _jsx("input", { className: styles.dropdownSearchInput, type: "text", value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "\u041F\u043E\u0448\u0443\u043A...", autoFocus: true }) })), filteredOptions.length === 0 ? (_jsx("div", { className: `${styles.selectOption} ${styles.noOptions}`, children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => (_jsxs("div", { className: `${styles.selectOption} ${isMulti
-                                ? selectedValues.includes(option.value) ? styles.selected : ''
-                                : (type === InputType.SELECT) && value === option.value ? styles.selected : ''}`, onClick: (e) => { handleOptionSelect(option, e); }, children: [isMulti && (_jsx("span", { className: styles.multiselectCheckbox, children: selectedValues.includes(option.value) ? '☑' : '☐' })), option.label] }, option.value))))] })), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
+        return (_jsxs("div", { className: styles.container, ref: dropdownRef, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsxs("div", { className: cn(inputClasses, styles.select, isMulti && styles.selectMultiselect), onClick: handleSelectClick, tabIndex: isMulti && !disabled ? 0 : undefined, role: isMulti ? 'combobox' : undefined, "aria-label": isMulti ? ariaLabel || placeholder : undefined, "aria-expanded": isMulti ? isOpen : undefined, "aria-disabled": isMulti ? disabled : undefined, "aria-invalid": isMulti ? error : undefined, "aria-describedby": isMulti ? ariaDescribedBy : undefined, onKeyDown: (event) => {
+                        if (!isMulti || disabled)
+                            return;
+                        if (event.key === 'Escape')
+                            setIsOpen(false);
+                        if (event.target !== event.currentTarget)
+                            return;
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            handleSelectClick();
+                        }
+                    }, children: [isTyping ? (_jsx("input", { className: styles.multiselectSearch, type: "text", value: searchQuery, onChange: (event) => setSearchQuery(event.target.value), onClick: (event) => event.stopPropagation(), placeholder: placeholder || 'Пошук...', "aria-label": ariaLabel || placeholder || 'Пошук', disabled: disabled, autoFocus: true })) : isMulti ? (selectedValues.length > 0 ? (_jsxs("div", { className: styles.valuesWrapper, children: [_jsx("div", { className: styles.chipsContainer, ref: valuesRef, children: selectedValues.map((val) => {
+                                        const option = options.find(o => o.value === val);
+                                        const label = option?.label || val;
+                                        return (_jsxs("span", { className: styles.chip, onClick: (event) => event.stopPropagation(), children: [label, _jsx("button", { type: "button", className: styles.chipRemove, disabled: disabled, onClick: (event) => {
+                                                        event.stopPropagation();
+                                                        if (option)
+                                                            handleOptionSelect(option, event);
+                                                    }, "aria-label": `Remove ${label}`, title: "Remove", children: _jsx(CloseIcon, { width: "16", height: "16" }) })] }, val));
+                                    }) }), hiddenValueCount > 0 && (_jsxs("span", { className: styles.moreValues, children: ["+", hiddenValueCount] }))] })) : (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' }))) : (_jsx("span", { children: selectedLabel || placeholder })), _jsx(ChevronIcon, { width: "20", height: "20", className: cn(styles.selectArrow, isOpen && styles.open) })] }), isOpen && !disabled && (_jsx("div", { className: cn(styles.selectDropdown, isMulti && styles.multiselectDropdown), onClick: (event) => event.stopPropagation(), role: isMulti ? 'listbox' : undefined, "aria-multiselectable": isMulti ? true : undefined, children: filteredOptions.length === 0 ? (_jsx("div", { className: cn(styles.selectOption, styles.noOptions), children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => {
+                        const selected = isMulti
+                            ? selectedValues.includes(option.value)
+                            : value === option.value;
+                        return (_jsxs("div", { className: cn(styles.selectOption, selected && styles.selected), role: isMulti ? 'option' : undefined, "aria-selected": isMulti ? selected : undefined, onClick: (event) => handleOptionSelect(option, event), children: [isMulti && (_jsx("span", { className: styles.multiselectCheckbox, "aria-hidden": "true" })), option.label] }, option.value));
+                    })) })), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
     }
     // Render textarea
     if (type === InputType.TEXT_AREA) {
