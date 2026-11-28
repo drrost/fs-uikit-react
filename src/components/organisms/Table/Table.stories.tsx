@@ -1,10 +1,13 @@
 import React, {useState} from 'react';
 import {Table, TableColumn, TableProps} from './Table';
 import {StatusTagType} from "../../molecules/StatusTag/StatusTag";
+import {expect, fn, userEvent, within} from 'storybook/test';
+import BookIcon from '../../../assets/icons/BookIcon';
 
 export default {
   title: 'Organisms/Table',
   component: Table,
+  parameters: { layout: 'padded' },
   argTypes: {
     data: {
       control: 'object',
@@ -73,7 +76,7 @@ const sampleColumns: TableColumn[] = [
     key: 'role',
     title: 'Role',
     width: '15%',
-    align: 'center',
+    align: 'left',
   },
 ];
 
@@ -127,7 +130,7 @@ const generateLargeDataset = (count: number) => {
 
 // Template for creating stories
 const Template = (args: TableProps) => (
-  <div style={{ maxWidth: '800px', height: '400px' }}>
+  <div style={{ width: '100%', height: '400px' }}>
     <Table {...args} />
   </div>
 );
@@ -137,6 +140,28 @@ export const Basic = Template.bind({});
 Basic.args = {
   data: sampleData,
   columns: sampleColumns,
+};
+
+// Table with a custom row action
+export const WithRowActions = Template.bind({});
+WithRowActions.args = {
+  data: sampleData,
+  columns: sampleColumns,
+  rowActions: [
+    {
+      key: 'archive',
+      title: 'Archive',
+      icon: <BookIcon width="20" height="20" />,
+      onClick: fn(),
+    },
+  ],
+};
+WithRowActions.play = async ({canvasElement, args}) => {
+  const canvas = within(canvasElement);
+  await userEvent.hover(canvas.getByText('Jane Smith'));
+  await userEvent.click(canvas.getByRole('button', {name: 'Archive'}));
+  await expect(args.rowActions[0].onClick)
+    .toHaveBeenCalledWith(sampleData[1], 1);
 };
 
 // Table with sticky header
@@ -188,6 +213,14 @@ DragAndDrop.args = {
   onRowOrderChange: (oldIndex, newIndex) => { console.log(`Moved row from ${oldIndex} to ${newIndex}`); },
 };
 
+// Loading table
+export const Loading = Template.bind({});
+Loading.args = {
+  data: [],
+  columns: sampleColumns,
+  loading: true,
+};
+
 // Empty table
 export const Empty = Template.bind({});
 Empty.args = {
@@ -204,7 +237,7 @@ export const Interactive = () => {
   };
 
   return (
-    <div style={{ maxWidth: '800px' }}>
+    <div style={{ width: '100%' }}>
       <Table 
         data={sampleData}
         columns={sampleColumns}
@@ -223,7 +256,7 @@ export const Interactive = () => {
 // Table with custom theme
 export const CustomTheme = () => (
   <div style={{ 
-    maxWidth: '800px',
+    width: '100%',
     '--table-bg-color': '#2c3e50',
     '--table-border-color': '#34495e',
     '--table-header-bg-color': '#34495e',

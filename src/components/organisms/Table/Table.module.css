@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   background-color: var(--table-header-bg-color, #f5f5f5);
-  border-bottom: 1px solid var(--table-border-color, #e0e0e0);
+  border-bottom: 1px solid var(--table-border-color, #A8A8A8);
 }
 
 .sticky {
@@ -40,7 +40,7 @@
 }
 
 .rowHovered {
-  background-color: rgba(0, 0, 0, 0.02);
+  background-color: #DAE9FF;
 }
 
 /* Row Actions */
@@ -54,41 +54,11 @@
   z-index: 1;
 }
 
-.rowAction {
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  margin-left: 4px;
-  font-size: 14px;
-  transition: background-color 0.2s;
-}
-
-.rowAction:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-.rowActionEdit {
-  color: #1890ff;
-}
-
-.rowActionDelete {
-  color: #ff4d4f;
-  padding: 0;
-  height: 32px;
-  width: 32px;
-}
-
 /* Table Header Cell */
 .headerCell {
   display: flex;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 12px;
   font-weight: bold;
   height: 100%;
   box-sizing: border-box;
@@ -98,16 +68,36 @@
   cursor: pointer;
 }
 
-.headerCellSortable:hover {
-  background-color: var(--table-header-hover-bg-color, #e8e8e8);
+.headerCellSortable:hover,
+.headerCellSortable:active {
+  background-color: var(--table-header-hover-bg-color, #EEEEEE);
+}
+
+.headerCellSortable:active .headerCellContent {
+  opacity: 0.7;
+}
+
+.headerCellSortable:focus-visible {
+  outline: 2px solid #73DDFF;
+  outline-offset: -2px;
 }
 
 .headerCellContent {
   flex: 1;
 }
 
+.headerCellSortable .headerCellContent {
+  flex: 0 1 auto;
+}
+
 .sortIcon {
-  margin-left: 8px;
+  flex-shrink: 0;
+  margin-left: 4px;
+  fill: #A8A8A8;
+}
+
+.sortActive {
+  fill: #2C72DB;
 }
 
 /* Table Body */
@@ -127,6 +117,27 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 80px;
+  box-sizing: border-box;
+}
+
+.spinner {
+  width: 84px;
+  height: 84px;
+  color: #2c72db;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Empty State */
@@ -175,7 +186,6 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .headerCell,
   .cell {
     padding: 0 8px;
   }

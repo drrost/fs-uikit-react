@@ -1,12 +1,13 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import styles from './Table.module.css';
 import {Label} from "../../atoms/Label";
-import {Button} from "../../atoms/Button";
-import {ButtonVariant} from "../../atoms/Button/Button";
-import CanIcon from "../../../assets/icons/CanIcon";
-import ChevronIcon from "../../../assets/icons/ChevronIcon";
+import {
+  TransparentButton,
+  type TransparentButtonProps,
+} from "../../atoms/TransparentButton/TransparentButton";
 import {StatusTag} from "../../molecules/StatusTag";
 import {StatusTagType} from "../../molecules/StatusTag/StatusTag";
+import {EmptyState} from "../../molecules/EmptyState/EmptyState";
 
 export interface SorterResult {
   columnKey: string;
@@ -48,13 +49,12 @@ export interface TableColumn {
   render?: (text: any, record: any, index: number) => any;
 }
 
-export type RowActionType = 'edit' | 'delete' | 'check';
-
-export interface RowAction {
+export interface RowAction
+  extends Omit<TransparentButtonProps, 'onClick'> {
   /**
-   * Type of the action
+   * Unique key for the action
    */
-  type: RowActionType;
+  key: string;
 
   /**
    * Handler for the action
@@ -67,6 +67,11 @@ export interface TableProps {
    * Data to be displayed in the table
    */
   data: any[];
+
+  /**
+   * Whether the table is loading
+   */
+  loading?: boolean;
 
   /**
    * Column configuration
@@ -159,6 +164,7 @@ export interface TableProps {
 export const Table = ({
   data,
   columns,
+  loading = false,
   sticky = false,
   cellConfig = {
     defaultAlign: 'left'
@@ -383,6 +389,9 @@ export const Table = ({
 
             const cellStyle: React.CSSProperties = {
               width: column.width,
+              flex: column.width === undefined || column.width === 'auto'
+                ? '1 1 0' : '0 0 auto',
+              minWidth: 0,
               textAlign: column.align || cellConfig.defaultAlign,
               justifyContent: column.align === 'right' ? 'flex-end' : column.align === 'center' ? 'center' : 'flex-start'
             };
@@ -392,15 +401,41 @@ export const Table = ({
                 key={column.key}
                 className={headerCellClasses}
                 style={cellStyle}
+                role={sortable ? 'button' : undefined}
+                tabIndex={sortable ? 0 : undefined}
                 onClick={() => sortable && handleSort(column.key)}
+                onKeyDown={event => {
+                  if (!sortable) return;
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleSort(column.key);
+                  }
+                }}
               >
                 <span className={styles.headerCellContent}>
-                  <Label text={column.title}/>
+                  <Label text={column.title} bold />
                 </span>
                 {sortable && (
-                  <span className={styles.sortIcon}>
-                    {sortOrder === 'ascend' ? '↑' : sortOrder === 'descend' ? '↓' : '⇅'}
-                  </span>
+                  <svg
+                    className={styles.sortIcon}
+                    width="20"
+                    height="36"
+                    viewBox="0 0 20 36"
+                    aria-hidden="true"
+                  >
+                    <path
+                      className={sortOrder === 'ascend'
+                        ? styles.sortActive : undefined}
+                      transform="translate(5 10)"
+                      d="M0 5L5 0L10 5L0 5Z"
+                    />
+                    <path
+                      className={sortOrder === 'descend'
+                        ? styles.sortActive : undefined}
+                      transform="translate(5 22)"
+                      d="M0 0L5 5L10 0L0 0Z"
+                    />
+                  </svg>
                 )}
               </div>
             );
@@ -410,73 +445,22 @@ export const Table = ({
     );
   };
 
-  // Handle row action click
-  const handleRowActionClick = (actionType: RowActionType, record: any, rowIndex: number) => {
-    if (!rowActions) return;
-
-    const action = rowActions.find(action => action.type === actionType);
-    if (action) {
-      action.onClick(record, rowIndex);
-    }
-  };
-
   // Render row actions
   const renderRowActions = (record: any, rowIndex: number) => {
-    if (!rowActions || rowActions.length === 0 || hoveredRowIndex !== rowIndex) return null;
+    if (!rowActions?.length || hoveredRowIndex !== rowIndex) return null;
 
     return (
       <div className={styles.rowActions}>
-        {rowActions.map(action => {
-          let actionIcon = '';
-          let actionTitle = '';
-
-          if (action.type === 'edit') {
-            actionIcon = '✎';
-            actionTitle = 'Edit';
-
-            return (
-              <button
-                key={action.type}
-                className={`${styles.rowAction} ${styles.rowActionEdit}`}
-                title={actionTitle}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleRowActionClick(action.type, record, rowIndex);
-                }}
-              >
-                {actionIcon}
-              </button>
-            );
-          } else if (action.type === 'delete') {
-            return (
-              <Button
-                key={action.type}
-                variant={ButtonVariant.DESTRUCTIVE}
-                className={styles.rowActionDelete}
-                icon={<CanIcon width="16" height="16"/>}
-                onClick={() => {
-                  // e.stopPropagation();
-                  handleRowActionClick(action.type, record, rowIndex);
-                }}
-              />
-            );
-          } else if (action.type === 'check') {
-
-            return (
-              <Button
-                key={action.type}
-                className={styles.rowAction}
-                icon={<ChevronIcon width="16" height="16"/>}
-                onClick={() => {
-                  // e.stopPropagation();
-                  handleRowActionClick(action.type, record, rowIndex);
-                }}
-              />
-            );
-          }
-
-          return null;
-        })}
+        {rowActions.map(({key, onClick, ...buttonProps}) => (
+          <TransparentButton
+            key={key}
+            {...buttonProps}
+            onClick={(event?: React.MouseEvent) => {
+              event?.stopPropagation();
+              onClick(record, rowIndex);
+            }}
+          />
+        ))}
       </div>
     );
   };
@@ -486,11 +470,7 @@ export const Table = ({
     const visibleData = getVisibleData();
 
     if (visibleData.length === 0) {
-      return (
-        <div className={styles.empty}>
-          <Label text="No data to display"/>
-        </div>
-      );
+      return <EmptyState />;
     }
 
     return (
@@ -520,6 +500,9 @@ export const Table = ({
 
                 const cellStyle: React.CSSProperties = {
                   width: column.width,
+                  flex: column.width === undefined || column.width === 'auto'
+                    ? '1 1 0' : '0 0 auto',
+                  minWidth: 0,
                   textAlign: column.align || cellConfig.defaultAlign,
                   justifyContent: column.align === 'right' ? 'flex-end' : column.align === 'center' ? 'center' : 'flex-start'
                 };
@@ -608,6 +591,29 @@ export const Table = ({
     styles.table,
     className
   ].filter(Boolean).join(' ');
+
+  if (loading) {
+    return (
+      <div
+        className={[styles.loading, className].filter(Boolean).join(' ')}
+        role="status"
+        aria-busy="true"
+      >
+        <svg
+          className={styles.spinner}
+          viewBox="0 0 84 84"
+          aria-hidden="true"
+        >
+          <path
+            d="M42 2a40 40 0 0 1 40 40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+          />
+        </svg>
+      </div>
+    );
+  }
 
   return (
     <div
