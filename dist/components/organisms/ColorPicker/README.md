@@ -26,6 +26,8 @@ It is also available through Input and FormItem:
 - Incomplete HEX text stays in the field without emitting an invalid value.
 - Native form validation rejects incomplete or invalid HEX text.
 - The swatch opens the palette; choosing a pencil closes it.
+- The palette is portaled to the document body above modal dialogs.
+- It follows the input on scroll and resize, opening above when needed.
 - Escape, an outside click, or moving focus outside closes the palette.
 - Arrow keys move between pencils; Enter or Space selects the focused color.
 - A custom HEX highlights a pencil only when its color matches exactly.

@@ -42,18 +42,19 @@
 }
 
 .panel {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  z-index: 10;
+  position: fixed;
+  z-index: 1001;
   width: 280px;
   max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 16px);
   box-sizing: border-box;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--default-stroke, #565656);
   border-radius: 4px;
   background: var(--input-bg-color, #FFFFFF);
   box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
+  font-family: var(--input-font-family, 'Helvetica', sans-serif);
 }
 
 .pencils {

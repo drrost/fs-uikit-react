@@ -1,4 +1,7 @@
-import React, {useEffect, useId, useRef, useState} from 'react';
+import React, {
+  useEffect, useId, useLayoutEffect, useRef, useState
+} from 'react';
+import {createPortal} from 'react-dom';
 import {Input, InputType} from '../../atoms/Input';
 import {cn} from '../../../utils/cn';
 import styles from './ColorPicker.module.css';
@@ -135,7 +138,12 @@ export const ColorPicker = ({
   const [wasBlurred, setWasBlurred] = useState(false);
   const [hoveredColor, setHoveredColor] = useState<string | null>(null);
   const [focusedColor, setFocusedColor] = useState<string | null>(null);
+  const [panelPosition, setPanelPosition] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -156,6 +164,51 @@ export const ColorPicker = ({
     if (disabled) setIsOpen(false);
   }, [disabled]);
 
+  useLayoutEffect(() => {
+    if (!isOpen || disabled) return;
+    const field = fieldRef.current;
+    const panel = panelRef.current;
+    const view = field?.ownerDocument.defaultView;
+    if (!field || !panel || !view) return;
+
+    const updatePosition = () => {
+      const anchor = field.getBoundingClientRect();
+      const menu = panel.getBoundingClientRect();
+      const margin = 8;
+      const gap = 4;
+      const below = view.innerHeight - anchor.bottom - gap - margin;
+      const above = anchor.top - gap - margin;
+      const openAbove = menu.height > below && above > below;
+      const top = openAbove
+        ? anchor.top - menu.height - gap
+        : anchor.bottom + gap;
+      const maxTop = Math.max(margin, view.innerHeight - menu.height - margin);
+      const maxLeft = Math.max(margin, view.innerWidth - menu.width - margin);
+
+      setPanelPosition({
+        top: Math.max(margin, Math.min(top, maxTop)),
+        left: Math.max(margin, Math.min(anchor.left, maxLeft))
+      });
+    };
+
+    updatePosition();
+    view.addEventListener('resize', updatePosition);
+    view.addEventListener('scroll', updatePosition, true);
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(field);
+    observer.observe(panel);
+    return () => {
+      view.removeEventListener('resize', updatePosition);
+      view.removeEventListener('scroll', updatePosition, true);
+      observer.disconnect();
+    };
+  }, [isOpen, disabled]);
+
+  const containsTarget = (target: Node | null) => {
+    return rootRef.current?.contains(target)
+      || panelRef.current?.contains(target);
+  };
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -163,15 +216,16 @@ export const ColorPicker = ({
     const selected = panelRef.current?.querySelector<HTMLButtonElement>(
       '[aria-pressed="true"]'
     );
-    (selected || buttons?.[0])?.focus();
+    (selected || buttons?.[0])?.focus({preventScroll: true});
 
     const closeOutside = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      if (!containsTarget(event.target as Node)) {
         setIsOpen(false);
       }
     };
-    document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
+    const doc = rootRef.current.ownerDocument;
+    doc.addEventListener('pointerdown', closeOutside);
+    return () => doc.removeEventListener('pointerdown', closeOutside);
   }, [isOpen]);
 
   const closeAndFocus = () => {
@@ -180,6 +234,10 @@ export const ColorPicker = ({
   };
 
   const handlePaletteKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Tab') {
+      closeAndFocus();
+      return;
+    }
     const buttons = Array.from(
       panelRef.current?.querySelectorAll('button') || []
     );
@@ -206,13 +264,13 @@ export const ColorPicker = ({
         }
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
+        if (!containsTarget(event.relatedTarget)) {
           setIsOpen(false);
           setWasBlurred(true);
         }
       }}
     >
-      <div className={styles.field}>
+      <div className={styles.field} ref={fieldRef}>
         <Input
           type={InputType.TEXT}
           value={draft}
@@ -249,13 +307,18 @@ export const ColorPicker = ({
             style={color ? {backgroundColor: color} : undefined}
           />
         </button>
-        {isOpen && !disabled && (
+        {isOpen && !disabled && createPortal(
           <div
             ref={panelRef}
             id={panelId}
             role="group"
             aria-label={`${label} palette`}
             className={styles.panel}
+            style={{
+              top: panelPosition?.top ?? 0,
+              left: panelPosition?.left ?? 0,
+              visibility: panelPosition ? 'visible' : 'hidden'
+            }}
             onKeyDown={handlePaletteKey}
           >
             <div
@@ -295,7 +358,8 @@ export const ColorPicker = ({
             <div className={styles.caption} aria-live="polite">
               {describeColor(previewColor) || '\u00A0'}
             </div>
-          </div>
+          </div>,
+          rootRef.current.ownerDocument.body
         )}
       </div>
       {visibleError && (

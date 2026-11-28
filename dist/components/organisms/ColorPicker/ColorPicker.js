@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Input, InputType } from '../../atoms/Input';
 import { cn } from '../../../utils/cn';
 import styles from './ColorPicker.module.css';
@@ -58,7 +59,9 @@ export const ColorPicker = ({ value, onChange, palette = DEFAULT_COLOR_PALETTE, 
     const [wasBlurred, setWasBlurred] = useState(false);
     const [hoveredColor, setHoveredColor] = useState(null);
     const [focusedColor, setFocusedColor] = useState(null);
+    const [panelPosition, setPanelPosition] = useState(null);
     const rootRef = useRef(null);
+    const fieldRef = useRef(null);
     const triggerRef = useRef(null);
     const panelRef = useRef(null);
     const panelId = useId();
@@ -77,25 +80,72 @@ export const ColorPicker = ({ value, onChange, palette = DEFAULT_COLOR_PALETTE, 
         if (disabled)
             setIsOpen(false);
     }, [disabled]);
+    useLayoutEffect(() => {
+        if (!isOpen || disabled)
+            return;
+        const field = fieldRef.current;
+        const panel = panelRef.current;
+        const view = field?.ownerDocument.defaultView;
+        if (!field || !panel || !view)
+            return;
+        const updatePosition = () => {
+            const anchor = field.getBoundingClientRect();
+            const menu = panel.getBoundingClientRect();
+            const margin = 8;
+            const gap = 4;
+            const below = view.innerHeight - anchor.bottom - gap - margin;
+            const above = anchor.top - gap - margin;
+            const openAbove = menu.height > below && above > below;
+            const top = openAbove
+                ? anchor.top - menu.height - gap
+                : anchor.bottom + gap;
+            const maxTop = Math.max(margin, view.innerHeight - menu.height - margin);
+            const maxLeft = Math.max(margin, view.innerWidth - menu.width - margin);
+            setPanelPosition({
+                top: Math.max(margin, Math.min(top, maxTop)),
+                left: Math.max(margin, Math.min(anchor.left, maxLeft))
+            });
+        };
+        updatePosition();
+        view.addEventListener('resize', updatePosition);
+        view.addEventListener('scroll', updatePosition, true);
+        const observer = new ResizeObserver(updatePosition);
+        observer.observe(field);
+        observer.observe(panel);
+        return () => {
+            view.removeEventListener('resize', updatePosition);
+            view.removeEventListener('scroll', updatePosition, true);
+            observer.disconnect();
+        };
+    }, [isOpen, disabled]);
+    const containsTarget = (target) => {
+        return rootRef.current?.contains(target)
+            || panelRef.current?.contains(target);
+    };
     useEffect(() => {
         if (!isOpen)
             return;
         const buttons = panelRef.current?.querySelectorAll('button');
         const selected = panelRef.current?.querySelector('[aria-pressed="true"]');
-        (selected || buttons?.[0])?.focus();
+        (selected || buttons?.[0])?.focus({ preventScroll: true });
         const closeOutside = (event) => {
-            if (!rootRef.current?.contains(event.target)) {
+            if (!containsTarget(event.target)) {
                 setIsOpen(false);
             }
         };
-        document.addEventListener('pointerdown', closeOutside);
-        return () => document.removeEventListener('pointerdown', closeOutside);
+        const doc = rootRef.current.ownerDocument;
+        doc.addEventListener('pointerdown', closeOutside);
+        return () => doc.removeEventListener('pointerdown', closeOutside);
     }, [isOpen]);
     const closeAndFocus = () => {
         setIsOpen(false);
         triggerRef.current?.focus();
     };
     const handlePaletteKey = (event) => {
+        if (event.key === 'Tab') {
+            closeAndFocus();
+            return;
+        }
         const buttons = Array.from(panelRef.current?.querySelectorAll('button') || []);
         const index = buttons.indexOf(event.target);
         const offsets = {
@@ -114,11 +164,11 @@ export const ColorPicker = ({ value, onChange, palette = DEFAULT_COLOR_PALETTE, 
                 closeAndFocus();
             }
         }, onBlur: (event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
+            if (!containsTarget(event.relatedTarget)) {
                 setIsOpen(false);
                 setWasBlurred(true);
             }
-        }, children: [_jsxs("div", { className: styles.field, children: [_jsx(Input, { type: InputType.TEXT, value: draft, name: name, "aria-label": `${label} HEX`, "aria-describedby": visibleError ? errorId : undefined, pattern: "#[a-fA-F0-9]{6}", placeholder: placeholder, disabled: disabled, required: required, error: error || (wasBlurred && invalid), onChange: (event) => {
+        }, children: [_jsxs("div", { className: styles.field, ref: fieldRef, children: [_jsx(Input, { type: InputType.TEXT, value: draft, name: name, "aria-label": `${label} HEX`, "aria-describedby": visibleError ? errorId : undefined, pattern: "#[a-fA-F0-9]{6}", placeholder: placeholder, disabled: disabled, required: required, error: error || (wasBlurred && invalid), onChange: (event) => {
                             const next = event.target.value;
                             setDraft(next);
                             if (next === '' || isHex(next))
@@ -127,7 +177,11 @@ export const ColorPicker = ({ value, onChange, palette = DEFAULT_COLOR_PALETTE, 
                             setHoveredColor(null);
                             setFocusedColor(null);
                             setIsOpen(!isOpen);
-                        }, children: _jsx("span", { className: cn(styles.swatch, !color && styles.empty), style: color ? { backgroundColor: color } : undefined }) }), isOpen && !disabled && (_jsxs("div", { ref: panelRef, id: panelId, role: "group", "aria-label": `${label} palette`, className: styles.panel, onKeyDown: handlePaletteKey, children: [_jsx("div", { className: styles.pencils, onMouseLeave: () => setHoveredColor(null), onBlur: (event) => {
+                        }, children: _jsx("span", { className: cn(styles.swatch, !color && styles.empty), style: color ? { backgroundColor: color } : undefined }) }), isOpen && !disabled && createPortal(_jsxs("div", { ref: panelRef, id: panelId, role: "group", "aria-label": `${label} palette`, className: styles.panel, style: {
+                            top: panelPosition?.top ?? 0,
+                            left: panelPosition?.left ?? 0,
+                            visibility: panelPosition ? 'visible' : 'hidden'
+                        }, onKeyDown: handlePaletteKey, children: [_jsx("div", { className: styles.pencils, onMouseLeave: () => setHoveredColor(null), onBlur: (event) => {
                                     if (!event.currentTarget.contains(event.relatedTarget)) {
                                         setFocusedColor(null);
                                     }
@@ -140,6 +194,6 @@ export const ColorPicker = ({ value, onChange, palette = DEFAULT_COLOR_PALETTE, 
                                             onChange(hex);
                                             closeAndFocus();
                                         }, children: _jsx(Pencil, { color: hex }) }, `${hex}-${index}`));
-                                }) }), _jsx("div", { className: styles.caption, "aria-live": "polite", children: describeColor(previewColor) || '\u00A0' })] }))] }), visibleError && (_jsx("div", { id: errorId, className: styles.errorMessage, role: "alert", children: visibleError }))] }));
+                                }) }), _jsx("div", { className: styles.caption, "aria-live": "polite", children: describeColor(previewColor) || '\u00A0' })] }), rootRef.current.ownerDocument.body)] }), visibleError && (_jsx("div", { id: errorId, className: styles.errorMessage, role: "alert", children: visibleError }))] }));
 };
 export default ColorPicker;
