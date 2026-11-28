@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { CrudTable, type CrudTableProps } from "./CrudTable";
+import {DeleteDialog, type DeleteDialogProps} from './DeleteDialog';
 
 interface Person {
   id: number;
@@ -10,6 +11,15 @@ interface Person {
 
 function Example(props: CrudTableProps<Person>) {
   return <CrudTable {...props} />;
+}
+
+function PersonDeleteDialog(props: DeleteDialogProps) {
+  return (
+    <DeleteDialog
+      {...props}
+      message={`${props.message}\nCustom confirmation message.`}
+    />
+  );
 }
 
 const meta = {
@@ -37,6 +47,9 @@ const meta = {
     emptyText: "No people yet",
     noResultsText: query => `No results for “${query}”`,
     noResultsDescription: "Try a different search term.",
+    deleteTitle: 'Delete person?',
+    deleteMessage: person =>
+      `Delete ${person.name}? This action cannot be undone.`,
     onCreate: fn(),
   },
 } satisfies Meta<typeof Example>;
@@ -45,6 +58,32 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const DeleteConfirmation: Story = {
+  play: async ({canvasElement, args}) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(canvas.getByText('Jane Smith'));
+    const buttons = canvas.getAllByRole('button');
+    await userEvent.click(buttons[buttons.length - 1]);
+    await expect(canvas.getByText('Delete person?')).toBeVisible();
+    await expect(canvas.getByText(
+      'Delete Jane Smith? This action cannot be undone.',
+    )).toBeVisible();
+    await expect(args.rowActions[1].onClick).not.toHaveBeenCalled();
+  },
+};
+
+export const CustomDeleteDialog: Story = {
+  args: {deleteDialog: PersonDeleteDialog},
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(canvas.getByText('Jane Smith'));
+    const buttons = canvas.getAllByRole('button');
+    await userEvent.click(buttons[buttons.length - 1]);
+    await expect(canvas.getByText(/Custom confirmation message/))
+      .toBeVisible();
+  },
+};
 
 export const Empty: Story = {
   args: { data: [] },
