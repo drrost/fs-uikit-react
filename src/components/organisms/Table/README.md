@@ -11,7 +11,6 @@ A flexible and feature-rich table component for displaying tabular data with adv
   - Sortable columns
 
 - **Advanced Features**
-  - Virtualization for efficient rendering of large datasets
   - Pagination with customizable page sizes
   - Drag and drop reordering of rows
   - Filtering options
@@ -58,12 +57,10 @@ const MyAdvancedTable = () => (
       { key: 'email', title: 'Email', width: 'auto' },
       { key: 'role', title: 'Role', width: '15%', align: 'center' }
     ]}
-    sticky={true}
     cellConfig={{
       defaultAlign: 'left'
     }}
-    enableVirtualization={true}
-    enablePagination={true}
+    pagination={true}
     paginationConfig={{
       pageSize: 10,
       pageSizeOptions: [10, 20, 50, 100],
@@ -83,11 +80,9 @@ const MyAdvancedTable = () => (
 |------|------|---------|-------------|
 | `data` | `Array<any>` | Required | Data to be displayed in the table |
 | `columns` | `Array<TableColumn>` | Required | Column configuration |
-| `sticky` | `boolean` | `false` | Whether the header should be sticky |
 | `cellConfig` | `object` | `{ defaultAlign: 'left' }` | Cell configuration |
-| `enableVirtualization` | `boolean` | `false` | Whether to enable virtualization for large datasets |
-| `enablePagination` | `boolean` | `false` | Whether to enable pagination |
-| `enableDragAndDrop` | `boolean` | `false` | Whether to enable drag and drop for rows |
+| `pagination` | `boolean` | `false` | Whether to enable pagination |
+| `dragAndDrop` | `boolean` | `false` | Whether to enable drag and drop for rows |
 | `paginationConfig` | `object` | `{ pageSize: 10, pageSizeOptions: [10, 20, 50, 100], showSizeChanger: false }` | Pagination configuration |
 | `onClick` | `function` | - | Click handler for table cells |
 | `onSort` | `function` | - | Sort handler |

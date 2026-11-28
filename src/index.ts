@@ -28,3 +28,4 @@ export * from "./components/organisms/SideNav";
 export * from "./components/organisms/Table";
 
 export * from "./utils/keyboardHooks";
+export * from "./utils/cn";

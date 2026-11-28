@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styles from './TabPanel.module.css';
 import { Label } from '../../atoms/Label';
 import { ParagraphSize } from '../../atoms/Label/Label';
+import {cn} from '../../../utils/cn';
 
 export interface TabItem {
   id: string;
@@ -15,9 +16,6 @@ export interface TabPanelProps {
   onTabChange?: (tabId: number) => void;
   className?: string;
 }
-
-// Small helper to compose class names
-const cn = (...v: (string | false | undefined)[]) => v.filter(Boolean).join(' ');
 
 export const TabPanel = ({
   tabs,

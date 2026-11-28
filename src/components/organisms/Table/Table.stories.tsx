@@ -3,6 +3,7 @@ import {Table, TableColumn, TableProps} from './Table';
 import {StatusTagType} from "../../molecules/StatusTag/StatusTag";
 import {expect, fn, userEvent, within} from 'storybook/test';
 import BookIcon from '../../../assets/icons/BookIcon';
+import {Button} from '../../atoms/Button';
 
 export default {
   title: 'Organisms/Table',
@@ -17,26 +18,16 @@ export default {
       control: 'object',
       description: 'Column configuration',
     },
-    sticky: {
-      control: 'boolean',
-      description: 'Whether the header should be sticky',
-      defaultValue: false,
-    },
     cellConfig: {
       control: 'object',
       description: 'Cell configuration',
     },
-    enableVirtualization: {
-      control: 'boolean',
-      description: 'Whether to enable virtualization for large datasets',
-      defaultValue: false,
-    },
-    enablePagination: {
+    pagination: {
       control: 'boolean',
       description: 'Whether to enable pagination',
       defaultValue: false,
     },
-    enableDragAndDrop: {
+    dragAndDrop: {
       control: 'boolean',
       description: 'Whether to enable drag and drop for rows',
       defaultValue: false,
@@ -114,7 +105,7 @@ const sampleData = [
   },
 ];
 
-// Generate large dataset for virtualization example
+// Generate large datasets for table examples
 const generateLargeDataset = (count: number) => {
   const result = [];
   for (let i = 0; i < count; i++) {
@@ -164,25 +155,69 @@ WithRowActions.play = async ({canvasElement, args}) => {
     .toHaveBeenCalledWith(sampleData[1], 1);
 };
 
-// Table with sticky header
-export const StickyHeader = Template.bind({});
-StickyHeader.args = {
-  data: sampleData,
-  columns: sampleColumns,
-  sticky: true,
-};
-
 // Table with pagination
 export const WithPagination = Template.bind({});
 WithPagination.args = {
   data: generateLargeDataset(50),
   columns: sampleColumns,
-  enablePagination: true,
+  pagination: true,
   paginationConfig: {
     pageSize: 10,
     pageSizeOptions: [5, 10, 20, 50],
     showSizeChanger: true,
   },
+};
+
+function PaginationAfterRemovalExample(args: TableProps) {
+  const [data, setData] = useState(args.data);
+
+  return (
+    <div style={{width: '100%'}}>
+      <Table {...args} data={data} />
+      <Button
+        title="Remove last row"
+        onClick={() => setData(rows => rows.slice(0, -1))}
+      />
+    </div>
+  );
+}
+
+export const PaginationAfterRemoval = PaginationAfterRemovalExample.bind({});
+PaginationAfterRemoval.args = {
+  data: sampleData,
+  columns: sampleColumns,
+  pagination: true,
+  paginationConfig: {
+    pageSize: 2,
+    pageSizeOptions: [2, 5, 10],
+    showSizeChanger: true,
+  },
+};
+PaginationAfterRemoval.play = async ({canvasElement}) => {
+  const canvas = within(canvasElement);
+  const [previous, next] = canvas.getAllByRole('button', {name: ''});
+  await userEvent.click(next);
+  await userEvent.click(next);
+  await expect(canvas.getByText('Charlie Brown')).toBeVisible();
+  await userEvent.click(canvas.getByRole('button', {name: 'Remove last row'}));
+  await expect(canvas.getByText('Сторінка 2 з 2')).toBeVisible();
+  await expect(canvas.getByText('Bob Johnson')).toBeVisible();
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await userEvent.click(canvas.getByText('2', {selector: 'span'}));
+  await userEvent.click(canvas.getByText('5', {selector: 'div'}));
+  await expect(canvas.getByText('Сторінка 1 з 1')).toBeVisible();
+  await expect(canvas.getByText('John Doe')).toBeVisible();
+
+  for (let index = 0; index < 4; index += 1) {
+    await userEvent.click(
+      canvas.getByRole('button', {name: 'Remove last row'}),
+    );
+  }
+  await expect(canvas.getByText('Сторінка 1 з 1')).toBeVisible();
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await expect(previous).toHaveAttribute('aria-disabled', 'true');
+  await userEvent.click(canvas.getByText('5', {selector: 'span'}));
+  await expect(canvas.queryByText('10')).not.toBeInTheDocument();
 };
 
 // Table with sortable columns
@@ -196,20 +231,12 @@ Sortable.args = {
   onSort: (sorter) => { console.log('Sort changed:', sorter); },
 };
 
-// Table with virtualization
-export const Virtualized = Template.bind({});
-Virtualized.args = {
-  data: generateLargeDataset(1000),
-  columns: sampleColumns,
-  enableVirtualization: true,
-};
-
 // Table with drag and drop
 export const DragAndDrop = Template.bind({});
 DragAndDrop.args = {
   data: sampleData,
   columns: sampleColumns,
-  enableDragAndDrop: true,
+  dragAndDrop: true,
   onRowOrderChange: (oldIndex, newIndex) => { console.log(`Moved row from ${oldIndex} to ${newIndex}`); },
 };
 
@@ -271,7 +298,6 @@ export const CustomTheme = () => (
     <Table 
       data={sampleData}
       columns={sampleColumns}
-      sticky={true}
     />
   </div>
 );
@@ -285,9 +311,7 @@ AllFeatures.args = {
     sortable: true,
     filterable: true,
   })),
-  sticky: true,
-  enablePagination: true,
-  enableVirtualization: true,
+  pagination: true,
   paginationConfig: {
     pageSize: 10,
     pageSizeOptions: [5, 10, 20, 50],
@@ -379,7 +403,6 @@ export const WithStatusColumn = Template.bind({});
 WithStatusColumn.args = {
   data: statusSampleData,
   columns: statusColumns,
-  sticky: true,
 };
 
 // Example removed as statusText property is no longer supported
@@ -460,7 +483,6 @@ export const WithCellSpecificStatusText = Template.bind({});
 WithCellSpecificStatusText.args = {
   data: cellSpecificStatusData,
   columns: mixedStatusColumns,
-  sticky: true,
 };
 
 // Sample data for alignment demonstration
@@ -530,5 +552,4 @@ export const StatusTagAlignment = Template.bind({});
 StatusTagAlignment.args = {
   data: alignmentStatusData,
   columns: alignmentStatusColumns,
-  sticky: true,
 };

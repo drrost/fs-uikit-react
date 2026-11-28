@@ -1,12 +1,84 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import {useState} from 'react';
 import { expect, fn, userEvent, within } from "storybook/test";
 import { CrudTable, type CrudTableProps } from "./CrudTable";
 import {DeleteDialog, type DeleteDialogProps} from './DeleteDialog';
+import {
+  CreateDialog,
+  type CreateDialogComponentProps,
+} from './CreateDialog';
+import {Button} from '../../atoms/Button';
+import {Input} from '../../atoms/Input';
+import {InputType} from '../../atoms/Input/Input';
+import {ModalPopup} from '../ModalPopup/ModalPopup';
 
 interface Person {
   id: number;
   name: string;
   email: string;
+}
+
+type PersonDraft = Pick<Person, 'name' | 'email'>;
+
+const savePerson = fn(async (person: PersonDraft) => person);
+
+function PersonFields({value, onChange}: {
+  value: PersonDraft;
+  onChange: (value: PersonDraft) => void;
+}) {
+  return (
+    <div style={{display: 'grid', gap: 16}}>
+      <label>
+        Name
+        <Input
+          value={value.name}
+          onChange={event => onChange({...value, name: event.target.value})}
+        />
+      </label>
+      <label>
+        Email
+        <Input
+          type={InputType.EMAIL}
+          value={value.email}
+          onChange={event => onChange({...value, email: event.target.value})}
+        />
+      </label>
+    </div>
+  );
+}
+
+function PersonCreateDialog({onClose}: CreateDialogComponentProps) {
+  const [person, setPerson] = useState<PersonDraft>({name: '', email: ''});
+  const [saving, setSaving] = useState(false);
+  const isValid = person.name.trim() !== '' && person.email.trim() !== '';
+
+  async function handleCreate() {
+    setSaving(true);
+    await savePerson(person);
+    setSaving(false);
+    onClose();
+  }
+
+  return (
+    <CreateDialog
+      title="New person"
+      onConfirm={handleCreate}
+      onClose={onClose}
+      confirmDisabled={!isValid}
+      confirmLoading={saving}
+    >
+      <PersonFields value={person} onChange={setPerson} />
+    </CreateDialog>
+  );
+}
+
+function CustomPersonCreateDialog({onClose}: CreateDialogComponentProps) {
+  return (
+    <ModalPopup title="Custom create dialog" onClose={onClose}>
+      <p>Custom content and buttons without the CreateDialog wrapper.</p>
+      <Button title="Close custom dialog" onClick={onClose} />
+    </ModalPopup>
+  );
 }
 
 function Example(props: CrudTableProps<Person>) {
@@ -57,7 +129,91 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    data: Array.from({length: 100}, (_, index) => ({
+      id: index + 1,
+      name: `User ${index + 1}`,
+      email: `user${index + 1}@example.com`,
+    })),
+    createDialog: PersonCreateDialog,
+    pagination: true,
+    paginationConfig: {
+      pageSize: 20,
+      pageSizeOptions: [10, 20, 50, 100],
+      showSizeChanger: true,
+    },
+  },
+};
+
+export const PaginationAfterSearch: Story = {
+  args: {
+    ...Default.args,
+    data: meta.args.data,
+    paginationConfig: {
+      pageSize: 2,
+      pageSizeOptions: [2, 5, 10],
+      showSizeChanger: true,
+    },
+  },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    const next = canvas.getAllByRole('button', {name: ''})[1];
+    await userEvent.click(next);
+    await expect(canvas.getByText('Сторінка 2 з 2')).toBeVisible();
+    const search = canvas.getByPlaceholderText('Search by name or email');
+    await userEvent.type(search, 'Jane');
+    await expect(canvas.getByText('Jane Smith')).toBeVisible();
+    await expect(canvas.getByText('Сторінка 1 з 1')).toBeVisible();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.clear(search);
+    await expect(canvas.getByText('Сторінка 1 з 2')).toBeVisible();
+    await expect(canvas.getByText('John Doe')).toBeVisible();
+  },
+};
+
+export const CreateForm: Story = {
+  args: {createDialog: PersonCreateDialog},
+  play: async ({canvasElement, args}) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', {name: 'Create person'}));
+    const confirm = canvas.getByRole('button', {name: 'Створити'});
+    await expect(confirm).toBeDisabled();
+    await userEvent.type(canvas.getByRole('textbox', {name: 'Name'}), 'Alice');
+    await expect(confirm).toBeDisabled();
+    await userEvent.type(
+      canvas.getByRole('textbox', {name: 'Email'}),
+      'alice@example.com',
+    );
+    await expect(confirm).toBeEnabled();
+    await expect(args.onCreate).not.toHaveBeenCalled();
+  },
+};
+
+export const CreateAndSave: Story = {
+  args: {createDialog: PersonCreateDialog},
+  play: async context => {
+    await CreateForm.play!(context);
+    const canvas = within(context.canvasElement);
+    await userEvent.click(canvas.getByRole('button', {name: 'Створити'}));
+    await expect(savePerson).toHaveBeenCalledWith({
+      name: 'Alice',
+      email: 'alice@example.com',
+    });
+    await expect(canvas.queryByText('New person')).not.toBeInTheDocument();
+  },
+};
+
+export const CustomCreateDialog: Story = {
+  args: {createDialog: CustomPersonCreateDialog},
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', {name: 'Create person'}));
+    await expect(canvas.getByText('Custom create dialog')).toBeVisible();
+    await expect(canvas.queryByRole('button', {name: 'Створити'}))
+      .not.toBeInTheDocument();
+  },
+};
 
 export const DeleteConfirmation: Story = {
   play: async ({canvasElement, args}) => {

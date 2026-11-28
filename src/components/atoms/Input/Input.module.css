@@ -108,13 +108,14 @@ textarea.input {
 }
 
 .selectArrow {
-  font-size: 0.75rem;
+  flex-shrink: 0;
   margin-left: 0.5rem;
+  transform: rotate(90deg);
   transition: transform 0.2s ease;
 }
 
 .selectArrow.open {
-  transform: rotate(180deg);
+  transform: rotate(270deg);
 }
 
 .selectDropdown {

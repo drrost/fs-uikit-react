@@ -2,102 +2,17 @@
 .table {
   display: flex;
   flex-direction: column;
-  background-color: var(--table-bg-color, #ffffff);
-  border: 1px solid var(--table-border-color, #e0e0e0);
-  overflow: hidden;
   box-sizing: border-box;
   width: 100%;
 }
 
-/* Table Header */
-.header {
+.content {
   display: flex;
   flex-direction: column;
-  background-color: var(--table-header-bg-color, #f5f5f5);
-  border-bottom: 1px solid var(--table-border-color, #A8A8A8);
-}
-
-.sticky {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-/* Table Row */
-.row {
-  display: flex;
-  height: 44px; /* As per requirements */
-  border-bottom: 1px solid var(--table-row-border-color, #f0f0f0);
-  position: relative; /* For positioning row actions */
-}
-
-.row:last-child {
-  border-bottom: none;
-}
-
-.rowDraggable {
-  cursor: move;
-}
-
-.rowHovered {
-  background-color: #DAE9FF;
-}
-
-/* Row Actions */
-.rowActions {
-  position: absolute;
-  right: 8px;
-  top: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  z-index: 1;
-}
-
-/* Table Header Cell */
-.headerCell {
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  font-weight: bold;
-  height: 100%;
+  background-color: var(--table-bg-color, #ffffff);
+  border: 1px solid var(--table-border-color, #e0e0e0);
   box-sizing: border-box;
-}
-
-.headerCellSortable {
-  cursor: pointer;
-}
-
-.headerCellSortable:hover,
-.headerCellSortable:active {
-  background-color: var(--table-header-hover-bg-color, #EEEEEE);
-}
-
-.headerCellSortable:active .headerCellContent {
-  opacity: 0.7;
-}
-
-.headerCellSortable:focus-visible {
-  outline: 2px solid #73DDFF;
-  outline-offset: -2px;
-}
-
-.headerCellContent {
-  flex: 1;
-}
-
-.headerCellSortable .headerCellContent {
-  flex: 0 1 auto;
-}
-
-.sortIcon {
-  flex-shrink: 0;
-  margin-left: 4px;
-  fill: #A8A8A8;
-}
-
-.sortActive {
-  fill: #2C72DB;
+  width: 100%;
 }
 
 /* Table Body */
@@ -105,18 +20,6 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-}
-
-/* Table Cell */
-.cell {
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  height: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .loading {
@@ -128,9 +31,7 @@
 }
 
 .spinner {
-  width: 84px;
-  height: 84px;
-  color: #2c72db;
+  color: #2C72DB;
   animation: spin 1s linear infinite;
 }
 
@@ -147,51 +48,4 @@
   justify-content: center;
   padding: 24px;
   color: var(--table-empty-text-color, #757575);
-}
-
-/* Pagination */
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 12px 16px;
-  border-top: 1px solid var(--table-border-color, #e0e0e0);
-  background-color: var(--table-pagination-bg-color, #f5f5f5);
-}
-
-.paginationButton {
-  padding: 6px 12px;
-  margin: 0 4px;
-  background-color: var(--table-pagination-button-bg-color, #ffffff);
-  border: 1px solid var(--table-pagination-button-border-color, #d9d9d9);
-  border-radius: 2px;
-  cursor: pointer;
-}
-
-.paginationButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.paginationInfo {
-  margin: 0 12px;
-}
-
-.paginationSizeChanger {
-  margin-left: 12px;
-  padding: 6px;
-  border: 1px solid var(--table-pagination-button-border-color, #d9d9d9);
-  border-radius: 2px;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .cell {
-    padding: 0 8px;
-  }
-
-  .pagination {
-    padding: 8px;
-    flex-wrap: wrap;
-  }
 }

@@ -3,6 +3,8 @@ import React, {ChangeEvent, useEffect, useRef, useState} from 'react';
 import CopyIcon from '../../../assets/icons/CopyIcon';
 import EyeIcon from '../../../assets/icons/EyeIcon';
 import GearIcon from '../../../assets/icons/GearIcon';
+import ChevronIcon from '../../../assets/icons/ChevronIcon';
+import {cn} from '../../../utils/cn';
 
 export interface SelectOption {
   value: string;
@@ -433,7 +435,11 @@ export const Input = ({
           ) : (
             <span>{selectedLabel || placeholder}</span>
           )}
-          <span className={`${styles.selectArrow} ${isOpen ? styles.open : ''}`}>▼</span>
+          <ChevronIcon
+            width="20"
+            height="20"
+            className={cn(styles.selectArrow, isOpen && styles.open)}
+          />
         </div>
 
         {isOpen && !disabled && (

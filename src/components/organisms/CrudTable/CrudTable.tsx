@@ -11,6 +11,7 @@ import { NoResultsFound } from "../../molecules/NoResultsFound";
 import { Search } from "../../molecules/Search";
 import { Table, type TableProps } from "../Table";
 import {DeleteDialog, type DeleteDialogProps} from './DeleteDialog';
+import type {CreateDialogComponentProps} from './CreateDialog';
 import styles from "./CrudTable.module.css";
 
 export type RowActionType = 'edit' | 'delete' | 'check';
@@ -38,6 +39,7 @@ export interface CrudTableProps<Row>
   extends Omit<TableProps, "data" | "rowActions"> {
   data: Row[];
   rowActions?: CrudRowAction<Row>[];
+  createDialog?: ComponentType<CreateDialogComponentProps>;
   deleteDialog?: ComponentType<DeleteDialogProps>;
   deleteTitle?: string | ((record: Row) => string);
   deleteMessage?: string | ((record: Row) => string);
@@ -47,7 +49,7 @@ export interface CrudTableProps<Row>
   emptyText?: string;
   noResultsText?: (query: string) => string;
   noResultsDescription?: string;
-  onCreate: () => void;
+  onCreate?: () => void;
 }
 
 export function CrudTable<Row>({
@@ -60,6 +62,7 @@ export function CrudTable<Row>({
   noResultsDescription = "Спробуйте змінити пошуковий термін.",
   loading = false,
   onCreate,
+  createDialog: CreateDialogComponent,
   rowActions,
   deleteDialog: DeleteDialogComponent = DeleteDialog,
   deleteTitle = 'Видалити запис?',
@@ -67,6 +70,7 @@ export function CrudTable<Row>({
   ...tableProps
 }: CrudTableProps<Row>) {
   const [query, setQuery] = useState("");
+  const [createOpen, setCreateOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{
     record: Row;
     index: number;
@@ -94,7 +98,16 @@ export function CrudTable<Row>({
           onChange={setQuery}
           placeholder={searchPlaceholder}
         />
-        <Button title={createLabel} onClick={onCreate} />
+        <Button
+          title={createLabel}
+          onClick={() => {
+            if (CreateDialogComponent) {
+              setCreateOpen(true);
+            } else {
+              onCreate?.();
+            }
+          }}
+        />
       </div>
       {loading ? (
         <Table
@@ -116,6 +129,9 @@ export function CrudTable<Row>({
           data={filtered}
           rowActions={tableRowActions}
         />
+      )}
+      {createOpen && CreateDialogComponent && (
+        <CreateDialogComponent onClose={() => setCreateOpen(false)} />
       )}
       {deleteTarget && (
         <DeleteDialogComponent

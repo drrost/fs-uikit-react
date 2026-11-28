@@ -1,0 +1,48 @@
+/* Table Row */
+.row {
+  display: flex;
+  height: 44px; /* As per requirements */
+  border-bottom: 1px solid var(--table-row-border-color, #f0f0f0);
+  position: relative; /* For positioning row actions */
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowDraggable {
+  cursor: move;
+}
+
+.rowHovered {
+  background-color: #DAE9FF;
+}
+
+/* Row Actions */
+.rowActions {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+/* Table Cell */
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .cell {
+    padding: 0 8px;
+  }
+}
