@@ -72,7 +72,7 @@
 .leftIndicator {
   width: 1px;
   height: 100%;
-  background-color: var(--light-stroke, #187B69);
+  background-color: var(--light-stroke, #A8A8A8);
   position: absolute;
   left: 0;
 }
