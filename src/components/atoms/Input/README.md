@@ -177,6 +177,22 @@ const [value, setValue] = useState('');
 />
 ```
 
+- Select (searchable)
+```jsx
+<Input
+  type={InputType.SELECT_SEARCHABLE}
+  placeholder="Search and choose one"
+  value={value}
+  onChange={(e) => setValue(e.target.value)}
+  options={[
+    { value: 'kyiv', label: 'Kyiv' },
+    { value: 'lviv', label: 'Lviv' },
+  ]}
+/>
+```
+
+Search is entered inside the field. Selecting an option closes the list.
+
 - Multiselect
 ```jsx
 import { useState } from 'react';
@@ -216,7 +232,12 @@ const [values, setValues] = useState([]);
 />
 ```
 
+Search appears after the selected chips, which remain visible while typing.
+Overflowing chips are represented by `+N`. Choosing an option clears the search
+and keeps the list open for the next selection.
+
 Notes:
-- `SELECT` expects a single `string` value, while `MULTISELECT` and `MULTISELECT_SEARCHABLE` expect `string[]`.
-- Provide `options` for `SELECT` and both multiselect types.
+- `SELECT` and `SELECT_SEARCHABLE` expect a single `string` value.
+- `MULTISELECT` and `MULTISELECT_SEARCHABLE` expect `string[]`.
+- Provide `options` for all select types.
 - Common props like `disabled`, `required`, `error`, `errorMessage`, and `className` work across all types.

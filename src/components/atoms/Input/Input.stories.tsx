@@ -25,6 +25,7 @@ export default {
           InputType.TEL,
           InputType.URL,
           InputType.SELECT,
+          InputType.SELECT_SEARCHABLE,
           InputType.MULTISELECT,
           InputType.MULTISELECT_SEARCHABLE,
           InputType.TIME,
@@ -364,7 +365,7 @@ export const MultiselectExample = () => {
 };
 
 export const MultiselectSearchableExample = () => {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState(['city_1', 'city_2', 'city_3']);
 
   // Generate a large list of options to demonstrate search
   const options = Array.from({ length: 200 }).map((_, i) => ({
@@ -526,6 +527,44 @@ export const ColorPicker = () => {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxWidth: '300px' }}>
       <Input type={InputType.COLOR_PICKER} value={color} onChange={handleChange} />
       <div>Selected color: {color}</div>
+    </div>
+  );
+};
+
+export const SelectSearchableExample = () => {
+  const [value, setValue] = useState('');
+  const options = [
+    {value: 'kyiv', label: 'Київ'},
+    {value: 'lviv', label: 'Львів'},
+    {value: 'odesa', label: 'Одеса'},
+    {value: 'dnipro', label: 'Дніпро'},
+    {value: 'kharkiv', label: 'Харків'},
+    {value: 'poltava', label: 'Полтава'},
+  ];
+
+  return (
+    <div style={{width: 240, display: 'grid', gap: 24}}>
+      <Input
+        type={InputType.SELECT_SEARCHABLE}
+        placeholder="Пошук міста"
+        options={options}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+      />
+      <Input
+        type={InputType.SELECT_SEARCHABLE}
+        placeholder="Пошук міста"
+        options={options}
+        value="kyiv"
+        disabled
+      />
+      <Input
+        type={InputType.SELECT_SEARCHABLE}
+        placeholder="Пошук міста"
+        options={options}
+        error
+        errorMessage="Оберіть місто"
+      />
     </div>
   );
 };

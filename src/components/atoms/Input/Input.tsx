@@ -21,6 +21,7 @@ export enum InputType {
   TEL = 'tel',
   URL = 'url',
   SELECT = 'select',
+  SELECT_SEARCHABLE = 'select_searchable',
   MULTISELECT = 'multiselect',
   MULTISELECT_SEARCHABLE = 'multiselect_searchable',
   DATE = 'date',
@@ -134,6 +135,7 @@ export const Input = ({
   const [selectedLabels, setSelectedLabels] = useState<string[]>([]);
   const [showPassword, setShowPassword] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
   const [hiddenValueCount, setHiddenValueCount] = useState(0);
   const valuesRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -272,14 +274,9 @@ export const Input = ({
 
   // Set the selected label based on the value for single select or rank selector
   useEffect(() => {
-    if ((type === InputType.SELECT) && value && !Array.isArray(value)) {
-      const optionsToUse = options;
-      if (optionsToUse.length > 0) {
-        const option = optionsToUse.find(opt => opt.value === value);
-        if (option) {
-          setSelectedLabel(option.label);
-        }
-      }
+    if (type === InputType.SELECT || type === InputType.SELECT_SEARCHABLE) {
+      const option = options.find(opt => opt.value === value);
+      setSelectedLabel(option?.label || '');
     }
   }, [value, options, type]);
 
@@ -342,6 +339,7 @@ export const Input = ({
       // Clear search query after selection in searchable multiselect
       if (type === InputType.MULTISELECT_SEARCHABLE) {
         setSearchQuery('');
+        searchRef.current?.focus();
       }
 
       // Don't close the dropdown for multiselect
@@ -349,6 +347,7 @@ export const Input = ({
       // For single select, just set the selected option
       setSelectedLabel(option.label);
       setIsOpen(false);
+      setSearchQuery('');
 
       if (onChange) {
         // Create a synthetic event to maintain compatibility with existing onChange handlers
@@ -426,10 +425,17 @@ export const Input = ({
     );
   }
 
-  // Render select, multiselect, or searchable multiselect dropdown
-  if (type === InputType.SELECT || type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE) {
-    const isMulti = type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE;
-    const isSearchable = type === InputType.MULTISELECT_SEARCHABLE;
+  // Render single and multiple selection fields, including search.
+  if (
+    type === InputType.SELECT || type === InputType.SELECT_SEARCHABLE ||
+    type === InputType.MULTISELECT ||
+    type === InputType.MULTISELECT_SEARCHABLE
+  ) {
+    const isMulti = type === InputType.MULTISELECT ||
+      type === InputType.MULTISELECT_SEARCHABLE;
+    const isSearchable = type === InputType.SELECT_SEARCHABLE ||
+      type === InputType.MULTISELECT_SEARCHABLE;
+    const hasCombobox = isMulti || isSearchable;
 
     // Filter options when searchable
     const filteredOptions = isSearchable
@@ -445,6 +451,27 @@ export const Input = ({
       setIsOpen(!isOpen);
       setSearchQuery('');
     };
+    const searchInput = (
+      <input
+        ref={searchRef}
+        className={styles.multiselectSearch}
+        type="text"
+        value={searchQuery}
+        onChange={(event) => setSearchQuery(event.target.value)}
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && filteredOptions.length === 1) {
+            event.preventDefault();
+            handleOptionSelect(filteredOptions[0]);
+          }
+        }}
+        placeholder={isMulti && selectedValues.length ? '' : placeholder}
+        aria-label={ariaLabel || placeholder || 'Пошук'}
+        disabled={disabled}
+        autoComplete="off"
+        autoFocus
+      />
+    );
 
     return (
       <div className={styles.container} ref={dropdownRef}>
@@ -457,19 +484,24 @@ export const Input = ({
           className={cn(
             inputClasses,
             styles.select,
-            isMulti && styles.selectMultiselect
+            hasCombobox && styles.selectMultiselect,
+            isTyping && isMulti && styles.selectTyping
           )}
           onClick={handleSelectClick}
-          tabIndex={isMulti && !disabled ? 0 : undefined}
-          role={isMulti ? 'combobox' : undefined}
-          aria-label={isMulti ? ariaLabel || placeholder : undefined}
-          aria-expanded={isMulti ? isOpen : undefined}
-          aria-disabled={isMulti ? disabled : undefined}
-          aria-invalid={isMulti ? error : undefined}
-          aria-describedby={isMulti ? ariaDescribedBy : undefined}
+          tabIndex={hasCombobox && !disabled ? 0 : undefined}
+          role={hasCombobox ? 'combobox' : undefined}
+          aria-label={hasCombobox ? ariaLabel || placeholder : undefined}
+          aria-expanded={hasCombobox ? isOpen : undefined}
+          aria-disabled={hasCombobox ? disabled : undefined}
+          aria-invalid={hasCombobox ? error : undefined}
+          aria-describedby={hasCombobox ? ariaDescribedBy : undefined}
           onKeyDown={(event) => {
-            if (!isMulti || disabled) return;
-            if (event.key === 'Escape') setIsOpen(false);
+            if (!hasCombobox || disabled) return;
+            if (event.key === 'Escape') {
+              setIsOpen(false);
+              setSearchQuery('');
+              event.currentTarget.focus();
+            }
             if (event.target !== event.currentTarget) return;
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
@@ -477,18 +509,8 @@ export const Input = ({
             }
           }}
         >
-          {isTyping ? (
-            <input
-              className={styles.multiselectSearch}
-              type="text"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              onClick={(event) => event.stopPropagation()}
-              placeholder={placeholder || 'Пошук...'}
-              aria-label={ariaLabel || placeholder || 'Пошук'}
-              disabled={disabled}
-              autoFocus
-            />
+          {isTyping && !isMulti ? (
+            searchInput
           ) : isMulti ? (
             selectedValues.length > 0 ? (
               <div className={styles.valuesWrapper}>
@@ -526,14 +548,18 @@ export const Input = ({
                   </span>
                 )}
               </div>
-            ) : (
+            ) : !isTyping ? (
               <span className={styles.placeholder}>
                 {placeholder || 'Оберіть значення'}
               </span>
-            )
+            ) : null
           ) : (
-            <span>{selectedLabel || placeholder}</span>
+            <span className={selectedLabel ? styles.selectLabel :
+              styles.placeholder}>
+              {selectedLabel || placeholder}
+            </span>
           )}
+          {isTyping && isMulti && searchInput}
           <ChevronIcon
             width="20"
             height="20"
@@ -545,10 +571,10 @@ export const Input = ({
           <div
             className={cn(
               styles.selectDropdown,
-              isMulti && styles.multiselectDropdown
+              hasCombobox && styles.multiselectDropdown
             )}
             onClick={(event) => event.stopPropagation()}
-            role={isMulti ? 'listbox' : undefined}
+            role={hasCombobox ? 'listbox' : undefined}
             aria-multiselectable={isMulti ? true : undefined}
           >
             {filteredOptions.length === 0 ? (
@@ -567,8 +593,8 @@ export const Input = ({
                       styles.selectOption,
                       selected && styles.selected
                     )}
-                    role={isMulti ? 'option' : undefined}
-                    aria-selected={isMulti ? selected : undefined}
+                    role={hasCombobox ? 'option' : undefined}
+                    aria-selected={hasCombobox ? selected : undefined}
                     onClick={(event) => handleOptionSelect(option, event)}
                   >
                     {isMulti && (

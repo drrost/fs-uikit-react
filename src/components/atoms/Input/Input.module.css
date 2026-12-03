@@ -116,6 +116,26 @@ textarea.input {
   outline: 3px solid var(--focus-color, #73DDFF);
 }
 
+.selectMultiselect.error:focus-within {
+  outline-color: var(--error-color, #E0091F);
+}
+
+.selectLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectTyping .valuesWrapper {
+  flex: 0 1 auto;
+  max-width: calc(100% - 92px);
+}
+
+.selectTyping .multiselectSearch {
+  width: 0;
+  min-width: 32px;
+}
+
 .selectMultiselect.error:hover {
   border-color: var(--error-color, #E0091F);
 }
@@ -154,7 +174,7 @@ textarea.input {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Search uses the field itself in the typing state. */
+/* Search follows selected chips inside the field in the typing state. */
 .multiselectSearch {
   flex: 1;
   min-width: 0;

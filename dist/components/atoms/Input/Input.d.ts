@@ -11,6 +11,7 @@ export declare enum InputType {
     TEL = "tel",
     URL = "url",
     SELECT = "select",
+    SELECT_SEARCHABLE = "select_searchable",
     MULTISELECT = "multiselect",
     MULTISELECT_SEARCHABLE = "multiselect_searchable",
     DATE = "date",

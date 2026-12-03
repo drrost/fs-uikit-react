@@ -28,6 +28,7 @@ export default {
           InputType.TEL,
           InputType.URL,
           InputType.SELECT,
+          InputType.SELECT_SEARCHABLE,
           InputType.MULTISELECT,
           InputType.MULTISELECT_SEARCHABLE,
           InputType.DATE,

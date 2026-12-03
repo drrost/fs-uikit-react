@@ -17,6 +17,7 @@ export var InputType;
     InputType["TEL"] = "tel";
     InputType["URL"] = "url";
     InputType["SELECT"] = "select";
+    InputType["SELECT_SEARCHABLE"] = "select_searchable";
     InputType["MULTISELECT"] = "multiselect";
     InputType["MULTISELECT_SEARCHABLE"] = "multiselect_searchable";
     InputType["DATE"] = "date";
@@ -34,6 +35,7 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
     const [selectedLabels, setSelectedLabels] = useState([]);
     const [showPassword, setShowPassword] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
+    const searchRef = useRef(null);
     const [hiddenValueCount, setHiddenValueCount] = useState(0);
     const valuesRef = useRef(null);
     const dropdownRef = useRef(null);
@@ -153,14 +155,9 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
     }, [value, options, type]);
     // Set the selected label based on the value for single select or rank selector
     useEffect(() => {
-        if ((type === InputType.SELECT) && value && !Array.isArray(value)) {
-            const optionsToUse = options;
-            if (optionsToUse.length > 0) {
-                const option = optionsToUse.find(opt => opt.value === value);
-                if (option) {
-                    setSelectedLabel(option.label);
-                }
-            }
+        if (type === InputType.SELECT || type === InputType.SELECT_SEARCHABLE) {
+            const option = options.find(opt => opt.value === value);
+            setSelectedLabel(option?.label || '');
         }
     }, [value, options, type]);
     // Handle outside click to close dropdown
@@ -215,6 +212,7 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
             // Clear search query after selection in searchable multiselect
             if (type === InputType.MULTISELECT_SEARCHABLE) {
                 setSearchQuery('');
+                searchRef.current?.focus();
             }
             // Don't close the dropdown for multiselect
         }
@@ -222,6 +220,7 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
             // For single select, just set the selected option
             setSelectedLabel(option.label);
             setIsOpen(false);
+            setSearchQuery('');
             if (onChange) {
                 // Create a synthetic event to maintain compatibility with existing onChange handlers
                 const syntheticEvent = {
@@ -251,10 +250,15 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
     if (type === InputType.DATE) {
         return (_jsx("div", { className: styles.container }));
     }
-    // Render select, multiselect, or searchable multiselect dropdown
-    if (type === InputType.SELECT || type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE) {
-        const isMulti = type === InputType.MULTISELECT || type === InputType.MULTISELECT_SEARCHABLE;
-        const isSearchable = type === InputType.MULTISELECT_SEARCHABLE;
+    // Render single and multiple selection fields, including search.
+    if (type === InputType.SELECT || type === InputType.SELECT_SEARCHABLE ||
+        type === InputType.MULTISELECT ||
+        type === InputType.MULTISELECT_SEARCHABLE) {
+        const isMulti = type === InputType.MULTISELECT ||
+            type === InputType.MULTISELECT_SEARCHABLE;
+        const isSearchable = type === InputType.SELECT_SEARCHABLE ||
+            type === InputType.MULTISELECT_SEARCHABLE;
+        const hasCombobox = isMulti || isSearchable;
         // Filter options when searchable
         const filteredOptions = isSearchable
             ? options.filter(o => (o.label?.toLowerCase().includes(searchQuery.toLowerCase())) ||
@@ -267,18 +271,27 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
             setIsOpen(!isOpen);
             setSearchQuery('');
         };
-        return (_jsxs("div", { className: styles.container, ref: dropdownRef, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsxs("div", { className: cn(inputClasses, styles.select, isMulti && styles.selectMultiselect), onClick: handleSelectClick, tabIndex: isMulti && !disabled ? 0 : undefined, role: isMulti ? 'combobox' : undefined, "aria-label": isMulti ? ariaLabel || placeholder : undefined, "aria-expanded": isMulti ? isOpen : undefined, "aria-disabled": isMulti ? disabled : undefined, "aria-invalid": isMulti ? error : undefined, "aria-describedby": isMulti ? ariaDescribedBy : undefined, onKeyDown: (event) => {
-                        if (!isMulti || disabled)
+        const searchInput = (_jsx("input", { ref: searchRef, className: styles.multiselectSearch, type: "text", value: searchQuery, onChange: (event) => setSearchQuery(event.target.value), onClick: (event) => event.stopPropagation(), onKeyDown: (event) => {
+                if (event.key === 'Enter' && filteredOptions.length === 1) {
+                    event.preventDefault();
+                    handleOptionSelect(filteredOptions[0]);
+                }
+            }, placeholder: isMulti && selectedValues.length ? '' : placeholder, "aria-label": ariaLabel || placeholder || 'Пошук', disabled: disabled, autoComplete: "off", autoFocus: true }));
+        return (_jsxs("div", { className: styles.container, ref: dropdownRef, children: [leftIcon && (_jsx("div", { className: styles.leftIcon, children: leftIcon })), _jsxs("div", { className: cn(inputClasses, styles.select, hasCombobox && styles.selectMultiselect, isTyping && isMulti && styles.selectTyping), onClick: handleSelectClick, tabIndex: hasCombobox && !disabled ? 0 : undefined, role: hasCombobox ? 'combobox' : undefined, "aria-label": hasCombobox ? ariaLabel || placeholder : undefined, "aria-expanded": hasCombobox ? isOpen : undefined, "aria-disabled": hasCombobox ? disabled : undefined, "aria-invalid": hasCombobox ? error : undefined, "aria-describedby": hasCombobox ? ariaDescribedBy : undefined, onKeyDown: (event) => {
+                        if (!hasCombobox || disabled)
                             return;
-                        if (event.key === 'Escape')
+                        if (event.key === 'Escape') {
                             setIsOpen(false);
+                            setSearchQuery('');
+                            event.currentTarget.focus();
+                        }
                         if (event.target !== event.currentTarget)
                             return;
                         if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
                             handleSelectClick();
                         }
-                    }, children: [isTyping ? (_jsx("input", { className: styles.multiselectSearch, type: "text", value: searchQuery, onChange: (event) => setSearchQuery(event.target.value), onClick: (event) => event.stopPropagation(), placeholder: placeholder || 'Пошук...', "aria-label": ariaLabel || placeholder || 'Пошук', disabled: disabled, autoFocus: true })) : isMulti ? (selectedValues.length > 0 ? (_jsxs("div", { className: styles.valuesWrapper, children: [_jsx("div", { className: styles.chipsContainer, ref: valuesRef, children: selectedValues.map((val) => {
+                    }, children: [isTyping && !isMulti ? (searchInput) : isMulti ? (selectedValues.length > 0 ? (_jsxs("div", { className: styles.valuesWrapper, children: [_jsx("div", { className: styles.chipsContainer, ref: valuesRef, children: selectedValues.map((val) => {
                                         const option = options.find(o => o.value === val);
                                         const label = option?.label || val;
                                         return (_jsxs("span", { className: styles.chip, onClick: (event) => event.stopPropagation(), children: [label, _jsx("button", { type: "button", className: styles.chipRemove, disabled: disabled, onClick: (event) => {
@@ -286,11 +299,12 @@ export const Input = ({ value, placeholder, type = InputType.TEXT, disabled = fa
                                                         if (option)
                                                             handleOptionSelect(option, event);
                                                     }, "aria-label": `Remove ${label}`, title: "Remove", children: _jsx(CloseIcon, { width: "16", height: "16" }) })] }, val));
-                                    }) }), hiddenValueCount > 0 && (_jsxs("span", { className: styles.moreValues, children: ["+", hiddenValueCount] }))] })) : (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' }))) : (_jsx("span", { children: selectedLabel || placeholder })), _jsx(ChevronIcon, { width: "20", height: "20", className: cn(styles.selectArrow, isOpen && styles.open) })] }), isOpen && !disabled && (_jsx("div", { className: cn(styles.selectDropdown, isMulti && styles.multiselectDropdown), onClick: (event) => event.stopPropagation(), role: isMulti ? 'listbox' : undefined, "aria-multiselectable": isMulti ? true : undefined, children: filteredOptions.length === 0 ? (_jsx("div", { className: cn(styles.selectOption, styles.noOptions), children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => {
+                                    }) }), hiddenValueCount > 0 && (_jsxs("span", { className: styles.moreValues, children: ["+", hiddenValueCount] }))] })) : !isTyping ? (_jsx("span", { className: styles.placeholder, children: placeholder || 'Оберіть значення' })) : null) : (_jsx("span", { className: selectedLabel ? styles.selectLabel :
+                                styles.placeholder, children: selectedLabel || placeholder })), isTyping && isMulti && searchInput, _jsx(ChevronIcon, { width: "20", height: "20", className: cn(styles.selectArrow, isOpen && styles.open) })] }), isOpen && !disabled && (_jsx("div", { className: cn(styles.selectDropdown, hasCombobox && styles.multiselectDropdown), onClick: (event) => event.stopPropagation(), role: hasCombobox ? 'listbox' : undefined, "aria-multiselectable": isMulti ? true : undefined, children: filteredOptions.length === 0 ? (_jsx("div", { className: cn(styles.selectOption, styles.noOptions), children: "\u041D\u0456\u0447\u043E\u0433\u043E \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E" })) : (filteredOptions.map((option) => {
                         const selected = isMulti
                             ? selectedValues.includes(option.value)
                             : value === option.value;
-                        return (_jsxs("div", { className: cn(styles.selectOption, selected && styles.selected), role: isMulti ? 'option' : undefined, "aria-selected": isMulti ? selected : undefined, onClick: (event) => handleOptionSelect(option, event), children: [isMulti && (_jsx("span", { className: styles.multiselectCheckbox, "aria-hidden": "true" })), option.label] }, option.value));
+                        return (_jsxs("div", { className: cn(styles.selectOption, selected && styles.selected), role: hasCombobox ? 'option' : undefined, "aria-selected": hasCombobox ? selected : undefined, onClick: (event) => handleOptionSelect(option, event), children: [isMulti && (_jsx("span", { className: styles.multiselectCheckbox, "aria-hidden": "true" })), option.label] }, option.value));
                     })) })), error && errorMessage && (_jsx("div", { className: styles.errorMessage, children: errorMessage }))] }));
     }
     // Render textarea
