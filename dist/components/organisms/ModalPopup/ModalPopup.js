@@ -1,9 +1,11 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './ModalPopup.module.css';
 import { Label } from "../../atoms/Label";
 import { HeadingSize, LabelType } from "../../atoms/Label/Label";
 import CloseIcon from "../../../assets/icons/CloseIcon";
+import FullscreenIcon from "../../../assets/icons/FullscreenIcon";
+import RestoreIcon from "../../../assets/icons/RestoreIcon";
 import { Button } from "../../atoms/Button";
 import { ButtonVariant } from "../../atoms/Button/Button";
 export var ModalSizeV1;
@@ -13,9 +15,13 @@ export var ModalSizeV1;
     ModalSizeV1["FULLSCREEN"] = "FULLSCREEN";
 })(ModalSizeV1 || (ModalSizeV1 = {}));
 /**
- * ModalPopup component for displaying modal dialogs with header, content, and footer
+ * Modal dialog with header, content, footer and optional fullscreen toggle.
  */
-export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
+export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL, expandable = false, expandLabel = 'Expand to fullscreen', restoreLabel = 'Restore size', primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
+    const [expanded, setExpanded] = useState(false);
+    const canExpand = expandable && size !== ModalSizeV1.FULLSCREEN;
+    const isExpanded = canExpand && expanded;
+    const toggleLabel = isExpanded ? restoreLabel : expandLabel;
     const sizeClass = size === ModalSizeV1.SMALL
         ? styles.small
         : size === ModalSizeV1.BIG
@@ -23,7 +29,7 @@ export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL,
             : styles.fullscreen;
     const modalClasses = [
         styles.modal,
-        sizeClass,
+        isExpanded ? styles.expanded : sizeClass,
         className
     ].filter(Boolean).join(' ');
     // Close modal when clicking on the backdrop
@@ -46,6 +52,11 @@ export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL,
             document.removeEventListener('keydown', handleKeyDown);
         };
     }, [onClose]);
-    return (_jsx("div", { className: styles.backdrop, onClick: handleBackdropClick, children: _jsxs("div", { className: modalClasses, ...props, children: [_jsxs("div", { className: styles.header, children: [_jsx(Label, { text: title, type: LabelType.HEADING, headingSize: HeadingSize.M, className: styles.title }), _jsx("div", { className: styles.closeIcon, onClick: onClose, children: _jsx(CloseIcon, {}) })] }), _jsx("div", { className: styles.content, children: children }), (primaryButtonText || secondaryButtonText) && (_jsxs("div", { className: styles.footer, children: [primaryButtonText && (_jsx(Button, { variant: ButtonVariant.PRIMARY, onClick: onPrimaryButtonClick, disabled: primaryButtonDisabled, title: primaryButtonText })), secondaryButtonText && (_jsx(Button, { variant: ButtonVariant.SECONDARY, onClick: onSecondaryButtonClick, title: secondaryButtonText }))] }))] }) }));
+    return (_jsx("div", { className: styles.backdrop, onClick: handleBackdropClick, children: _jsxs("div", { className: modalClasses, ...props, children: [_jsxs("div", { className: styles.header, children: [_jsx(Label, { text: title, type: LabelType.HEADING, headingSize: HeadingSize.M, className: styles.title }), canExpand && (_jsx("button", { type: "button", className: styles.resizeButton, "aria-label": toggleLabel, "aria-pressed": isExpanded, title: toggleLabel, onClick: event => {
+                                setExpanded(value => !value);
+                                event.currentTarget.blur();
+                            }, children: isExpanded
+                                ? _jsx(RestoreIcon, { width: 18, height: 18 })
+                                : _jsx(FullscreenIcon, { width: 18, height: 18 }) })), _jsx("div", { className: styles.closeIcon, onClick: onClose, children: _jsx(CloseIcon, {}) })] }), _jsx("div", { className: styles.content, children: children }), (primaryButtonText || secondaryButtonText) && (_jsxs("div", { className: styles.footer, children: [primaryButtonText && (_jsx(Button, { variant: ButtonVariant.PRIMARY, onClick: onPrimaryButtonClick, disabled: primaryButtonDisabled, title: primaryButtonText })), secondaryButtonText && (_jsx(Button, { variant: ButtonVariant.SECONDARY, onClick: onSecondaryButtonClick, title: secondaryButtonText }))] }))] }) }));
 };
 export default ModalPopup;

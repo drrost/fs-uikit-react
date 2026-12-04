@@ -23,6 +23,15 @@ export interface ModalPopupProps {
      */
     size?: ModalSizeV1;
     /**
+     * Show a fullscreen toggle for small and big modals.
+     * @default false
+     */
+    expandable?: boolean;
+    /** Accessible label for the expand button. */
+    expandLabel?: string;
+    /** Accessible label for the restore button. */
+    restoreLabel?: string;
+    /**
      * Primary button text
      */
     primaryButtonText?: string;
@@ -49,7 +58,7 @@ export interface ModalPopupProps {
     className?: string;
 }
 /**
- * ModalPopup component for displaying modal dialogs with header, content, and footer
+ * Modal dialog with header, content, footer and optional fullscreen toggle.
  */
-export declare const ModalPopup: ({ title, children, onClose, size, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled, secondaryButtonText, onSecondaryButtonClick, className, ...props }: ModalPopupProps) => import("react/jsx-runtime").JSX.Element;
+export declare const ModalPopup: ({ title, children, onClose, size, expandable, expandLabel, restoreLabel, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled, secondaryButtonText, onSecondaryButtonClick, className, ...props }: ModalPopupProps) => import("react/jsx-runtime").JSX.Element;
 export default ModalPopup;

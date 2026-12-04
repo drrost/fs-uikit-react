@@ -1,8 +1,10 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import styles from './ModalPopup.module.css';
 import {Label} from "../../atoms/Label";
 import {HeadingSize, LabelType} from "../../atoms/Label/Label";
 import CloseIcon from "../../../assets/icons/CloseIcon";
+import FullscreenIcon from "../../../assets/icons/FullscreenIcon";
+import RestoreIcon from "../../../assets/icons/RestoreIcon";
 import {Button} from "../../atoms/Button";
 import {ButtonVariant} from "../../atoms/Button/Button";
 
@@ -31,6 +33,15 @@ export interface ModalPopupProps {
    */
   size?: ModalSizeV1;
   /**
+   * Show a fullscreen toggle for small and big modals.
+   * @default false
+   */
+  expandable?: boolean;
+  /** Accessible label for the expand button. */
+  expandLabel?: string;
+  /** Accessible label for the restore button. */
+  restoreLabel?: string;
+  /**
    * Primary button text
    */
   primaryButtonText?: string;
@@ -58,13 +69,16 @@ export interface ModalPopupProps {
 }
 
 /**
- * ModalPopup component for displaying modal dialogs with header, content, and footer
+ * Modal dialog with header, content, footer and optional fullscreen toggle.
  */
 export const ModalPopup = ({
   title,
   children,
   onClose,
   size = ModalSizeV1.SMALL,
+  expandable = false,
+  expandLabel = 'Expand to fullscreen',
+  restoreLabel = 'Restore size',
   primaryButtonText,
   onPrimaryButtonClick,
   primaryButtonDisabled = false,
@@ -73,6 +87,10 @@ export const ModalPopup = ({
   className = '',
   ...props
 }: ModalPopupProps) => {
+  const [expanded, setExpanded] = useState(false);
+  const canExpand = expandable && size !== ModalSizeV1.FULLSCREEN;
+  const isExpanded = canExpand && expanded;
+  const toggleLabel = isExpanded ? restoreLabel : expandLabel;
 
   const sizeClass = size === ModalSizeV1.SMALL
     ? styles.small
@@ -82,7 +100,7 @@ export const ModalPopup = ({
 
   const modalClasses = [
     styles.modal,
-    sizeClass,
+    isExpanded ? styles.expanded : sizeClass,
     className
   ].filter(Boolean).join(' ');
 
@@ -120,6 +138,23 @@ export const ModalPopup = ({
             headingSize={HeadingSize.M}
             className={styles.title}
           />
+          {canExpand && (
+            <button
+              type="button"
+              className={styles.resizeButton}
+              aria-label={toggleLabel}
+              aria-pressed={isExpanded}
+              title={toggleLabel}
+              onClick={event => {
+                setExpanded(value => !value);
+                event.currentTarget.blur();
+              }}
+            >
+              {isExpanded
+                ? <RestoreIcon width={18} height={18} />
+                : <FullscreenIcon width={18} height={18} />}
+            </button>
+          )}
           <div className={styles.closeIcon} onClick={onClose}>
             <CloseIcon />
           </div>

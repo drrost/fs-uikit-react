@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { ModalPopup, ModalSizeV1 } from './ModalPopup';
 import { Button } from '../../atoms/Button';
 import { ButtonVariant } from '../../atoms/Button/Button';
+import { FormItem } from '../../molecules/FormItem';
+import { InputType } from '../../atoms/Input';
 
 const meta: Meta<typeof ModalPopup> = {
   title: 'Organisms/ModalPopup',
@@ -14,6 +16,9 @@ const meta: Meta<typeof ModalPopup> = {
   argTypes: {
     title: { control: 'text' },
     size: { control: 'radio', options: Object.values(ModalSizeV1) },
+    expandable: { control: 'boolean' },
+    expandLabel: { control: 'text' },
+    restoreLabel: { control: 'text' },
     primaryButtonText: { control: 'text' },
     secondaryButtonText: { control: 'text' },
     primaryButtonDisabled: { control: 'boolean' },
@@ -42,9 +47,12 @@ const ModalWithState = (args: any) => {
           {...args}
           onClose={() => setOpen(false)}
         >
-          <div style={{ padding: 8 }}>
-            Це контент модального вікна. Додайте сюди будь-які елементи інтерфейсу.
-          </div>
+          {args.children ?? (
+            <div style={{ padding: 8 }}>
+              Це контент модального вікна.
+              Додайте сюди будь-які елементи інтерфейсу.
+            </div>
+          )}
         </ModalPopup>
       )}
     </div>
@@ -88,5 +96,24 @@ export const PrimaryDisabled: Story = {
     primaryButtonText: 'OK',
     primaryButtonDisabled: true,
     secondaryButtonText: 'Назад',
+  },
+};
+
+const EditableContent = () => {
+  const [text, setText] = useState('This draft survives resizing.');
+  return (
+    <FormItem label="Draft" type={InputType.TEXT_AREA} value={text}
+      onChange={event => setText(event.target.value)} />
+  );
+};
+
+export const Expandable: Story = {
+  render: args => <ModalWithState {...args} />,
+  args: {
+    title: 'Expandable modal',
+    size: ModalSizeV1.SMALL,
+    expandable: true,
+    secondaryButtonText: 'Close',
+    children: <EditableContent />,
   },
 };
