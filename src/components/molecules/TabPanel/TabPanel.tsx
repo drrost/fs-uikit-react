@@ -8,6 +8,8 @@ export interface TabItem {
   id: string;
   label: string;
   disabled?: boolean;
+  count?: number;
+  alertCount?: number;
 }
 
 export interface TabPanelProps {
@@ -74,14 +76,24 @@ export const TabPanel = ({
                   isActive && styles.rightIndicatorActive
                 )}
               />
-              <Label
-                text={tab.label}
-                paragraphSize={ParagraphSize.SIZE_18}
-                className={cn(
-                  styles.label,
-                  isActive && styles.labelActive
+              <div className={styles.content}>
+                <Label
+                  text={tab.label}
+                  paragraphSize={ParagraphSize.SIZE_18}
+                  className={cn(
+                    styles.label,
+                    isActive && styles.labelActive
+                  )}
+                />
+                {tab.count !== undefined && (
+                  <span className={styles.badge}>{tab.count}</span>
                 )}
-              />
+                {tab.alertCount !== undefined && (
+                  <span className={cn(styles.badge, styles.alertBadge)}>
+                    {tab.alertCount}
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}

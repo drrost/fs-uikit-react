@@ -43,14 +43,41 @@
   outline-offset: -2px;
 }
 
+.content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
 .label {
   color: var(--label-color, #2D2D2D);
-  padding: 0.5rem 1rem;
 }
 
 .labelActive {
   color: var(--default-stroke, #565656);
-  padding: 0.5rem 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 4px;
+  border-radius: 12px;
+  background-color: var(--primary-color, #187B69);
+  color: #FFFFFF;
+  font-family: var(--label-font-family, 'Helvetica', sans-serif), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.alertBadge {
+  background-color: var(--alert-color, #E0091F);
 }
 
 .topIndicator {

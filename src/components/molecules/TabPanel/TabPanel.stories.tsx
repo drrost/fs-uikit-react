@@ -44,6 +44,24 @@ Default.args = {
   tabs: sampleTabs,
 };
 
+export const WithCounters = Template.bind({});
+WithCounters.args = {
+  tabs: [
+    { id: 'both', label: 'Both counters', count: 12, alertCount: 15 },
+    { id: 'count', label: 'Count', count: 24 },
+    { id: 'alert', label: 'Alert', alertCount: 123 },
+    { id: 'zero', label: 'Zero', count: 0, alertCount: 0 },
+    { id: 'none', label: 'No counters' },
+    {
+      id: 'disabled',
+      label: 'Disabled',
+      disabled: true,
+      count: 8,
+      alertCount: 2,
+    },
+  ],
+};
+
 // TabPanel with specific initial active tab
 export const WithInitialActiveTab = Template.bind({});
 WithInitialActiveTab.args = {

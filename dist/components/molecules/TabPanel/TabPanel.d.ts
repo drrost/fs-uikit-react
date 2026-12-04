@@ -2,6 +2,8 @@ export interface TabItem {
     id: string;
     label: string;
     disabled?: boolean;
+    count?: number;
+    alertCount?: number;
 }
 export interface TabPanelProps {
     tabs: TabItem[];
