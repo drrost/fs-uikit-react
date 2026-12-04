@@ -68,12 +68,16 @@
   height: 20px;
   padding: 2px 4px;
   border-radius: 12px;
-  background-color: var(--primary-color, #187B69);
+  background-color: var(--default-stroke, #565656);
   color: #FFFFFF;
   font-family: var(--label-font-family, 'Helvetica', sans-serif), sans-serif;
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
+}
+
+.tabActive .badge:not(.alertBadge) {
+  background-color: var(--primary-color, #187B69);
 }
 
 .alertBadge {
