@@ -1,0 +1,11 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 4px;
+  padding: 4px;
+  background: var(--filter-button-bg-color, #EEEEEE);
+}
