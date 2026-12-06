@@ -4,11 +4,30 @@ import styles from './SideNav.module.css';
 import { Label } from "../../atoms/Label";
 import { HeadingSize, LabelType, ParagraphSize } from "../../atoms/Label/Label";
 import ChevronIcon from "../../../assets/icons/ChevronIcon";
+function getExpandedItems(menuItems) {
+    const expanded = {};
+    const firstItem = menuItems[0];
+    if (firstItem?.subItems?.length) {
+        expanded[firstItem.id] = true;
+    }
+    function visit(item) {
+        let hasActiveChild = false;
+        for (const child of item.subItems ?? []) {
+            if (visit(child))
+                hasActiveChild = true;
+        }
+        if (hasActiveChild)
+            expanded[item.id] = true;
+        return !!item.active || hasActiveChild;
+    }
+    menuItems.forEach(visit);
+    return expanded;
+}
 /**
  * SideNav component for displaying a navigation menu with collapsible sub-menus
  */
 export const SideNav = ({ menuItems, headerText, headerIcon, className = '', width = '276px', collapsed = false, onToggleCollapse, ...props }) => {
-    const [expandedItems, setExpandedItems] = useState({});
+    const [expandedItems, setExpandedItems] = useState(() => getExpandedItems(menuItems));
     const [isCollapsed, setIsCollapsed] = useState(collapsed);
     const handleToggleCollapse = useCallback(() => {
         const newCollapsedState = !isCollapsed;
@@ -21,14 +40,12 @@ export const SideNav = ({ menuItems, headerText, headerIcon, className = '', wid
     React.useEffect(() => {
         setIsCollapsed(collapsed);
     }, [collapsed]);
-    // Automatically expand the first menu item if it has subitems
+    // Expand active ancestors and preserve the first-item default.
     useEffect(() => {
-        if (menuItems.length > 0 && menuItems[0].subItems && menuItems[0].subItems.length > 0) {
-            setExpandedItems(prev => ({
-                ...prev,
-                [menuItems[0].id]: true
-            }));
-        }
+        setExpandedItems(prev => ({
+            ...prev,
+            ...getExpandedItems(menuItems),
+        }));
     }, [menuItems]);
     // Add a keyboard shortcut (Alt+S) to toggle SideNav
     useEffect(() => {
