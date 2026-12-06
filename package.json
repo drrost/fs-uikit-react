@@ -1,6 +1,6 @@
 {
   "name": "@fs/uikit-react",
-  "version": "0.1.59",
+  "version": "0.1.60",
   "private": false,
   "description": "UI component library",
   "type": "module",
