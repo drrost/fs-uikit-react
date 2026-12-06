@@ -62,6 +62,29 @@ export interface SideNavProps {
   onToggleCollapse?: (collapsed: boolean) => void;
 }
 
+function getExpandedItems(menuItems: MenuItem[]): Record<string, boolean> {
+  const expanded: Record<string, boolean> = {};
+  const firstItem = menuItems[0];
+
+  if (firstItem?.subItems?.length) {
+    expanded[firstItem.id] = true;
+  }
+
+  function visit(item: MenuItem): boolean {
+    let hasActiveChild = false;
+
+    for (const child of item.subItems ?? []) {
+      if (visit(child)) hasActiveChild = true;
+    }
+
+    if (hasActiveChild) expanded[item.id] = true;
+    return !!item.active || hasActiveChild;
+  }
+
+  menuItems.forEach(visit);
+  return expanded;
+}
+
 /**
  * SideNav component for displaying a navigation menu with collapsible sub-menus
  */
@@ -75,7 +98,9 @@ export const SideNav = ({
   onToggleCollapse,
   ...props
 }: SideNavProps) => {
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+  const [expandedItems, setExpandedItems] = useState(() =>
+    getExpandedItems(menuItems)
+  );
   const [isCollapsed, setIsCollapsed] = useState<boolean>(collapsed);
 
   const handleToggleCollapse = useCallback(() => {
@@ -91,14 +116,12 @@ export const SideNav = ({
     setIsCollapsed(collapsed);
   }, [collapsed]);
 
-  // Automatically expand the first menu item if it has subitems
+  // Expand active ancestors and preserve the first-item default.
   useEffect(() => {
-    if (menuItems.length > 0 && menuItems[0].subItems && menuItems[0].subItems.length > 0) {
-      setExpandedItems(prev => ({
-        ...prev,
-        [menuItems[0].id]: true
-      }));
-    }
+    setExpandedItems(prev => ({
+      ...prev,
+      ...getExpandedItems(menuItems),
+    }));
   }, [menuItems]);
 
   // Add a keyboard shortcut (Alt+S) to toggle SideNav

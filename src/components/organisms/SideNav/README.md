@@ -8,6 +8,7 @@ A navigation component that displays a vertical menu with collapsible sub-menus.
 - Collapsible sub-menus
 - Support for icons in menu items
 - Active state for menu items
+- Automatic expansion of all ancestors of active items
 - Optional header with text and icon
 - Customizable width
 - Themeable with CSS variables
@@ -53,6 +54,10 @@ const MyComponent = () => (
 ```
 
 ## Props
+
+Set `active: true` on the item matching the current route. Its parent menus
+open automatically on mount and when `menuItems` changes, including after
+a page reload. Users can still collapse these menus manually.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
