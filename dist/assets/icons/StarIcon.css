@@ -1,0 +1,10 @@
+.fs-star-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: var(--default-stroke, #565656);
+}
+
+.fs-star-icon--filled {
+  color: var(--star-icon-filled-color, #FFD700);
+}

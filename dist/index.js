@@ -27,5 +27,6 @@ export * from "./components/organisms/ModalPopupV2";
 export * from "./components/organisms/RootNavPanel";
 export * from "./components/organisms/SideNav";
 export * from "./components/organisms/Table";
+export { StarIcon } from './assets/icons/StarIcon';
 export * from "./utils/keyboardHooks";
 export * from "./utils/cn";
