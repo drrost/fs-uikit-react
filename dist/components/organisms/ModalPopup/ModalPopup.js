@@ -17,7 +17,7 @@ export var ModalSizeV1;
 /**
  * Modal dialog with header, content, footer and optional fullscreen toggle.
  */
-export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL, expandable = false, expandLabel = 'Expand to fullscreen', restoreLabel = 'Restore size', primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
+export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL, expandable = false, expandLabel = 'Expand to fullscreen', restoreLabel = 'Restore size', primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled = false, submitOnEnter = true, secondaryButtonText, onSecondaryButtonClick, className = '', ...props }) => {
     const [expanded, setExpanded] = useState(false);
     const canExpand = expandable && size !== ModalSizeV1.FULLSCREEN;
     const isExpanded = canExpand && expanded;
@@ -38,6 +38,22 @@ export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL,
             onClose();
         }
     };
+    const handleSubmitKeyDown = (event) => {
+        if (event.key !== 'Enter' || !submitOnEnter ||
+            primaryButtonDisabled || !primaryButtonText ||
+            !onPrimaryButtonClick || event.defaultPrevented ||
+            event.repeat || event.nativeEvent.isComposing ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+        }
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || target.isContentEditable ||
+            target.closest('textarea, select, button, a[href], [role="combobox"]')) {
+            return;
+        }
+        event.preventDefault();
+        onPrimaryButtonClick();
+    };
     // Close modal when pressing Escape key
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -52,7 +68,7 @@ export const ModalPopup = ({ title, children, onClose, size = ModalSizeV1.SMALL,
             document.removeEventListener('keydown', handleKeyDown);
         };
     }, [onClose]);
-    return (_jsx("div", { className: styles.backdrop, onClick: handleBackdropClick, children: _jsxs("div", { className: modalClasses, ...props, children: [_jsxs("div", { className: styles.header, children: [_jsx(Label, { text: title, type: LabelType.HEADING, headingSize: HeadingSize.M, className: styles.title }), canExpand && (_jsx("button", { type: "button", className: styles.resizeButton, "aria-label": toggleLabel, "aria-pressed": isExpanded, title: toggleLabel, onClick: event => {
+    return (_jsx("div", { className: styles.backdrop, onClick: handleBackdropClick, children: _jsxs("div", { className: modalClasses, ...props, onKeyDown: handleSubmitKeyDown, children: [_jsxs("div", { className: styles.header, children: [_jsx(Label, { text: title, type: LabelType.HEADING, headingSize: HeadingSize.M, className: styles.title }), canExpand && (_jsx("button", { type: "button", className: styles.resizeButton, "aria-label": toggleLabel, "aria-pressed": isExpanded, title: toggleLabel, onClick: event => {
                                 setExpanded(value => !value);
                                 event.currentTarget.blur();
                             }, children: isExpanded

@@ -55,6 +55,11 @@ export interface ModalPopupProps {
    */
   primaryButtonDisabled?: boolean;
   /**
+   * Run the primary action on Enter outside multiline controls.
+   * @default true
+   */
+  submitOnEnter?: boolean;
+  /**
    * Secondary button text
    */
   secondaryButtonText?: string;
@@ -82,6 +87,7 @@ export const ModalPopup = ({
   primaryButtonText,
   onPrimaryButtonClick,
   primaryButtonDisabled = false,
+  submitOnEnter = true,
   secondaryButtonText,
   onSecondaryButtonClick,
   className = '',
@@ -111,6 +117,27 @@ export const ModalPopup = ({
     }
   };
 
+  const handleSubmitKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>
+  ) => {
+    if (event.key !== 'Enter' || !submitOnEnter ||
+        primaryButtonDisabled || !primaryButtonText ||
+        !onPrimaryButtonClick || event.defaultPrevented ||
+        event.repeat || event.nativeEvent.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || target.isContentEditable ||
+        target.closest(
+          'textarea, select, button, a[href], [role="combobox"]'
+        )) {
+      return;
+    }
+    event.preventDefault();
+    onPrimaryButtonClick();
+  };
+
   // Close modal when pressing Escape key
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -130,7 +157,8 @@ export const ModalPopup = ({
 
   return (
     <div className={styles.backdrop} onClick={handleBackdropClick}>
-      <div className={modalClasses} {...props}>
+      <div className={modalClasses} {...props}
+        onKeyDown={handleSubmitKeyDown}>
         <div className={styles.header}>
           <Label 
             text={title}

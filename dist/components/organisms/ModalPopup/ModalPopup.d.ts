@@ -45,6 +45,11 @@ export interface ModalPopupProps {
      */
     primaryButtonDisabled?: boolean;
     /**
+     * Run the primary action on Enter outside multiline controls.
+     * @default true
+     */
+    submitOnEnter?: boolean;
+    /**
      * Secondary button text
      */
     secondaryButtonText?: string;
@@ -60,5 +65,5 @@ export interface ModalPopupProps {
 /**
  * Modal dialog with header, content, footer and optional fullscreen toggle.
  */
-export declare const ModalPopup: ({ title, children, onClose, size, expandable, expandLabel, restoreLabel, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled, secondaryButtonText, onSecondaryButtonClick, className, ...props }: ModalPopupProps) => import("react/jsx-runtime").JSX.Element;
+export declare const ModalPopup: ({ title, children, onClose, size, expandable, expandLabel, restoreLabel, primaryButtonText, onPrimaryButtonClick, primaryButtonDisabled, submitOnEnter, secondaryButtonText, onSecondaryButtonClick, className, ...props }: ModalPopupProps) => import("react/jsx-runtime").JSX.Element;
 export default ModalPopup;

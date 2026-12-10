@@ -22,6 +22,7 @@ const meta: Meta<typeof ModalPopup> = {
     primaryButtonText: { control: 'text' },
     secondaryButtonText: { control: 'text' },
     primaryButtonDisabled: { control: 'boolean' },
+    submitOnEnter: { control: 'boolean' },
     className: { control: 'text' },
   },
 };
