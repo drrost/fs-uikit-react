@@ -10,6 +10,7 @@ export * from "./components/molecules/ErrorBoundary/ErrorBoundary";
 export * from "./components/molecules/ErrorHappened/ErrorHappened";
 export * from "./components/molecules/FormItem/FormItem";
 export * from "./components/molecules/FontSizeControl";
+export * from "./components/molecules/LineHeightControl";
 export * from './components/molecules/FilterButtonGroup';
 export * from "./components/molecules/Loading/Loading";
 export * from "./components/molecules/MarkdownView/MarkdownView";
