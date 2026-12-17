@@ -11,6 +11,7 @@ import {Button} from '../../atoms/Button';
 import {Input} from '../../atoms/Input';
 import {InputType} from '../../atoms/Input/Input';
 import {ModalPopup} from '../ModalPopup/ModalPopup';
+import ArrowIcon from '../../../assets/icons/ArrowIcon';
 
 interface Person {
   id: number;
@@ -238,6 +239,34 @@ export const CustomDeleteDialog: Story = {
     await userEvent.click(buttons[buttons.length - 1]);
     await expect(canvas.getByText(/Custom confirmation message/))
       .toBeVisible();
+  },
+};
+
+export const CustomRowAction: Story = {
+  args: {
+    rowActions: [
+      {
+        key: 'move',
+        icon: <ArrowIcon direction="left" />,
+        title: 'Move',
+        onClick: fn().mockName('move'),
+      },
+      ...meta.args.rowActions,
+    ],
+  },
+  play: async ({canvasElement, args}) => {
+    const canvas = within(canvasElement);
+    await userEvent.hover(canvas.getByText('Jane Smith'));
+    await userEvent.click(canvas.getByRole('button', {name: 'Move'}));
+    await expect(args.rowActions[0].onClick).toHaveBeenCalledTimes(1);
+    await expect(args.rowActions[0].onClick)
+      .toHaveBeenCalledWith(args.data[1], 1);
+    await expect(canvas.queryByText('Delete person?'))
+      .not.toBeInTheDocument();
+    const buttons = canvas.getAllByRole('button');
+    await userEvent.click(buttons[buttons.length - 1]);
+    await expect(canvas.getByText('Delete person?')).toBeVisible();
+    await expect(args.rowActions[2].onClick).not.toHaveBeenCalled();
   },
 };
 

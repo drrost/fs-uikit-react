@@ -30,15 +30,20 @@ export function CrudTable({ data, getSearchText, searchPlaceholder, createLabel,
     const [deleteTarget, setDeleteTarget] = useState(null);
     const search = query.trim().toLocaleLowerCase();
     const filtered = data.filter(row => getSearchText(row).toLocaleLowerCase().includes(search));
-    const tableRowActions = rowActions?.map(({ type, onClick }) => ({
-        key: type,
-        ...rowActionButtons[type],
-        onClick: type === 'delete'
-            ? (record, index) => {
-                setDeleteTarget({ record, index, onConfirm: onClick });
-            }
-            : onClick,
-    }));
+    const tableRowActions = rowActions?.map(action => {
+        if ('key' in action)
+            return action;
+        const { type, onClick } = action;
+        return {
+            key: type,
+            ...rowActionButtons[type],
+            onClick: type === 'delete'
+                ? (record, index) => {
+                    setDeleteTarget({ record, index, onConfirm: onClick });
+                }
+                : onClick,
+        };
+    });
     return (_jsxs(_Fragment, { children: [_jsxs("div", { className: styles.toolbar, children: [_jsx(Search, { className: styles.search, value: query, onChange: setQuery, placeholder: searchPlaceholder }), _jsx(Button, { title: createLabel, onClick: () => {
                             if (CreateDialogComponent) {
                                 setCreateOpen(true);

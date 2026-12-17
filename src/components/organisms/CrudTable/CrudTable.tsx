@@ -2,6 +2,7 @@ import { useState, type ComponentType } from "react";
 import { Button } from "../../atoms/Button";
 import {
   TransparentButtonVariant,
+  type TransparentButtonProps,
 } from "../../atoms/TransparentButton/TransparentButton";
 import CanIcon from "../../../assets/icons/CanIcon";
 import EditIcon from "../../../assets/icons/EditIcon";
@@ -16,10 +17,21 @@ import styles from "./CrudTable.module.css";
 
 export type RowActionType = 'edit' | 'delete' | 'check';
 
-export interface CrudRowAction<Row> {
+export interface PredefinedCrudRowAction<Row> {
   type: RowActionType;
   onClick: (record: Row, index: number) => void;
 }
+
+export interface CustomCrudRowAction<Row>
+  extends Omit<TransparentButtonProps, 'onClick'> {
+  type?: never;
+  key: string;
+  onClick: (record: Row, index: number) => void;
+}
+
+export type CrudRowAction<Row> =
+  | PredefinedCrudRowAction<Row>
+  | CustomCrudRowAction<Row>;
 
 const rowActionButtons = {
   edit: {
@@ -79,15 +91,19 @@ export function CrudTable<Row>({
   const search = query.trim().toLocaleLowerCase();
   const filtered = data.filter(row =>
     getSearchText(row).toLocaleLowerCase().includes(search));
-  const tableRowActions = rowActions?.map(({type, onClick}) => ({
-    key: type,
-    ...rowActionButtons[type],
-    onClick: type === 'delete'
-      ? (record: Row, index: number) => {
-        setDeleteTarget({record, index, onConfirm: onClick});
-      }
-      : onClick,
-  }));
+  const tableRowActions = rowActions?.map(action => {
+    if ('key' in action) return action;
+    const {type, onClick} = action;
+    return {
+      key: type,
+      ...rowActionButtons[type],
+      onClick: type === 'delete'
+        ? (record: Row, index: number) => {
+          setDeleteTarget({record, index, onConfirm: onClick});
+        }
+        : onClick,
+    };
+  });
 
   return (
     <>
