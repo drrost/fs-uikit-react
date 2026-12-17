@@ -31,5 +31,7 @@ export * from "./components/organisms/SideNav";
 export * from "./components/organisms/Table";
 export { StarIcon } from './assets/icons/StarIcon';
 export type { StarIconProps } from './assets/icons/StarIcon';
+export { DownloadIcon } from './assets/icons/DownloadIcon';
+export type { DownloadIconProps } from './assets/icons/DownloadIcon';
 export * from "./utils/keyboardHooks";
 export * from "./utils/cn";
