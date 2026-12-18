@@ -53,6 +53,8 @@ import { Checkbox, CheckboxSize, CheckboxVariant } from './Checkbox';
 | `name` | string | - | Input name attribute |
 | `value` | string | - | Input value attribute |
 | `disabled` | boolean | false | Whether the checkbox is disabled |
+| `error` | boolean | false | Show the invalid state |
+| `errorMessage` | string | - | Message shown below an invalid checkbox |
 | `required` | boolean | false | Whether the checkbox is required |
 | `variant` | CheckboxVariant | CheckboxVariant.PRIMARY | Checkbox style variant |
 | `size` | CheckboxSize | CheckboxSize.MEDIUM | Checkbox size |
@@ -62,13 +64,13 @@ import { Checkbox, CheckboxSize, CheckboxVariant } from './Checkbox';
 
 ## Variants
 
-- **Primary**: Blue checkbox for standard use
+- **Primary**: Light blue fill with a dark check mark
 - **Secondary**: Gray checkbox for alternative styling
 
 ## Sizes
 
 - **Small**: Compact checkbox for tight spaces
-- **Medium**: Standard checkbox size for most use cases
+- **Medium**: Default 20 × 20 px checkbox
 - **Large**: Larger checkbox for improved visibility or touch targets
 
 ## Accessibility

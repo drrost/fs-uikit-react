@@ -97,6 +97,14 @@ DisabledChecked.args = {
   defaultChecked: true,
 };
 
+export const Invalid = Template.bind({});
+Invalid.args = {
+  label: 'Accept terms',
+  required: true,
+  error: true,
+  errorMessage: 'Accept the terms to continue.',
+};
+
 // Required checkbox story
 export const Required = Template.bind({});
 Required.args = {

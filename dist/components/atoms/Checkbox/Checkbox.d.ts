@@ -37,6 +37,9 @@ export interface CheckboxProps {
      * Checkbox required state
      */
     required?: boolean;
+    /** Show the invalid state and an optional message. */
+    error?: boolean;
+    errorMessage?: string;
     /**
      * Checkbox size
      */
@@ -61,5 +64,5 @@ export interface CheckboxProps {
 /**
  * Checkbox component for user input
  */
-export declare const Checkbox: ({ label, checked, defaultChecked, name, value, disabled, required, size, variant, className, onChange, id }: CheckboxProps) => import("react/jsx-runtime").JSX.Element;
+export declare const Checkbox: ({ label, checked, defaultChecked, name, value, disabled, required, error, errorMessage, size, variant, className, onChange, id }: CheckboxProps) => import("react/jsx-runtime").JSX.Element;
 export default Checkbox;
