@@ -39,7 +39,6 @@
   width: calc(var(--box-size) - 4px);
   aspect-ratio: 1;
   background: currentColor;
-  /* Hospital.fig check-bold, scaled from the 24px icon frame. */
   clip-path: polygon(
     37.5% 85.08%, 11.625% 59.21%, 23.42% 47.42%,
     37.5% 61.54%, 78.67% 20.33%, 90.46% 32.125%
