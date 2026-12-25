@@ -4,7 +4,6 @@ function createIcon(name, path) {
     Icon.displayName = name;
     return Icon;
 }
-// Hospital.fig, Components / icons (46:15501), in 24 × 24 coordinates.
 export { default as ErrorIcon } from './ErrorIcon';
 export { default as CopyIcon } from './CopyIcon';
 export { default as SuccessIcon } from './SuccessIcon';

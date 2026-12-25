@@ -38,9 +38,9 @@
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
-    to left,
-    var(--row-hover-bg) 94.9155%,
-    transparent 112.8788%
+    to right,
+    transparent -53.96px,
+    var(--row-hover-bg) 21.3px
   );
 }
 
