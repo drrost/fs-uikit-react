@@ -10,6 +10,7 @@ import {
 import {Button} from '../../atoms/Button';
 import {Input} from '../../atoms/Input';
 import {InputType} from '../../atoms/Input/Input';
+import {StatusTagType} from '../../molecules/StatusTag/StatusTag';
 import {ModalPopup} from '../ModalPopup/ModalPopup';
 import ArrowIcon from '../../../assets/icons/ArrowIcon';
 
@@ -144,6 +145,32 @@ export const Default: Story = {
       pageSizeOptions: [10, 20, 50, 100],
       showSizeChanger: true,
     },
+  },
+};
+
+const priorities = [
+  {text: 'LOW', type: StatusTagType.GRAY},
+  {text: 'NORMAL', type: StatusTagType.BLUE},
+  {text: 'HIGH', type: StatusTagType.RED},
+];
+
+export const ColorColumn: Story = {
+  args: {
+    data: meta.args.data.map((person, index) => ({
+      ...person,
+      priority: priorities[index],
+    })),
+    columns: [
+      {key: 'name', title: 'Name'},
+      {key: 'email', title: 'Email'},
+      {
+        key: 'priority',
+        title: 'Priority',
+        type: 'Status',
+        width: 160,
+        align: 'center',
+      },
+    ],
   },
 };
 
