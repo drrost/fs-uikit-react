@@ -15,18 +15,29 @@
 }
 
 .rowHovered {
-  background-color: #DAE9FF;
+  --row-hover-bg: #DAE9FF;
+  background-color: var(--row-hover-bg);
 }
 
 /* Row Actions */
 .rowActions {
   position: absolute;
-  right: 8px;
+  right: 0;
+  padding-right: 8px;
   top: 0;
   height: 100%;
   display: flex;
   align-items: center;
   z-index: 1;
+}
+
+.rowActions::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -16px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--row-hover-bg) 14px);
 }
 
 /* Table Cell */
