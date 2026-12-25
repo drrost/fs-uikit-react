@@ -88,8 +88,26 @@ const MyAdvancedTable = () => (
 | `onSort` | `function` | - | Sort handler |
 | `onFilter` | `function` | - | Filter handler |
 | `onPageChange` | `function` | - | Page change handler |
+| `onRowDrop` | `function` | - | Handle a positional row drop |
+| `canDropRow` | `function` | - | Reject invalid drop targets |
 | `onRowOrderChange` | `function` | - | Row order change handler |
 | `className` | `string` | - | Additional class name |
+
+### Dragging rows
+
+Enable `dragAndDrop` and update the supplied data in the drop callback.
+Use `onRowOrderChange(from, to)` for a flat list. For a tree, use
+`onRowDrop(drop)` instead. It takes precedence when both are supplied.
+
+The top, middle and bottom thirds of the target row correspond to
+`before`, `inside` and `after`. The `RowDrop<Row>` object includes the
+position, source and target records, and zero-based `sourceIndex` and
+`targetIndex` on the visible page. Use record IDs when persisting changes.
+
+The table rejects self-drops. Supply a pure `canDropRow(drop)` predicate
+to reject descendants or other invalid destinations before highlighting
+and again on drop. The caller owns the hierarchy and moves descendants.
+See the Tree Drag And Drop story for an example.
 
 ### TableColumn Props
 

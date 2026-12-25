@@ -4,6 +4,7 @@ import { EmptyState } from '../../molecules/EmptyState/EmptyState';
 import SpinnerIcon from '../../../assets/icons/SpinnerIcon';
 import { cn } from '../../../utils/cn';
 import { TableHeader } from './TableHeader';
+import { createRowDrag } from './rowDrag';
 import { TableRow } from './TableRow';
 import { TablePagination } from './TablePagination';
 import styles from './Table.module.css';
@@ -16,7 +17,7 @@ export const Table = ({ data, columns, loading = false, cellConfig = {
     pageSize: 10,
     pageSizeOptions: [10, 20, 50, 100],
     showSizeChanger: false
-}, onClick, onSort, onFilter, onPageChange, onRowOrderChange, className = '', ...props }) => {
+}, onClick, onSort, onFilter, onPageChange, onRowOrderChange, onRowDrop, canDropRow, className = '', ...props }) => {
     // State for pagination
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(paginationConfig.pageSize);
@@ -119,10 +120,14 @@ export const Table = ({ data, columns, loading = false, cellConfig = {
         }
     };
     const visibleData = getVisibleData();
+    const drag = useMemo(() => dragAndDrop && !loading ? createRowDrag() : undefined, [dragAndDrop, loading, processedData, page, pageSize, pagination]);
+    useEffect(() => drag?.finish, [drag]);
     const tableClasses = cn(styles.table, className);
     if (loading) {
         return (_jsx("div", { className: cn(styles.loading, className), role: "status", "aria-busy": "true", children: _jsx(SpinnerIcon, { className: styles.spinner }) }));
     }
-    return (_jsxs("div", { className: tableClasses, ...props, children: [_jsxs("div", { className: styles.content, children: [_jsx(TableHeader, { columns: columns, defaultAlign: cellConfig.defaultAlign, sorters: sorters, onSort: handleSort }), visibleData.length === 0 ? (_jsx(EmptyState, {})) : (_jsx("div", { className: styles.body, children: visibleData.map((record, rowIndex) => (_jsx(TableRow, { record: record, rowIndex: rowIndex, columns: columns, defaultAlign: cellConfig.defaultAlign, rowActions: rowActions, dragAndDrop: dragAndDrop, onRowOrderChange: onRowOrderChange, onClick: onClick }, rowIndex))) }))] }), pagination && (_jsx(TablePagination, { page: page, pageSize: pageSize, totalPages: totalPages, pageSizeOptions: paginationConfig.pageSizeOptions, showSizeChanger: paginationConfig.showSizeChanger, empty: processedData.length === 0, onPageChange: handlePageChange }))] }));
+    return (_jsxs("div", { className: tableClasses, ...props, children: [_jsxs("div", { className: styles.content, children: [_jsx(TableHeader, { columns: columns, defaultAlign: cellConfig.defaultAlign, sorters: sorters, onSort: handleSort }), visibleData.length === 0 ? (_jsx(EmptyState, {})) : (_jsx("div", { className: styles.body, children: visibleData.map((record, rowIndex) => (_jsx(TableRow, { record: record, rowIndex: rowIndex, columns: columns, defaultAlign: cellConfig.defaultAlign, rowActions: rowActions, dragProps: drag?.rowDrag(record, rowIndex, {
+                                onRowOrderChange, onRowDrop, canDropRow,
+                            }), onClick: onClick }, rowIndex))) }))] }), pagination && (_jsx(TablePagination, { page: page, pageSize: pageSize, totalPages: totalPages, pageSizeOptions: paginationConfig.pageSizeOptions, showSizeChanger: paginationConfig.showSizeChanger, empty: processedData.length === 0, onPageChange: handlePageChange }))] }));
 };
 export default Table;

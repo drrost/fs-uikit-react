@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Table, TableColumn, TableProps} from './Table';
+import {Table, type RowDrop, TableColumn, TableProps} from './Table';
 import {StatusTagType} from "../../molecules/StatusTag/StatusTag";
 import {expect, fn, userEvent, within} from 'storybook/test';
 import BookIcon from '../../../assets/icons/BookIcon';
@@ -231,14 +231,101 @@ Sortable.args = {
   onSort: (sorter) => { console.log('Sort changed:', sorter); },
 };
 
-// Table with drag and drop
-export const DragAndDrop = Template.bind({});
-DragAndDrop.args = {
-  data: sampleData,
-  columns: sampleColumns,
-  dragAndDrop: true,
-  onRowOrderChange: (oldIndex, newIndex) => { console.log(`Moved row from ${oldIndex} to ${newIndex}`); },
-};
+export function DragAndDrop() {
+  const [rows, setRows] = useState(sampleData);
+  return (
+    <Table
+      data={rows}
+      columns={sampleColumns}
+      dragAndDrop
+      onRowOrderChange={(from, to) => {
+        const next = rows.slice();
+        const [row] = next.splice(from, 1);
+        next.splice(to, 0, row);
+        setRows(next);
+      }}
+    />
+  );
+}
+
+const requirements = [
+  {name: 'Risk management', depth: 0},
+  {name: 'Risk register', depth: 1},
+  {name: 'Create a risk', depth: 2},
+  {name: 'Edit a risk', depth: 2},
+  {name: 'Risk assessment', depth: 1},
+  {name: 'Assess likelihood', depth: 2},
+  {name: 'Assess impact', depth: 2},
+  {name: 'Access management', depth: 0},
+  {name: 'Assign roles', depth: 1},
+  {name: 'User management', depth: 0},
+];
+
+function numberRows(rows: typeof requirements) {
+  const path: number[] = [];
+  return rows.map(row => {
+    path.length = row.depth + 1;
+    path[row.depth] = (path[row.depth] ?? 0) + 1;
+    const root = String(path[0]).padStart(3, '0');
+    const index = 'FR-' + [root, ...path.slice(1)].join('.');
+    return {...row, index};
+  });
+}
+
+type ExampleRow = ReturnType<typeof numberRows>[number];
+
+function moveBranch(rows: ExampleRow[], drop: RowDrop<ExampleRow>) {
+  const {source, sourceIndex, target, position} = drop;
+  const next = rows.slice();
+  let end = sourceIndex + 1;
+  while (end < rows.length && rows[end].depth > source.depth) end++;
+  const branch = next.splice(sourceIndex, end - sourceIndex);
+
+  let at = next.indexOf(target);
+  if (position !== 'before') {
+    at++;
+    while (at < next.length && next[at].depth > target.depth) at++;
+  }
+  const depth = target.depth + (position === 'inside' ? 1 : 0);
+  next.splice(at, 0, ...branch.map(row => ({
+    ...row,
+    depth: depth + row.depth - source.depth,
+  })));
+  return numberRows(next);
+}
+
+export function TreeDragAndDrop() {
+  const [rows, setRows] = useState(() => numberRows(requirements));
+  return (
+    <>
+      <p>
+        Drag a row by its name. Drop at the top or bottom to place the
+        branch before or after another branch. Drop in the center to
+        make it the last child. A branch cannot move into itself.
+      </p>
+      <Table
+        data={rows}
+        columns={[
+          {key: 'index', title: 'Index', width: 180},
+          {
+            key: 'name',
+            title: 'Requirement',
+            render: (name, row: ExampleRow) => (
+              <span style={{paddingInlineStart: row.depth * 24}}>
+                {name}
+              </span>
+            ),
+          },
+        ]}
+        dragAndDrop
+        canDropRow={({source, target}: RowDrop<ExampleRow>) =>
+          !target.index.startsWith(source.index + '.')
+        }
+        onRowDrop={drop => setRows(moveBranch(rows, drop))}
+      />
+    </>
+  );
+}
 
 // Loading table
 export const Loading = Template.bind({});

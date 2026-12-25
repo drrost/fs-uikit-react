@@ -6,28 +6,9 @@ import { StatusTag, StatusTagType } from '../../../molecules/StatusTag/StatusTag
 import { cn } from '../../../../utils/cn';
 import { getColumnStyle } from '../getColumnStyle';
 import styles from './TableRow.module.css';
-export function TableRow({ record, rowIndex, columns, defaultAlign, rowActions, dragAndDrop, onRowOrderChange, onClick, }) {
+export function TableRow({ record, rowIndex, columns, defaultAlign, rowActions, dragProps, onClick, }) {
     const [hovered, setHovered] = useState(false);
-    function handleDragStart(event) {
-        if (!dragAndDrop)
-            return;
-        event.dataTransfer.setData('text/plain', String(rowIndex));
-    }
-    function handleDragOver(event) {
-        if (!dragAndDrop)
-            return;
-        event.preventDefault();
-    }
-    function handleDrop(event) {
-        if (!dragAndDrop)
-            return;
-        event.preventDefault();
-        const oldIndex = Number(event.dataTransfer.getData('text/plain'));
-        if (oldIndex === rowIndex)
-            return;
-        onRowOrderChange?.(oldIndex, rowIndex);
-    }
-    return (_jsxs("div", { className: cn(styles.row, dragAndDrop && styles.rowDraggable, hovered && styles.rowHovered), draggable: dragAndDrop, onDragStart: handleDragStart, onDragOver: handleDragOver, onDrop: handleDrop, onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false), children: [columns.map(column => {
+    return (_jsxs("div", { className: cn(styles.row, dragProps && styles.rowDraggable, hovered && styles.rowHovered), ...dragProps, onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false), children: [columns.map(column => {
                 const value = record[column.key];
                 const displayValue = column.render
                     ? column.render(value, record, rowIndex) : value;

@@ -61,3 +61,27 @@
     padding: 0 8px;
   }
 }
+
+.row[data-drop-position]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --drop-color: var(--primary-color, #187b69);
+  border: solid var(--drop-color);
+  border-width: 0;
+}
+
+.row[data-drop-position="before"]::after {
+  border-top-width: 2px;
+}
+
+.row[data-drop-position="after"]::after {
+  border-bottom-width: 2px;
+}
+
+.row[data-drop-position="inside"]::after {
+  border-width: 2px;
+  background: color-mix(in srgb, var(--drop-color) 10%, transparent);
+}

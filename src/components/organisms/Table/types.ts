@@ -55,6 +55,17 @@ export interface RowAction
   onClick: (record: any, index: number) => void;
 }
 
+export type RowDropPosition = 'before' | 'inside' | 'after';
+
+export interface RowDrop<Row = any> {
+  source: Row;
+  target: Row;
+  /** Zero-based indices on the current visible page. */
+  sourceIndex: number;
+  targetIndex: number;
+  position: RowDropPosition;
+}
+
 export interface TableProps {
   /**
    * Data to be displayed in the table
@@ -87,6 +98,12 @@ export interface TableProps {
    * Whether to enable drag and drop for rows
    */
   dragAndDrop?: boolean;
+
+  /** Enables three drop zones and takes precedence over onRowOrderChange. */
+  onRowDrop?: (drop: RowDrop) => void;
+
+  /** Checked on hover and again on drop. */
+  canDropRow?: (drop: RowDrop) => boolean;
 
   /**
    * Row actions configuration

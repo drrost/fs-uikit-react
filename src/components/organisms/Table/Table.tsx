@@ -3,12 +3,15 @@ import {EmptyState} from '../../molecules/EmptyState/EmptyState';
 import SpinnerIcon from '../../../assets/icons/SpinnerIcon';
 import {cn} from '../../../utils/cn';
 import {TableHeader} from './TableHeader';
+import {createRowDrag} from './rowDrag';
 import {TableRow} from './TableRow';
 import {TablePagination} from './TablePagination';
 import type {SorterResult, TableProps} from './types';
 import styles from './Table.module.css';
 
-export type {SorterResult, TableColumn, RowAction, TableProps} from './types';
+export type {
+  SorterResult, TableColumn, RowAction, TableProps, RowDrop, RowDropPosition,
+} from './types';
 
 /**
  * Table component for displaying tabular data with advanced features
@@ -34,6 +37,8 @@ export const Table = ({
   onFilter,
   onPageChange,
   onRowOrderChange,
+  onRowDrop,
+  canDropRow,
   className = '',
   ...props
 }: TableProps) => {
@@ -156,6 +161,12 @@ export const Table = ({
   };
 
   const visibleData = getVisibleData();
+  const drag = useMemo(
+    () => dragAndDrop && !loading ? createRowDrag() : undefined,
+    [dragAndDrop, loading, processedData, page, pageSize, pagination],
+  );
+
+  useEffect(() => drag?.finish, [drag]);
 
   const tableClasses = cn(
     styles.table,
@@ -198,8 +209,9 @@ export const Table = ({
                 columns={columns}
                 defaultAlign={cellConfig.defaultAlign}
                 rowActions={rowActions}
-                dragAndDrop={dragAndDrop}
-                onRowOrderChange={onRowOrderChange}
+                dragProps={drag?.rowDrag(record, rowIndex, {
+                  onRowOrderChange, onRowDrop, canDropRow,
+                })}
                 onClick={onClick}
               />
             ))}
